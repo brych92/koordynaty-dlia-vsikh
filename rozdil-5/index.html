@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfdf9">
+<title>Від кулі до еліпсоїда · Розділ 5 · Системи координат для тих, хто ще не зорієнтувався</title>
+<link rel="icon" href="../globe.svg">
+<style>
+@font-face{font-family:'Source Sans 3';src:url(../assets/042fe2cc0b933e328410.ttf) format("truetype");font-weight:200 900;font-display:swap}
+:root{overflow-anchor:none;--ink:#102e50;--sea:#006a6d;--page:#fcfdf9;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;--h:68px;--fs:clamp(19px,1.5vw,22px);scroll-padding-top:calc(var(--h) + 24px)}
+*{box-sizing:border-box}
+body{--measure:calc(var(--fs) * 51);margin:0;background:var(--page);color:var(--ink);font-family:var(--sans)}
+body.large{--fs:clamp(22px,1.85vw,26px)}
+::selection{background:#ffdf86;color:var(--ink)}
+a{color:var(--sea);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:#934b03}
+:focus-visible{outline:3px solid #bd6707;outline-offset:4px}
+.skip{position:fixed;left:1em;top:-5em;z-index:10;background:white;padding:.7em}
+.skip:focus{top:5px}
+header{height:var(--h);position:sticky;top:0;z-index:6;background:var(--page);box-shadow:0 1px #16345218}
+.bar,.brand,.controls,summary,.era{display:flex;align-items:center}
+.bar{height:100%;padding:0 5vw;justify-content:space-between;max-width:2000px;margin:auto}
+.brand{font:600 clamp(15px,1.4vw,21px)/1.25 var(--sans);gap:13px;text-decoration:none;color:var(--ink);letter-spacing:-.025em}
+.brand .small{display:none}
+.controls{gap:clamp(16px,2.4vw,34px)}
+summary,button{border:0;background:transparent;cursor:pointer;font:600 16px var(--sans);color:var(--ink);min-height:43px;list-style:none;padding:0}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;stroke:currentColor;stroke-width:1.6;margin-right:10px}
+summary span{white-space:pre}
+button{font:600 22px var(--sans);width:43px;border-radius:100%}
+button[aria-pressed=true]{background:var(--ink);color:white}
+summary:hover,details[open] summary,button:hover{color:var(--sea)}
+nav{position:absolute;right:5vw;top:100%;background:var(--page);padding:12px 24px 22px;width:min(420px,90vw);max-height:calc(96dvh - var(--h));overflow:auto;box-shadow:0 14px 35px #102e5026;border-radius:0 0 12px 12px}
+nav a{display:flex;gap:9px;text-decoration:none;padding:12px 0;color:var(--ink);font-size:16px;line-height:1.4}
+nav a:first-child{font-weight:650}
+nav b{min-width:2em;color:var(--sea)}
+.progress{background:#008989;height:3px;transform-origin:0 50%;transform:scaleX(0)}
+.hero{position:relative;background:#c9e6fa;overflow:hidden;isolation:isolate}
+.hero img{width:100%;height:auto;display:block}
+.cover{position:absolute;left:6.5%;top:10%;color:#0b2c52}
+.era{font:600 clamp(14px,1.22vw,28px) var(--sans);gap:1.1vw}
+.era i{height:1px;background:currentColor;width:3vw}
+h1,h2,h3{font-family:var(--sans);font-weight:650;text-wrap:balance}
+h1{font-size:5.08vw;line-height:1.04;margin:1.35vw 0 0;letter-spacing:-.035em}
+article{font:var(--fs)/1.67 var(--sans);padding:clamp(38px,4.3vw,82px) 0 0;color:#192f44}
+article>p,section>p,article h2,h3,aside,blockquote,.end,.formula{max-width:min(var(--measure),89%);margin:0 auto 1.05em}
+p{text-wrap:pretty}
+.lead{font:450 1.21em/1.55 var(--sans);letter-spacing:-.005em;color:var(--ink);margin-bottom:.8em}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+.lead::first-letter{-webkit-initial-letter:2;initial-letter:2;font-weight:550;color:var(--sea);margin-right:3px}
+}
+article h2{font-size:1.94em;line-height:1.19;letter-spacing:-.022em;color:var(--ink);margin:2.05em auto .8em}
+h2>span{display:flex;align-items:center;gap:.7em;color:var(--sea);font:600 .51em var(--sans);margin-bottom:.7em;letter-spacing:0}
+h2>span:after{content:'';width:2.8em;height:2px;background:#d89a29}
+h3{font-size:1.25em;line-height:1.35;letter-spacing:-.02em;margin:1.8em auto .65em;color:var(--ink);font-weight:600}
+section h2+h3{margin-top:1em}
+strong{color:#0a3c56}
+sup{font:600 .68em var(--sans);line-height:0}
+sup a{padding:0 .2em}
+article :target:not(h2),li:target{background:#ffe6a3}
+blockquote{font:500 1.16em/1.55 var(--sans);margin:1.45em auto;padding-left:1.15em;border-left:4px solid #e3a621;color:var(--sea)}
+aside{background:#e5f4ee;padding:1.3em 1.6em;font:1em/1.57 var(--sans);margin:2em auto;color:#134947}
+.history-note{font-size:.92em;background:none;border-left:3px solid #d89a29;padding:.1em 0 .1em 1em;margin:1.45em auto;color:#435b70}
+figure{margin:2em auto 2.15em;max-width:min(40em,94%)}
+.plate{background:#eaf5f8;display:flex;justify-content:space-evenly;align-items:center;padding:.85em .6em;font-family:var(--sans)}
+.night .plate{background:#112d50}
+.plate svg{display:block;width:100%;height:auto;flex:0 1 auto;min-width:0}
+.pair svg,.pair .original{width:49%}
+.profiles svg{width:33.333%}
+@media(max-width:680px){
+.profiles .plate{flex-direction:column;gap:.4em}
+.profiles .plate svg{width:min(95%,210px)}
+.profiles svg+svg{border-top:1px solid #bed7dd;padding-top:.4em}
+}
+#fig1 .plate{background:#fff;outline:1px solid #dae8ec;container-type:inline-size}
+.original{text-align:center;color:var(--ink);font:500 2.2cqw/1.25 var(--sans)}
+.original img{display:block;width:73%;height:auto;margin:0 auto 4.1%}
+.credit{display:block;margin-top:.4em;font-size:.95em}
+.slim{max-width:min(34em,94%)}
+.slim svg{max-width:25em}
+figcaption{font:.79em/1.52 var(--sans);max-width:min(43em,95%);margin:.8em auto 0;color:#475e70;text-wrap:pretty}
+figcaption b{color:var(--sea);font-weight:650;margin-right:.4em;white-space:nowrap}
+.formula{font:500 1.25em var(--sans);text-align:center;margin:1em auto}
+.formula span{display:inline-block;vertical-align:middle}
+.formula span span{display:block;border-top:1.5px solid;padding:0 .25em}
+.end{padding-top:1.3em;margin:2.4em auto 3.5em;border-top:2px solid #e0b34e}
+.end p{margin:0 0 1em}
+.end .next{color:var(--sea);font:600 .86em var(--sans);margin:2.3em 0 .45em}
+.end h2{margin:0;max-width:100%;font-size:1.55em}
+footer{background:#e7f3f4;padding:3.2em 0;font:calc(var(--fs)*.82)/1.62 var(--sans)}
+footer>div{margin:auto;max-width:min(var(--measure),89%)}
+footer h2{font-size:1.6em;margin:0 0 .9em}
+ol{padding-left:1.3em}
+li{margin-bottom:.75em;padding-left:.28em}
+li::marker{color:var(--sea);font-weight:650}
+.up{display:inline-block;margin-top:1em;font-weight:650}
+@media(max-width:900px){:root{--h:60px}.cover{left:5%;top:8%}.era{font-size:1.6vw}.brand{max-width:320px}.bar{padding:0 4vw}.controls{gap:16px}}
+@media(max-width:680px){
+:root{--h:55px}.brand{gap:8px;font-size:17px}.brand svg{width:31px}.brand span:first-of-type,summary span{display:none}.brand .small{display:inline}.controls{gap:10px}summary{font-size:15px}summary svg{margin-right:6px}
+.hero{padding-top:53vw;background-image:linear-gradient(#d1ecff88,#c6e5fa),var(--sky);background-size:250% auto}.hero img{width:162%;max-width:none;margin-left:-62%}
+.hero:before{content:'';position:absolute;inset:0 0 auto;height:63vw;background:linear-gradient(transparent 65%,#c6e5fa 83%,transparent);pointer-events:none}
+.cover{left:5.5%;top:7vw}.era{font-size:3.4vw;gap:2.4vw}.era i{width:7vw}h1{font-size:10.8vw;line-height:1.04;margin-top:4vw}
+.lead{font-size:1.13em}article{line-height:1.58}article h2{font-size:1.64em;margin-top:1.65em}h2>span{font-size:.56em}h3{font-size:1.2em}
+figure,.slim{max-width:100%}.plate{padding:1em .32em}.pair .plate{flex-direction:column;gap:1em}.pair svg,.pair .original{width:min(98%,390px)}
+.original{font-size:clamp(14px,4.4cqw,17.5px)}
+figcaption{max-width:89%;font-size:.82em}.end h2{font-size:1.33em}aside{padding:1em}blockquote{font-size:1.06em}.formula{font-size:1.06em}
+}
+@media print{header,.skip,.up{display:none}.hero{break-after:avoid}article{font-size:12pt}figure,blockquote,aside{break-inside:avoid}h2,h3{break-after:avoid}body{print-color-adjust:exact}footer{font-size:10pt}}
+
+.hero h1{font-size:4.64vw}
+.cover{top:9%}
+nav a.back{border-top:1px solid #c0d7d9;color:var(--sea)}
+figure.lesson{max-width:min(43em,94%);font:inherit}
+.lesson .board{background:#eaf5f8;padding:14px;display:flex;align-items:center;justify-content:center;gap:12px}
+.lesson .board.dark{background:#102d4c;color:white}
+.lesson img,.lesson svg{width:100%;height:auto;display:block;min-width:0}
+.lesson .board>*{min-width:0;flex:1}
+.lesson .board.single{max-width:min(32em,100%);margin:auto;padding:8px 12px}
+.lesson .dark.trails{padding:0;gap:0}
+.lesson svg{overflow:visible;font-family:var(--sans)}
+.lesson .range{display:flex;gap:.8em;justify-content:center;align-items:center;padding:.5em 1em .65em;background:#eaf5f8;color:var(--ink);font-size:.85em;font-weight:600;line-height:1.3;max-width:min(37.647em,100%);margin:auto}
+.range input{height:42px;accent-color:#007472;cursor:ew-resize;flex:1;min-width:64px;margin:0;width:100%}
+.range output{font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
+.lesson .map-scan img{max-width:100%;border:1px solid #c3b293}
+.map-scan{cursor:zoom-in;display:block}
+.catalog{width:min(32em,94%);margin:1.4em auto 1.8em;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left}
+.catalog th,.catalog td{padding:.55em .9em;border-bottom:1px solid #c3d8e0}
+.catalog thead{background:#eaf5f8}
+.catalog tbody th{font-weight:600}
+.catalog caption{text-align:left;color:#4b6476;font-size:.83em;padding-bottom:.65em}
+.catalog tr:last-child td,.catalog tr:last-child th{border-bottom-color:#89b7b7}
+.catalog a{font-weight:600}
+.catalog strong{font-weight:650}
+#plate-map{background:#f1e9d9}
+.prevlink{display:block;font-size:.93em;margin-top:1.5em}
+dialog{border:none;padding:0;width:min(96vw,1600px);max-width:96vw;max-height:95dvh;color:white;background:#0a243b;overscroll-behavior:contain}
+dialog::backdrop{background:#081e30da}
+dialog form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#0a243b;color:white;padding:.2em 1em}
+dialog button{font-size:26px;color:white}dialog button:hover{color:#ffcc63}
+dialog img{display:block;width:max(100%,1050px);height:auto}
+dialog .scroll{overflow:auto;max-height:calc(95dvh - 58px)}
+@media(max-width:680px){
+.hero h1{font-size:10.1vw}.hero .cover{top:7vw}.era{font-size:3.2vw}
+figure.lesson{max-width:100%}.lesson .board{flex-direction:column;gap:14px;padding:15px 2%}
+.lesson .board>*{width:100%;max-width:460px;flex:auto}
+.lesson .board.single{padding:8px 1%}
+.catalog{font-size:.92em;width:92%}.catalog th,.catalog td{padding:.55em .35em}
+.lesson .range{font-size:.83em;padding:.5em .8em;gap:.5em}
+#plate-map img{max-width:400px}
+}
+@media print{.range input,dialog{display:none}.lesson .board{break-inside:avoid}}
+.hero h1{font-size:5.2vw}
+.cover{top:8%}
+nav a.back+a.back{border:0}
+nav{max-height:calc(100dvh - var(--h) - 22px);overflow:auto}
+.lesson .board.single,.lesson .range{width:min(32rem,100%);max-width:100%;margin:auto}
+.lesson .board.single{padding:8px}
+.lesson .board.wider{width:min(100%,39em);padding:0}
+.lesson .board.dark{background:#102d4c}
+.lesson .board.photo{padding:0}
+.lesson .board.photo>*{max-width:none}
+.lesson .map-scan{position:relative;border-radius:0;cursor:zoom-in;height:auto;width:100%;padding:0}
+.map-scan span{position:absolute;right:.5em;bottom:.5em;background:#0a243be6;color:white;font-size:16px;padding:.4em .8em}
+.map-scan:hover span{background:#006a6d}
+#zoom img{width:max(100%,min(3000px,var(--width)));max-width:none}
+#zoom button{flex-shrink:0}
+.equation{color:#124666;text-align:center;font-size:1.08em;font-weight:550;line-height:1.55;font-variant-numeric:tabular-nums}
+.lesson .board.plates{max-width:37em;margin:auto;gap:1em}
+.plates .map-scan img{max-height:490px;object-fit:contain;margin:auto;width:auto}
+.board.plates .map-scan{flex:none;width:auto;max-width:59%}
+.board.plates .map-scan:first-child{max-width:34%}
+#lat5{cursor:crosshair;touch-action:none}
+#lat5 .handle circle{cursor:grab;touch-action:none}
+#lat5:active{cursor:grabbing;touch-action:none}
+#triangle5{touch-action:none}
+#triangle5 .moon-handle{cursor:grab}
+#triangle5:active .moon-handle{cursor:grabbing}
+#triangle5 text{font-variant-numeric:tabular-nums}
+.math{width:min(var(--measure),89%);margin:1.6em auto 1.9em;background:#e8f4ef;color:#124647}
+.math summary{gap:1em;padding:1em 1.1em;font-size:1em;line-height:1.3;color:#005e5b;justify-content:space-between}
+.math summary::after{content:'＋';font-size:1.17em}
+.math[open] summary::after{content:'−'}
+.math>div{padding:.1em 1.1em .7em;font-size:.97em}
+.math p{margin:0 auto .9em;width:auto}
+.math .equation{font-size:1em}
+#fig13 .range{flex-wrap:wrap}
+#fig13 .range input{flex-basis:6em}
+.log5{padding:0 .55em;line-height:1.4;font-size:.9em}
+.log5 b{color:#006963}
+.log5 div+ b{display:block;padding-top:.6em;border-top:1px solid #a9c8d0;margin-top:.7em}
+.lesson .board.table5{display:block;padding:0;width:min(100%,32em);margin:auto}
+.table5 .map-scan{overflow:hidden;aspect-ratio:680/635}
+.board.table5 .map-scan img{position:absolute;width:161.765%;max-width:none;left:-27.94%;top:-32.126%;border:0}
+.board.table5 .map-scan:after{content:'';position:absolute;left:3%;width:94%;top:83.7%;height:5.5%;box-shadow:0 0 0 2px #ffcc4c,0 0 0 2px #562a09 inset;background:#fff04e33}
+.board.table5 .map-scan span{bottom:1%;font-size:14px;padding:.2em .52em}
+.lesson .board.table5>*{max-width:none}
+.catalog td{text-align:right}
+@media(max-width:680px){
+.hero h1{font-size:10vw}.hero .cover{top:7vw}.era{font-size:3.4vw}.hero{padding-top:39vw}.hero:before{height:48vw}
+.lesson .board.plates{flex-direction:row;gap:2%;padding:8px 1%}
+.plates .map-scan span{font-size:11px;padding:4px}
+.board.table5 .map-scan span{font-size:11px}
+.log5{font-size:1em}
+#fig2 .board,#fig5 .board{flex-direction:row;gap:1%;padding:5px}
+#fig2 .board>*,#fig5 .board>*{flex:1;min-width:0}
+#fig2 .board,#fig5 .board{gap:0}
+#fig2 svg text,#fig5 svg text{font-size:21px}
+.equation{font-size:1em}
+}
+
+</style>
+<style>.with-art{max-width:min(var(--measure),89%);margin:0 auto 1.1em;display:flow-root}
+.with-art>p,.with-art>aside{margin:0;max-width:none}
+.with-art.in-note{margin:1.45em auto;max-width:min(var(--measure),89%)}
+.faces{float:right;display:flex;align-items:start;gap:.85em;margin:.15em 0 .38em 1.5em}
+.likeness{width:6.35em;text-align:center;line-height:1.16}
+.duo .likeness{width:5.75em}
+.panorama .likeness{width:13em}
+.in-note .likeness{width:4.95em}
+.likeness button{display:block;width:100%;height:auto;min-height:0;border-radius:0;cursor:zoom-in;color:var(--ink);font:inherit;text-align:center}
+.likeness img{display:block;margin:0 auto .38em;max-width:100%;width:auto;height:6.9em;object-fit:contain;transition:box-shadow .15s}
+.in-note .likeness img{height:4.4em}
+.panorama .likeness img{height:auto}
+.likeness span,.likeness small{display:block;font:600 clamp(14px,.76em,20px)/1.15 var(--sans);text-wrap:balance}
+.likeness small{font-size:clamp(13px,.68em,17px);font-weight:400;color:#456379;margin-top:.15em}
+.likeness button:is(:hover,:focus-visible) img{box-shadow:0 0 0 2px var(--sea)}
+#portrait-view{width:fit-content;height:fit-content;max-width:94vw;max-height:94dvh;overflow:auto;padding:0;border:0;background:var(--page);color:var(--ink);margin:auto}
+#portrait-view form{display:flex;align-items:center;justify-content:space-between;gap:1em;background:#0a243b;color:white;padding:.25rem .6rem .25rem 1rem;font:600 19px/1.2 var(--sans)}
+#portrait-view form strong{color:white}
+#portrait-view button{font-size:28px;flex-shrink:0;color:white}
+#portrait-view button:hover{color:#ffcc63}
+#portrait-view img{display:block;margin:0 auto;width:auto;max-width:min(91vw,960px);max-height:65dvh;object-fit:contain}
+#portrait-view .portrait-credit{font:400 16px/1.43 var(--sans);padding:.8rem 1.1rem;width:min(94vw,24rem);min-width:100%;max-width:100%;overflow-wrap:anywhere}
+#portrait-view .portrait-credit a{color:#006a6e}
+#portrait-view::backdrop{background:#09213fbc}
+@media(max-width:760px){
+.faces{margin-left:.8em}
+.likeness{width:min(27vw,6em)}
+.with-art .likeness img{height:min(31vw,6.5em)}
+.in-note .likeness img{height:23vw}
+.with-art.duo .faces,.with-art.panorama .faces{float:none;justify-content:center;gap:1.55em;margin:.9em auto}
+.with-art.duo .likeness{width:33vw;max-width:7em}
+.panorama .likeness{width:min(88vw,20em)}
+.with-art.panorama img{height:auto}
+}
+@media print{.with-art{break-inside:avoid}}
+</style><style>.reading-period{display:flex;flex:1;align-items:center;justify-content:center;gap:15px;white-space:nowrap;color:var(--sea);font:650 clamp(17px,1.4vw,21px)/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.reading-period::before,.reading-period::after{content:"";width:36px;height:12px;background:linear-gradient(currentColor,currentColor) right center/2px 100% no-repeat,repeating-linear-gradient(to left,transparent 0 8px,currentColor 8px 9px) right center/100% 50% no-repeat;opacity:.52}
+.reading-period::after{transform:scaleX(-1)}
+:root{--dock:calc(44px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--dock)}
+body{padding-bottom:var(--dock)}
+.reading-track{position:fixed;bottom:0;left:0;right:0;height:var(--dock);background:var(--page);box-shadow:0 -1px #16345218}
+.reading-track::before,.reading-track .progress{position:absolute;left:0;top:20px;height:4px;width:100%}
+.reading-track::before{content:"";background:#c3d9d8}
+.progress{background:#007d7d}
+header nav{z-index:2;max-height:calc(100dvh - var(--h) - var(--dock) - 4px)}
+.milestone{position:absolute;top:0;left:var(--at);width:44px;height:44px;transform:translateX(-50%);cursor:pointer;display:none;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.milestone[style]{display:block}
+.event-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;box-sizing:border-box;padding:4px;border-radius:50%;border:1.5px solid #48738a;background:var(--page);box-shadow:0 0 0 2px var(--page);color:var(--ink);--detail:#b85a06;--light:#ec940e;pointer-events:none}
+.event-symbol .accent{stroke:var(--detail)}
+.event-symbol .light{fill:var(--light);stroke:none}
+.event-symbol .survey-points{fill:var(--light);stroke-width:1.35}
+.milestone.passed .event-symbol{background:#006864;border-color:#006864;color:white;--light:#ffd577;--detail:#ffcf65}
+.milestone.current .event-symbol,.milestone.inspect .event-symbol{background:#ffcb64;border-color:#9b5405;color:#0b2f4b;--light:#873f00;--detail:#873f00}
+.milestone:focus-visible{outline:none}
+.milestone:focus-visible .event-symbol{outline:2px solid var(--ink);outline-offset:3px}
+.event-tip{position:absolute;left:var(--tip);bottom:48px;width:min(265px,calc(100vw - 24px));font:550 16px/1.25 var(--sans);text-wrap:balance;padding:12px 16px 14px;box-shadow:0 6px 20px #0b365b2b;border-radius:6px;background:#103454;color:white;display:none;pointer-events:none}
+.event-tip b{display:block;color:#ffcd68;font-weight:650;margin-bottom:3px}
+.milestone.inspect{z-index:1}
+.milestone.inspect .event-tip{display:block}
+article [data-milestone]:target{background:transparent}
+article [data-milestone]:focus-visible{outline-offset:2px}
+@media print{body{padding-bottom:0}}
+@media(max-width:960px){
+.brand span:first-of-type{display:none}.brand .small{display:inline}
+.reading-period{font-size:17px}
+.event-symbol{width:30px;height:30px;padding:3px}
+}
+@media(max-width:600px){
+.reading-period{gap:7px;font-size:16px}
+.reading-period::before,.reading-period::after{width:18px}
+}
+@media(max-width:510px){
+.reading-period::before,.reading-period::after{display:none}
+}
+@media(max-width:430px){
+.bar{padding:0 10px}.controls{gap:0}
+header summary{font-size:0;justify-content:center;width:42px}
+header summary svg{margin:0;width:22px}
+}
+@media(max-width:370px){
+.bar .brand .small{display:none}
+.bar .brand{padding:0 4px}
+}
+@media(forced-colors:active){
+.milestone .event-symbol{forced-color-adjust:none;border-color:CanvasText;background:Canvas;color:CanvasText;--light:currentColor;--detail:currentColor}
+.milestone.passed .event-symbol{background:CanvasText;color:Canvas;--light:currentColor;--detail:currentColor}
+.milestone:is(.current,.inspect) .event-symbol{background:Highlight;color:HighlightText;outline:2px solid CanvasText;--light:currentColor;--detail:currentColor}
+}
+</style><!--
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body id="top">
+<a href="#story" class="skip">До тексту</a>
+<header>
+<div class="bar">
+<a class="brand" href="../index.html" aria-label="До змісту посібника">
+<svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="rotate(23 20 20)"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8.7" ry="16"/><path d="M20 1V39 M4 20H36M7 11Q20 17 33 11M7 29Q20 23 33 29"/></g><circle cx="30" cy="9" r="4.3" fill="#f8b937" stroke="#fcfdf9"/></svg>
+<span>Як людство навчилося вимірювати Землю</span><span class="small">Розділ 5</span></a>
+<div class="reading-period" role="group" aria-label="Історичний період"><span class="period-label">Кінець XVII ст.</span></div>
+<div class="controls">
+<details id="menu">
+<summary aria-label="Зміст розділу"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h11"/></svg>Зміст<span>&nbsp;розділу</span></summary>
+<nav aria-label="Зміст п’ятого розділу">
+<a href="#top"><b>5</b>Від кулі до еліпсоїда</a>
+<a href="#p5.1"><b>5.1</b>Дві форми й одне перевірне передбачення</a>
+<a href="#p5.2"><b>5.2</b>Менша піввісь і довший градус</a>
+<a href="#p5.3"><b>5.3</b>Три значення широти</a>
+<a href="#p5.4"><b>5.4</b>Як портовий час опинився на борту</a>
+<a href="#notes"><b>§</b>Джерела та ілюстрації</a>
+<a class="back" href="../rozdil-4/index.html">← Розділ 4. Тріангуляція та прямокутні координати</a>
+<a class="back" href="../rozdil-3/index.html">← Розділ 3. Мореплавство і карта Меркатора</a>
+<a class="back" href="../rozdil-2/index.html">← Розділ 2. Два числа для точки на земній кулі</a>
+<a class="back" href="../rozdil-1/index.html">← Розділ 1. Перші плани й вимірювання Землі</a>
+<a class="back" href="../index.html#chapters">Усі розділи посібника</a></nav></details>
+<button type="button" id="size" aria-label="Збільшити текст" aria-pressed="false" title="Збільшити текст">Аа</button>
+</div>
+</div>
+<div class="reading-track"><div class="progress" aria-hidden="true"></div><a class="milestone" href="#v5.2" aria-label="1730–1740-ві · Експедиції підтверджують полярне стиснення Землі"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10.6" ry="6.3"/>
+  <ellipse cx="12" cy="12" rx="4.9" ry="6.3" stroke-width="1.4"/>
+  <path d="M1.4 12h21.2" stroke-width="1.45"/>
+  <path class="accent" d="M12 1v3m-2-2 2 2 2-2m-2 21v-3m-2 2 2-2 2 2" stroke-width="1.65"/></svg><span class="event-tip" aria-hidden="true"><b>1730–1740-ві</b>Експедиції підтверджують полярне стиснення Землі</span></a><a class="milestone" href="#v5.4" aria-label="1761–1762 · Морське випробування H4 Гаррісона"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5h5M12 2v3m6.1 2.4 1.7-1.7"/>
+  <circle cx="12" cy="13.5" r="8.6"/>
+  <path d="M12 7v1m-6.5 5.5h1M12 20v-1m6.5-5.5h-1" stroke-width="1.5"/>
+  <path class="accent" d="m8.6 11.2 3.4 2.3 3.1-4.7" stroke-width="2.2"/></svg><span class="event-tip" aria-hidden="true"><b>1761–1762</b>Морське випробування H4 Гаррісона</span></a></div>
+</header>
+
+<main>
+<div class="hero"><img width="2041" height="770" src="../assets/8189f09d57c10b2dcedf.webp" alt="Реконструкція. Учасники експедиції в Андах ведуть спостереження з гірського схилу.">
+<div class="cover"><div class="era">Розділ 5 <i></i> Кінець XVII ст. — 1760-ті роки</div><h1>Від кулі<br>до еліпсоїда</h1></div></div>
+<article id="story" data-period="Кінець XVII ст.">
+<p class="lead">На столі в Паризькій академії наук лежить карта Європи. Уздовж меридіана через Париж уже простягнувся ланцюг трикутників від Дюнкерка до Середземного моря. Тепер належить вибрати місце для наступних вимірювань.</p>
+<p>На півночі й на півдні Франції землеміри отримали різну довжину градуса меридіана. За першими результатами виходило, що Земля витягнута вздовж осі обертання. Розрахунки фізиків давали протилежний результат. Де різниця між передбаченнями буде настільки великою, щоб її можна було впевнено виявити?</p>
+<section aria-labelledby="p5.1">
+<h2 id="p5.1"><span>5.1</span>Дві форми й одне перевірне передбачення</h2>
+<p>Першу підказку дали <a href="../rozdil-4/index.html#fig13">спостереження Ріше</a>. У Каєнні, поблизу екватора, маятник тієї самої довжини коливався повільніше, ніж у Парижі. Отже, там слабше тяжіння. Від нього залежить і напрямок нитки виска, за якою астрономи встановлювали прилади. Чому тяжіння змінюється з широтою?</p>
+<h3>Що змінює обертання</h3>
+<p>За добу точка на екваторі описує коло навколо земної осі. Ближче до полюса радіус цього кола менший, а на самій осі він дорівнює нулю. Щоб тіло рухалося по колу, частина земного притягання має безперервно змінювати напрямок його руху.</p>
+<p>Для спостерігача на Землі зручно описати цей рух, додавши до притягання <strong>відцентрову силу</strong>. Вона спрямована від осі обертання й зростає з відстанню до неї. Сума цих двох сил і є <strong>силою тяжіння</strong>, уздовж якої встановлюється <a href="../rozdil-1/index.html#vertical">нитка виска</a>.</p>
+<figure class="lesson" id="fig1"><div class="board single"><svg id="gravity" role="img" aria-label="Сила тяжіння як сума притягання до центра кулі та відцентрової дії від осі." viewBox="0 0 442 296"><circle cx="139" cy="157" r="105" fill="#d7eaed" stroke="#007773" stroke-width="2"/><polyline points="139,26 139,284" stroke="#517585" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="34,157 244,157" stroke="#82b4c1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/><text x="139" y="18" fill="#123352" text-anchor="middle" font-size="17" font-weight="550">Вісь обертання</text><text x="82" y="177" fill="#517585" text-anchor="middle" font-size="14" font-weight="550">Екватор</text><polyline points="139,85.39 215.79,85.39" stroke="#517585" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="139,157 190,157 266.79,85.39" stroke="#517585" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="215.79,85.39 139,157" stroke="#1268a5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="139,157 144.26,146.21 150.13,152.5 139,157" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="215.79,85.39 266.79,85.39" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="266.79,85.39 255.59,89.69 255.59,81.09 266.79,85.39" stroke="none" stroke-width="0" fill="#bc5b07" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="215.79,85.39 190,157" stroke="#007773" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="190,157 189.75,145 197.84,147.92 190,157" stroke="none" stroke-width="0" fill="#007773" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="215.7921386700129" cy="85.39017219343766" r="5" fill="#123352" stroke="none" stroke-width="1.6"/><circle cx="139" cy="157" r="3" fill="#123352" stroke="none" stroke-width="1.6"/><polyline points="283,95 303,95" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="311" y="100" fill="#1268a5" text-anchor="start" font-size="16" font-weight="550">Притягання</text><polyline points="283,138 303,138" stroke="#bc5b07" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="311" y="143" fill="#bc5b07" text-anchor="start" font-size="16" font-weight="550">Відцентрова дія</text><polyline points="283,181 303,181" stroke="#007773" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="311" y="186" fill="#007773" text-anchor="start" font-size="16" font-weight="550">Сила тяжіння</text></svg></div><figcaption><b>Рис. 5.1</b> Точка на поверхні обертової кулі. Відцентрову дію перебільшено. Уздовж зеленої стрілки встановлюється висок.</figcaption></figure>
+<p>На екваторі відцентрова сила прямо протилежна притяганню, на полюсах вона дорівнює нулю. А в середніх широтах на рис. 5.1 вона ще й змінює напрямок виска. Якби поверхня океану була кулястою, тягарець відхилився б від перпендикуляра до неї в бік екватора. У той самий бік потекла б і вода.</p>
+<p>У спокої поверхня води всюди перпендикулярна до виска. Тож біля екватора рівень води мав би піднятися, а біля полюсів знизитися. Висок, який відхилився від напрямку до центра, підказує, якою має бути форма цієї поверхні.</p>
+<div class="with-art duo" data-period="1687–1690 рр."><div class="faces"><div class="likeness" data-person="Isaac_Newton"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Ісаак Ньютон. Портрет 1689 р."><img src="../assets/c5aca8da2addcfce3012.jpg" alt="Ісаак Ньютон. Портрет 1689 р."><span>Ісаак Ньютон</span><small>Портрет 1689 р.</small></button><div hidden>Ґодфрі Неллер. Портрет Ісаака Ньютона. <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg">Вікісховище ↗</a></div></div><div class="likeness" data-person="Christiaan_Huygens"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Християн Гюйгенс. Портрет 1671 р."><img src="../assets/c58a5cd50aa41fc9a28c.jpg" alt="Християн Гюйгенс. Портрет 1671 р."><span>Християн Гюйгенс</span><small>Портрет 1671 р.</small></button><div hidden>Каспар Нетсхер. Портрет Християна Гюйгенса. <a href="https://commons.wikimedia.org/wiki/File:Caspar_Netscher_-_Christiaan_Huygens%2C_the_astronomer%2C_1671.jpg">Вікісховище ↗</a></div></div></div><p>Ісаак Ньютон у 1687 році й Християн Гюйгенс у 1690-му, виходячи з різних уявлень про притягання, дійшли спільного висновку. Земля, що обертається, має бути ширшою в площині екватора і сплюснутою біля полюсів.<sup><a id="r1" href="#s1">1</a></sup></p></div>
+<p>Як це перевірити? У <a href="../rozdil-1/index.html#fig11">побудові Ератосфена</a> кут між двома висками можна було перенести в центр кулі. Тепер саме кулястість Землі опинилася під сумнівом. Проте за зорями можна й далі визначати, на який кут повернулася вертикаль. Скільки треба пройти вздовж меридіана, щоб цей кут становив один градус?</p>
+<h3 data-period="1718–1720 рр.">Як відрізнити дві форми, стоячи на Землі</h3>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="Jacques_Cassini"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Жак Кассіні. Імовірний портрет"><img src="../assets/b848f3713706cd01c9c5.jpg" alt="Жак Кассіні. Імовірний портрет"><span>Жак Кассіні</span><small>Імовірний портрет</small></button><div hidden>Походження репродукції непевне. У Вікісховищі її подано як портрет Жака Кассіні. <a href="https://commons.wikimedia.org/wiki/File:Jacques_Cassini.jpg">Вікісховище ↗</a></div></div></div><p>У 1718 році французькі астрономи завершили вимірювання вздовж Паризького меридіана. На південь від Парижа тріангуляцію вів <a href="../rozdil-4/index.html#p4.6">Джованні Доменіко Кассіні</a>. Його син Жак Кассіні завершив північну частину мережі й опублікував результати 1720 року. Париж ділив ланцюг трикутників на дві частини. Північна тягнулася до Дюнкерка на узбережжі Північного моря, південна — до Колліура на Середземному морі.<sup><a id="r1b" href="#s1">1</a></sup></p></div>
+<p>Із трикутників на південь від Парижа обчислили відстань уздовж меридіана між паралелями Парижа й Колліура. Вона становила 360 614 <a href="../rozdil-4/index.html#toise">туазів</a>. У французьких вимірюваннях один туаз відповідав приблизно 1,95 м. За зорями на кінцях дуги визначили, на скільки повернулася місцева вертикаль. Ця різниця широт становила 6°18′57″. Поділивши відстань на кут у градусах, Кассіні отримав середню <a href="../rozdil-4/index.html#p4.2">довжину градуса</a>.</p>
+<p class="equation">360 614 / (6 + 18/60 + 57/3 600) ≈ <strong>57 097 туазів</strong>.</p>
+<p>Від Парижа до Дюнкерка різниця широт становила лише близько 2°12′. Після такого самого перерахунку обидві ділянки можна було порівняти.</p>
+<table class="catalog" id="cassini"><caption>Паризький меридіан за даними Жака Кассіні, 1720 рік</caption><thead><tr><th>Ділянка</th><th>Туазів на градус</th></tr></thead><tbody><tr><th>Париж — Дюнкерк, на північ</th><td>56 960</td></tr><tr><th>Париж — Колліур, на південь</th><td>57 097</td></tr></tbody></table>
+<p>Градус меридіана на півночі вийшов на <strong>137 туазів коротшим</strong>. Чому з цього Кассіні зробив висновок, що Земля витягнута вздовж осі обертання?</p>
+<p>Порівняймо дві можливі форми Землі. В обох моделях візьмемо за напрямок виска перпендикуляр до гладкої поверхні, як над спокійною водою. На крутішому вигині перпендикуляр повертається швидше. Для зміни широти на 1° там треба пройти меншу відстань.</p>
+<figure class="lesson" id="fig2"><div class="board "><svg id="flat" role="img" aria-label="За однакового повороту перпендикуляра довша дуга біля полюса." viewBox="0 0 290 353"><text x="145" y="23" fill="#123352" text-anchor="middle" font-size="22" font-weight="650">Сплюснута</text><ellipse cx="145" cy="161" rx="115" ry="82" stroke="#517585" fill="#d7eaed" stroke-width="1.6"/><polyline points="145,36 145,286" stroke="#517585" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="22,161 268,161" stroke="#517585" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><circle cx="145" cy="161" r="3" fill="#123352" stroke="none" stroke-width="1.6"/><rect x="94" y="101" width="102" height="51" fill="#d7eaed" rx="2"/><text x="145" y="121" fill="#123352" text-anchor="middle" font-size="19" font-weight="650">Поворот</text><text x="145" y="146" fill="#123352" text-anchor="middle" font-size="22" font-weight="650">20°</text><polyline points="145,104 145,63" stroke="#007773" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="188.73,111.46 202.76,72.93" stroke="#007773" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,79 146.41,79.01 147.81,79.02 149.22,79.06 150.63,79.1 152.03,79.15 153.43,79.22 154.83,79.3 156.22,79.39 157.62,79.49 159.01,79.61 160.39,79.74 161.77,79.88 163.15,80.03 164.52,80.19 165.88,80.36 167.24,80.55 168.59,80.74 169.94,80.95 171.28,81.17 172.61,81.4 173.93,81.64 175.25,81.89 176.55,82.15 177.85,82.42 179.14,82.7 180.42,82.99 181.7,83.29 182.96,83.6 184.21,83.91 185.45,84.24 186.69,84.58 187.91,84.92 189.12,85.27 190.32,85.64 191.51,86 192.69,86.38 193.85,86.77 195.01,87.16 196.15,87.56 197.28,87.96" stroke="#007773" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="85" y="310" fill="#007773" text-anchor="end" font-size="19" font-weight="550">Полюс</text><rect x="96" y="298" width="125.28741053462802" height="13" fill="#007773" rx="2"/><polyline points="235,161 276,161" stroke="#bc5b07" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="232.82,148.95 271.35,134.93" stroke="#bc5b07" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="260,161 260,160.49 259.99,159.98 259.98,159.47 259.96,158.96 259.94,158.45 259.92,157.94 259.89,157.43 259.86,156.92 259.82,156.41 259.78,155.89 259.73,155.38 259.68,154.87 259.62,154.36 259.56,153.85 259.5,153.34 259.43,152.82 259.35,152.31 259.27,151.8 259.19,151.28 259.1,150.77 259.01,150.26 258.91,149.74 258.81,149.23 258.7,148.71 258.59,148.2 258.47,147.68 258.35,147.16 258.22,146.65 258.09,146.13 257.96,145.61 257.82,145.09 257.67,144.57 257.52,144.05 257.36,143.53 257.2,143.01 257.03,142.49 256.86,141.97 256.68,141.45 256.5,140.92 256.31,140.4" stroke="#bc5b07" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="85" y="338" fill="#bc5b07" text-anchor="end" font-size="19" font-weight="550">Екватор</text><rect x="96" y="326" width="49.42847263553537" height="13" fill="#bc5b07" rx="2"/></svg><svg id="longAxis" role="img" aria-label="У витягнутої моделі довша дуга біля екватора." viewBox="0 0 290 353"><text x="145" y="23" fill="#123352" text-anchor="middle" font-size="22" font-weight="650">Витягнута</text><ellipse cx="145" cy="161" rx="82" ry="115" stroke="#517585" fill="#d7eaed" stroke-width="1.6"/><polyline points="145,36 145,286" stroke="#517585" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="22,161 268,161" stroke="#517585" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><circle cx="145" cy="161" r="3" fill="#123352" stroke="none" stroke-width="1.6"/><rect x="94" y="101" width="102" height="51" fill="#d7eaed" rx="2"/><text x="145" y="121" fill="#123352" text-anchor="middle" font-size="19" font-weight="650">Поворот</text><text x="145" y="146" fill="#123352" text-anchor="middle" font-size="22" font-weight="650">20°</text><polyline points="145,71 145,30" stroke="#007773" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="157.05,73.18 171.07,34.65" stroke="#007773" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,46 145.51,46 146.02,46.01 146.53,46.02 147.04,46.04 147.55,46.06 148.06,46.08 148.57,46.11 149.08,46.14 149.59,46.18 150.11,46.22 150.62,46.27 151.13,46.32 151.64,46.38 152.15,46.44 152.66,46.5 153.18,46.57 153.69,46.65 154.2,46.73 154.72,46.81 155.23,46.9 155.74,46.99 156.26,47.09 156.77,47.19 157.29,47.3 157.8,47.41 158.32,47.53 158.84,47.65 159.35,47.78 159.87,47.91 160.39,48.04 160.91,48.18 161.43,48.33 161.95,48.48 162.47,48.64 162.99,48.8 163.51,48.97 164.03,49.14 164.55,49.32 165.08,49.5 165.6,49.69" stroke="#007773" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="85" y="310" fill="#007773" text-anchor="end" font-size="19" font-weight="550">Полюс</text><rect x="96" y="298" width="49.42847263553535" height="13" fill="#007773" rx="2"/><polyline points="202,161 243,161" stroke="#bc5b07" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="194.54,117.27 233.07,103.24" stroke="#bc5b07" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="227,161 226.99,159.59 226.98,158.19 226.94,156.78 226.9,155.37 226.85,153.97 226.78,152.57 226.7,151.17 226.61,149.78 226.51,148.38 226.39,146.99 226.26,145.61 226.12,144.23 225.97,142.85 225.81,141.48 225.64,140.12 225.45,138.76 225.26,137.41 225.05,136.06 224.83,134.72 224.6,133.39 224.36,132.07 224.11,130.75 223.85,129.45 223.58,128.15 223.3,126.86 223.01,125.58 222.71,124.3 222.4,123.04 222.09,121.79 221.76,120.55 221.42,119.31 221.08,118.09 220.73,116.88 220.36,115.68 220,114.49 219.62,113.31 219.23,112.15 218.84,110.99 218.44,109.85 218.04,108.72" stroke="#bc5b07" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="85" y="338" fill="#bc5b07" text-anchor="end" font-size="19" font-weight="550">Екватор</text><rect x="96" y="326" width="125.287410534628" height="13" fill="#bc5b07" rx="2"/></svg></div><figcaption><b>Рис. 5.2</b> Відрізки під кожною моделлю показують довжини виділених дуг в одному масштабі. Відмінність форм перебільшено.</figcaption></figure>
+<p>На кулі обидві дуги були б однакові. На сплюснутій моделі поверхня біля полюса вигинається повільніше, тож до потрібного повороту там доведеться пройти далі. На витягнутій моделі довша дуга припаде на екватор.</p>
+<p>Але обидві французькі дуги лежали в середніх широтах. Чи вистачало точності спостережень, щоб за такою малою різницею судити про форму всієї Землі? Моделі давали найвиразнішу відмінність біля полюса й екватора. Для широти Лапландії Кассіні передбачав лише <strong>56 508 туазів</strong> на градус — ще менше, ніж під Дюнкерком.<sup><a id="r1c" href="#s1">1</a></sup></p>
+</section>
+<section aria-labelledby="p5.2" data-period="1735–1736 рр.">
+<h2 id="p5.2"><span>5.2</span>Менша піввісь і довший градус</h2>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="Pierre_Louis_Maupertuis"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. П’єр Луї Мопертюї"><img src="../assets/7602f434a939bc2100cb.jpg" alt="П’єр Луї Мопертюї"><span>П’єр Луї Мопертюї</span></button><div hidden>Гравюра з глобусом і картою північної експедиції. <a href="https://commons.wikimedia.org/wiki/File:PierreLouisMaupertuis.jpg">Вікісховище ↗</a></div></div></div><p>У 1735 році французька експедиція вирушила до віцекоролівства Перу. Дугу меридіана вимірювали в Андах, на території сучасного Еквадору, від околиць Кіто до району Куенки. Наступного року група П’єра Луї Мопертюї вирушила до Лапландії, у долину річки Турне.</p></div>
+<p>В Андах ланцюг трикутників охопив понад три градуси широти, у Лапландії — трохи менше одного. Щоб порівняти результати, кожній групі були потрібні дві величини. Яку відстань з півдня на північ охоплює мережа? На скільки за цю відстань змінюється напрямок місцевої вертикалі?</p>
+<h3 data-period="1736 р.">Як виміряли північну дугу</h3>
+<p>Улітку 1736 року на пагорбах обабіч Турне встановили знаки й виміряли кути між напрямками на них. Восени почали спостерігати зорі на кінцях ланцюга. У грудні на льоду річки учасники експедиції послідовно вкладали дерев’яні мірні бруси й так виміряли <a href="../rozdil-4/index.html#p4.1">базис</a> завдовжки близько 14 км.<sup><a id="r2" href="#s2">2</a></sup></p>
+<p>Із базису й кутів обчислили сторони трикутників. Далі, як у <a href="../rozdil-4/index.html#fig12">ланцюзі Пікара</a>, визначили протяжність мережі з півдня на північ. Після приведення відстаней до рівня моря отримали <strong>55 023,47 туаза</strong>, близько 107 км.</p>
+<h3>Як порівняли два виски за 107 кілометрів один від одного</h3>
+<p>З Торніо не видно північного кінця мережі на горі Киттісваара. Зате з обох пунктів видно зорю δ Дракона. Вона проходила майже над головою, трохи на північ від <a href="../rozdil-1/index.html#zenith">зеніту</a>. Щоб виміряти цей невеликий кут, експедиція привезла з Англії <strong id="sector">зенітний сектор</strong> — астрономічний прилад із довгою зоровою трубою, виском і дугою з поділками.</p>
+<figure class="lesson" id="fig3"><div class="board plates"><button class="map-scan" aria-label="Збільшити. Трикутники вздовж річки Турне"><img src="../assets/d60ce88b5bb8fe4bc79b.jpg" alt="Трикутники вздовж річки Турне"><span>Збільшити ↗</span></button><button class="map-scan" aria-label="Збільшити. Зенітний сектор Джорджа Грема"><img src="../assets/7fac0c2451c9f4c3edee.jpg" alt="Зенітний сектор Джорджа Грема"><span>Збільшити ↗</span></button></div><figcaption><b>Рис. 5.3</b> Лапландська експедиція. На карті ланцюг трикутників веде від Торніо внизу до Киттісваари вгорі. На кресленні зенітного сектора під трубою видно дугу зі шкалою.</figcaption></figure>
+<p>На правому кресленні під трубою видно коротку частину кола. Її радіус — майже три метри. Завдяки такому радіусу навіть малому повороту труби відповідало помітне зміщення нитки відносно поділок.</p>
+<p>Коли зоря перетинала <a href="../rozdil-2/index.html#meridian">місцевий меридіан</a> у найвищій точці свого шляху, спостерігач наводив на неї трубу. Нитка виска задавала вертикаль. За шкалою й мікрометричним гвинтом, що давав змогу відлічити частку поділки, визначали кут між напрямком у зеніт і напрямком на зорю. Цей кут називають <strong>зенітною відстанню</strong>.<sup><a id="r2b" href="#s2">2</a></sup></p>
+<p>У північному пункті δ Дракона проходила ближче до зеніту. На скільки саме? Якщо сумістити на кресленні <a href="../rozdil-1/index.html#star-reference">напрямки на далеку зорю</a>, між двома напрямками в зеніт залишиться різниця виміряних кутів.</p>
+<figure class="lesson" id="fig4"><div class="board single dark"><svg id="stars5" role="img" aria-label="У Торніо кут від зеніту до δ Дракона більший. Після суміщення напрямків на зорю видно кут між вертикалями." viewBox="0 0 440 307"><text x="220" y="26" fill="#ffd273" text-anchor="middle" font-size="18" font-weight="650">Одна зоря · δ Дракона</text><g opacity="0.28" ><polyline points="104,195 71.2,80.61" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><circle cx="104" cy="195" r="4" fill="#fff" stroke="none" stroke-width="1.6"/></g><polyline points="220,195 182.24,63.31" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="182.24,63.31 189.46,72.89 181.19,75.26 182.24,63.31" stroke="none" stroke-width="0" fill="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="220,195 306.12,67.33" stroke="#ffd273" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="306.115707134495" y="73.32821382652357" fill="#ffd273" text-anchor="middle" font-size="24" font-weight="550">✦</text><g opacity="0" ><polyline points="202.08,132.52 203.08,132.24 204.08,131.98 205.08,131.74 206.08,131.51 207.09,131.29 208.1,131.1 209.12,130.92 210.14,130.75 211.16,130.6 212.18,130.47 213.21,130.36 214.23,130.26 215.26,130.17 216.29,130.11 217.32,130.06 218.35,130.02 219.38,130 220.41,130 221.44,130.02 222.47,130.05 223.5,130.09 224.53,130.16 225.56,130.24 226.59,130.33 227.61,130.45 228.64,130.58 229.66,130.72 230.68,130.88 231.69,131.06 232.71,131.25 233.72,131.46 234.72,131.69 235.72,131.93 236.72,132.19 237.72,132.46 238.71,132.75 239.69,133.06 240.67,133.38 241.65,133.71 242.62,134.06 243.58,134.43 244.54,134.81 245.49,135.21 246.44,135.62 247.38,136.05 248.31,136.49 249.23,136.94 250.15,137.42 251.06,137.9 251.96,138.4 252.86,138.92 253.74,139.44 254.62,139.99 255.49,140.54 256.35,141.11" stroke="#fff" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><circle cx="220" cy="195" r="4" fill="#fff" stroke="none" stroke-width="1.6"/><text x="104" y="224" fill="#fff" text-anchor="middle" font-size="17" font-weight="650">Торніо</text><text x="104" y="244" fill="#fff" text-anchor="middle" font-size="15" font-weight="550">південний пункт</text><g opacity="0.28" ><polyline points="336,195 368.8,80.61" stroke="#7ae3dc" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><circle cx="336" cy="195" r="4" fill="#7ae3dc" stroke="none" stroke-width="1.6"/></g><polyline points="220,195 257.76,63.31" stroke="#7ae3dc" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="257.76,63.31 258.81,75.26 250.54,72.89 257.76,63.31" stroke="none" stroke-width="0" fill="#7ae3dc" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="220,195 306.12,67.33" stroke="#ffd273" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="306.115707134495" y="73.32821382652357" fill="#ffd273" text-anchor="middle" font-size="24" font-weight="550">✦</text><g opacity="0" ><polyline points="237.92,132.52 238.27,132.62 238.63,132.73 238.98,132.83 239.34,132.94 239.69,133.06 240.05,133.17 240.4,133.28 240.75,133.4 241.1,133.52 241.45,133.64 241.8,133.77 242.15,133.89 242.5,134.02 242.85,134.15 243.2,134.28 243.54,134.41 243.89,134.55 244.23,134.69 244.58,134.83 244.92,134.97 245.26,135.11 245.61,135.26 245.95,135.4 246.29,135.55 246.63,135.7 246.96,135.86 247.3,136.01 247.64,136.17 247.97,136.33 248.31,136.49 248.64,136.65 248.98,136.82 249.31,136.98 249.64,137.15 249.97,137.32 250.3,137.49 250.62,137.67 250.95,137.84 251.28,138.02 251.6,138.2 251.93,138.38 252.25,138.56 252.57,138.75 252.89,138.94 253.21,139.13 253.53,139.32 253.85,139.51 254.16,139.7 254.48,139.9 254.79,140.1 255.11,140.3 255.42,140.5 255.73,140.7 256.04,140.91 256.35,141.11" stroke="#7ae3dc" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><circle cx="220" cy="195" r="4" fill="#7ae3dc" stroke="none" stroke-width="1.6"/><text x="336" y="224" fill="#7ae3dc" text-anchor="middle" font-size="17" font-weight="650">Киттісваара</text><text x="336" y="244" fill="#7ae3dc" text-anchor="middle" font-size="15" font-weight="550">північний пункт</text><g opacity="1" ><polyline points="200.98,128.67 201.66,128.48 202.33,128.3 203.01,128.12 203.69,127.96 204.37,127.79 205.05,127.64 205.74,127.49 206.43,127.35 207.11,127.21 207.8,127.09 208.49,126.97 209.18,126.85 209.88,126.75 210.57,126.65 211.27,126.56 211.96,126.47 212.66,126.39 213.35,126.32 214.05,126.26 214.75,126.2 215.45,126.15 216.15,126.11 216.85,126.07 217.55,126.04 218.25,126.02 218.95,126.01 219.65,126 220.35,126 221.05,126.01 221.75,126.02 222.45,126.04 223.15,126.07 223.85,126.11 224.55,126.15 225.25,126.2 225.95,126.26 226.65,126.32 227.34,126.39 228.04,126.47 228.73,126.56 229.43,126.65 230.12,126.75 230.82,126.85 231.51,126.97 232.2,127.09 232.89,127.21 233.57,127.35 234.26,127.49 234.95,127.64 235.63,127.79 236.31,127.96 236.99,128.12 237.67,128.3 238.34,128.48 239.02,128.67" stroke="#ffb693" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="220,120 220,65" stroke="#ffb693" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="220" y="54" fill="#ffb693" text-anchor="middle" font-size="18" font-weight="650">57′26,93″</text></g><polyline points="24,260 416,260" stroke="#49728a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="23,284 43,284" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="51" y="289" fill="#fff" text-anchor="start" font-size="16" font-weight="550">Зеніт Торніо</text><polyline points="215,284 235,284" stroke="#7ae3dc" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="243" y="289" fill="#7ae3dc" text-anchor="start" font-size="16" font-weight="550">Зеніт Киттісваари</text></svg></div><figcaption><b>Рис. 5.4</b> Різниця широт за δ Дракона після поправок. Жовті лінії показують напрямок на зорю в момент її проходження через меридіан кожного пункту. Кути збільшено.</figcaption></figure>
+<p data-period="1737 р.">Навесні 1737 року експедиція повторила вимірювання за другою зорею — α Дракона. У звіті Мопертюї після внесення поправок наведено два значення різниці широт. За δ Дракона отримали <strong>57′26,93″</strong>, за α Дракона — <strong>57′30,42″</strong>. Для обчислення довжини градуса взяли середнє, записане у звіті як <strong>57′28,67″</strong>.<sup><a id="r3" href="#s3">3</a></sup></p>
+<p>Отже, за 55 023,47 туаза вертикаль повернулася трохи менше ніж на градус. Виміряний кут становить 57 · 60 + 28,67 = 3 448,67″. На повний градус припадає 3 600″.</p>
+<p class="equation">55 023,47 · 3 600 / 3 448,67 ≈ <strong>57 438 туазів</strong>.</p>
+<p>Це на <strong>930 туазів більше</strong>, ніж передбачав Кассіні. У Лапландії градус виявився довшим, ніж на обох <a href="#cassini">французьких ділянках</a>. Тепер варто було перевірити й самі вимірювання у Франції.</p>
+<p data-period="1740-ві рр.">Під час повторної перевірки північної дуги різниця широт Парижа й Дюнкерка зменшилася лише на 14 кутових секунд. За майже тієї самої відстані менший кут дає більшу довжину градуса. Після уточнення відстаней і кутів отримали на півночі близько <strong>57 082</strong> туазів на градус, а на півдні — <strong>57 048</strong>. Різниця змінила знак. У 1740-х роках завершилися й вимірювання в Андах.<sup><a id="r4" href="#s4">4</a></sup></p>
+<table class="catalog" id="v5.2" data-milestone="5.2" tabindex="-1" data-period="1740-ві рр."><caption>Довжина одного градуса меридіана за результатами експедицій XVIII століття</caption><thead><tr><th>Місце вимірювання</th><th>Туазів на градус</th></tr></thead><tbody><tr><th>Анди, поблизу екватора</th><td>≈ 56 753</td></tr><tr><th>Лапландія, біля 66° пн. ш.</th><td>≈ 57 438</td></tr></tbody></table>
+<p>У Лапландії градус виявився довшим, ніж в Андах, приблизно на <strong>685 туазів</strong>. Із двох <a href="#fig2">передбачень</a> підтвердилося те, за яким Земля сплюснута біля полюсів.</p>
+<p>Але на скільки кілометрів полюс ближчий до центра Землі, ніж екватор? Щоб за довжинами дуг оцінити цю різницю, потрібна модель, для якої можна обчислити обидві дуги.</p>
+<h3>Як описати форму Землі двома числами</h3>
+<p>Розітнемо Землю площиною, що проходить через вісь обертання. Коло має один радіус, тому підібрати його одночасно за обома вимірюваннями не вдасться. Візьмемо <strong>еліпс</strong>. Його ширину визначає велика піввісь <i>a</i>, а висоту — мала піввісь <i>b</i>.</p>
+<p>Якщо обертати еліпс навколо коротшої осі, кожна його точка опише паралель. Утворена поверхня — <strong>еліпсоїд обертання</strong>. У цій моделі <i>a</i> є радіусом екватора, а <i>b</i> — відстанню від центра до полюса.</p>
+<figure class="lesson" id="fig5"><div class="board "><svg id="axes5" role="img" aria-label="Еліпс із великою піввіссю 100 і малою 80 міліметрів." viewBox="0 0 290 302"><text x="145" y="23" fill="#123352" text-anchor="middle" font-size="20" font-weight="650">Переріз через вісь</text><ellipse cx="145" cy="135" rx="112" ry="89.6" stroke="#007773" fill="#d7eaed" stroke-width="2"/><polyline points="145,34 145,235" stroke="#517585" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="33,135 257,135" stroke="#517585" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="145,135 257,135" stroke="#007773" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="257,135 245.8,139.3 245.8,130.7 257,135" stroke="none" stroke-width="0" fill="#007773" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,135 145,45.4" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,45.4 149.3,56.6 140.7,56.6 145,45.4" stroke="none" stroke-width="0" fill="#bc5b07" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="145" cy="135" r="4" fill="#123352" stroke="none" stroke-width="1.6"/><text x="201" y="157" fill="#007773" text-anchor="middle" font-size="20" font-weight="650">a</text><text x="128" y="91" fill="#bc5b07" text-anchor="middle" font-size="20" font-weight="650">b</text><text x="145" y="260" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">a = 100 мм</text><text x="145" y="286" fill="#98510b" text-anchor="middle" font-size="18" font-weight="650">b = 80 мм</text></svg><svg id="spin" role="img" aria-label="Обертання еліпса навколо коротшої осі." viewBox="0 0 290 302"><text x="145" y="23" fill="#123352" text-anchor="middle" font-size="20" font-weight="650">Обертання еліпса</text><ellipse cx="145" cy="135" rx="112" ry="92.77994630122438" stroke="#007773" fill="#d0e9e9" stroke-width="2"/><polyline points="145,227.51 148.91,227.46 152.79,227.32 156.64,227.07 160.44,226.73 164.15,226.3 167.78,225.78 171.29,225.16 174.68,224.46 177.92,223.68 181,222.82 183.9,221.88 186.62,220.87 189.13,219.8 191.43,218.66 193.5,217.48 195.33,216.24 196.92,214.96 198.26,213.64 199.34,212.3 200.15,210.93 200.69,209.54 200.97,208.14 200.97,206.74 200.69,205.34 200.15,203.96 199.34,202.59 198.26,201.24 196.92,199.92 195.33,198.64 193.5,197.41 191.43,196.22 189.13,195.09 186.62,194.01 183.9,193.01 181,192.07 177.92,191.21 174.68,190.42 171.29,189.72 167.78,189.11 164.15,188.58 160.44,188.15 156.64,187.81 152.79,187.57 148.91,187.42 145,187.37 141.09,187.42 137.21,187.57 133.36,187.81 129.56,188.15 125.85,188.58 122.22,189.11 118.71,189.72 115.32,190.42 112.08,191.21 109,192.07 106.1,193.01 103.38,194.01 100.87,195.09 98.57,196.22 96.5,197.41 94.67,198.64 93.08,199.92 91.74,201.24 90.66,202.59 89.85,203.96 89.31,205.34 89.03,206.74 89.03,208.14 89.31,209.54 89.85,210.93 90.66,212.3 91.74,213.64 93.08,214.96 94.67,216.24 96.5,217.48 98.57,218.66 100.87,219.8 103.38,220.87 106.1,221.88 109,222.82 112.08,223.68 115.32,224.46 118.71,225.16 122.22,225.78 125.85,226.3 129.56,226.73 133.36,227.07 137.21,227.32 141.09,227.46 145,227.51" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,211.58 151.77,211.5 158.5,211.25 165.17,210.82 171.74,210.24 178.17,209.49 184.45,208.58 190.54,207.52 196.4,206.3 202.01,204.95 207.35,203.45 212.38,201.83 217.08,200.08 221.43,198.22 225.41,196.26 229,194.2 232.18,192.06 234.93,189.85 237.25,187.57 239.11,185.23 240.52,182.86 241.46,180.46 241.94,178.04 241.94,175.61 241.46,173.19 240.52,170.79 239.11,168.42 237.25,166.08 234.93,163.8 232.18,161.59 229,159.44 225.41,157.39 221.43,155.42 217.08,153.57 212.38,151.82 207.35,150.2 202.01,148.7 196.4,147.35 190.54,146.13 184.45,145.07 178.17,144.16 171.74,143.41 165.17,142.82 158.5,142.4 151.77,142.15 145,142.06 138.23,142.15 131.5,142.4 124.83,142.82 118.26,143.41 111.83,144.16 105.55,145.07 99.46,146.13 93.6,147.35 87.99,148.7 82.65,150.2 77.62,151.82 72.92,153.57 68.57,155.42 64.59,157.39 61,159.44 57.82,161.59 55.07,163.8 52.75,166.08 50.89,168.42 49.48,170.79 48.54,173.19 48.06,175.61 48.06,178.04 48.54,180.46 49.48,182.86 50.89,185.23 52.75,187.57 55.07,189.85 57.82,192.06 61,194.2 64.59,196.26 68.57,198.22 72.92,200.08 77.62,201.83 82.65,203.45 87.99,204.95 93.6,206.3 99.46,207.52 105.55,208.58 111.83,209.49 118.26,210.24 124.83,210.82 131.5,211.25 138.23,211.5 145,211.58" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,175.14 152.81,175.04 160.59,174.75 168.29,174.26 175.87,173.58 183.31,172.72 190.55,171.67 197.58,170.44 204.35,169.04 210.83,167.47 216.99,165.75 222.8,163.87 228.23,161.86 233.26,159.71 237.85,157.44 241.99,155.07 245.66,152.59 248.84,150.04 251.52,147.4 253.67,144.71 255.3,141.97 256.39,139.2 256.93,136.4 256.93,133.6 256.39,130.8 255.3,128.03 253.67,125.29 251.52,122.6 248.84,119.96 245.66,117.41 241.99,114.93 237.85,112.56 233.26,110.29 228.23,108.14 222.8,106.13 216.99,104.25 210.83,102.53 204.35,100.96 197.58,99.56 190.55,98.33 183.31,97.28 175.87,96.42 168.29,95.74 160.59,95.25 152.81,94.96 145,94.86 137.19,94.96 129.41,95.25 121.71,95.74 114.13,96.42 106.69,97.28 99.45,98.33 92.42,99.56 85.65,100.96 79.17,102.53 73.01,104.25 67.2,106.13 61.77,108.14 56.74,110.29 52.15,112.56 48.01,114.93 44.34,117.41 41.16,119.96 38.48,122.6 36.33,125.29 34.7,128.03 33.61,130.8 33.07,133.6 33.07,136.4 33.61,139.2 34.7,141.97 36.33,144.71 38.48,147.4 41.16,150.04 44.34,152.59 48.01,155.07 52.15,157.44 56.74,159.71 61.77,161.86 67.2,163.87 73.01,165.75 79.17,167.47 85.65,169.04 92.42,170.44 99.45,171.67 106.69,172.72 114.13,173.58 121.71,174.26 129.41,174.75 137.19,175.04 145,175.14" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,127.94 151.77,127.85 158.5,127.6 165.17,127.18 171.74,126.59 178.17,125.84 184.45,124.93 190.54,123.87 196.4,122.65 202.01,121.3 207.35,119.8 212.38,118.18 217.08,116.43 221.43,114.58 225.41,112.61 229,110.56 232.18,108.41 234.93,106.2 237.25,103.92 239.11,101.58 240.52,99.21 241.46,96.81 241.94,94.39 241.94,91.96 241.46,89.54 240.52,87.14 239.11,84.77 237.25,82.43 234.93,80.15 232.18,77.94 229,75.8 225.41,73.74 221.43,71.78 217.08,69.92 212.38,68.17 207.35,66.55 202.01,65.05 196.4,63.7 190.54,62.48 184.45,61.42 178.17,60.51 171.74,59.76 165.17,59.18 158.5,58.75 151.77,58.5 145,58.42 138.23,58.5 131.5,58.75 124.83,59.18 118.26,59.76 111.83,60.51 105.55,61.42 99.46,62.48 93.6,63.7 87.99,65.05 82.65,66.55 77.62,68.17 72.92,69.92 68.57,71.78 64.59,73.74 61,75.8 57.82,77.94 55.07,80.15 52.75,82.43 50.89,84.77 49.48,87.14 48.54,89.54 48.06,91.96 48.06,94.39 48.54,96.81 49.48,99.21 50.89,101.58 52.75,103.92 55.07,106.2 57.82,108.41 61,110.56 64.59,112.61 68.57,114.58 72.92,116.43 77.62,118.18 82.65,119.8 87.99,121.3 93.6,122.65 99.46,123.87 105.55,124.93 111.83,125.84 118.26,126.59 124.83,127.18 131.5,127.6 138.23,127.85 145,127.94" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,82.63 148.91,82.58 152.79,82.43 156.64,82.19 160.44,81.85 164.15,81.42 167.78,80.89 171.29,80.28 174.68,79.58 177.92,78.79 181,77.93 183.9,76.99 186.62,75.99 189.13,74.91 191.43,73.78 193.5,72.59 195.33,71.36 196.92,70.08 198.26,68.76 199.34,67.41 200.15,66.04 200.69,64.66 200.97,63.26 200.97,61.86 200.69,60.46 200.15,59.07 199.34,57.7 198.26,56.36 196.92,55.04 195.33,53.76 193.5,52.52 191.43,51.34 189.13,50.2 186.62,49.13 183.9,48.12 181,47.18 177.92,46.32 174.68,45.54 171.29,44.84 167.78,44.22 164.15,43.7 160.44,43.27 156.64,42.93 152.79,42.68 148.91,42.54 145,42.49 141.09,42.54 137.21,42.68 133.36,42.93 129.56,43.27 125.85,43.7 122.22,44.22 118.71,44.84 115.32,45.54 112.08,46.32 109,47.18 106.1,48.12 103.38,49.13 100.87,50.2 98.57,51.34 96.5,52.52 94.67,53.76 93.08,55.04 91.74,56.36 90.66,57.7 89.85,59.07 89.31,60.46 89.03,61.86 89.03,63.26 89.31,64.66 89.85,66.04 90.66,67.41 91.74,68.76 93.08,70.08 94.67,71.36 96.5,72.59 98.57,73.78 100.87,74.91 103.38,75.99 106.1,76.99 109,77.93 112.08,78.79 115.32,79.58 118.71,80.28 122.22,80.89 125.85,81.42 129.56,81.85 133.36,82.19 137.21,82.43 141.09,82.58 145,82.63" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 145,221.24 145,223.42 145,225.17 145,226.47 145,227.33 145,227.74 145,227.7 145,227.21 145,226.27 145,224.88 145,223.05 145,220.8 145,218.13 145,215.05 145,211.58 145,207.74 145,203.55 145,199.02 145,194.18 145,189.05 145,183.66 145,178.03 145,172.19 145,166.17 145,160 145,153.71 145,147.32 145,140.88 145,134.41 145,127.94 145,121.5 145,115.13 145,108.86 145,102.71 145,96.72 145,90.92 145,85.33 145,79.99 145,74.91 145,70.12 145,65.65 145,61.52 145,57.75 145,54.35 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 148.91,220.87 152.79,222.67 156.64,224.05 160.44,224.99 164.15,225.49 167.78,225.56 171.29,225.18 174.68,224.36 177.92,223.1 181,221.42 183.9,219.32 186.62,216.8 189.13,213.89 191.43,210.59 193.5,206.93 195.33,202.91 196.92,198.56 198.26,193.91 199.34,188.96 200.15,183.76 200.69,178.31 200.97,172.66 200.97,166.82 200.69,160.83 200.15,154.71 199.34,148.49 198.26,142.21 196.92,135.89 195.33,129.57 193.5,123.28 191.43,117.04 189.13,110.89 186.62,104.86 183.9,98.97 181,93.26 177.92,87.76 174.68,82.48 171.29,77.46 167.78,72.72 164.15,68.28 160.44,64.17 156.64,60.41 152.79,57 148.91,53.98 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 151.77,219.84 158.5,220.63 165.17,220.99 171.74,220.94 178.17,220.47 184.45,219.58 190.54,218.28 196.4,216.57 202.01,214.47 207.35,211.98 212.38,209.11 217.08,205.89 221.43,202.31 225.41,198.41 229,194.2 232.18,189.71 234.93,184.94 237.25,179.94 239.11,174.71 240.52,169.29 241.46,163.7 241.94,157.98 241.94,152.14 241.46,146.21 240.52,140.24 239.11,134.24 237.25,128.24 234.93,122.27 232.18,116.37 229,110.56 225.41,104.86 221.43,99.31 217.08,93.94 212.38,88.77 207.35,83.82 202.01,79.12 196.4,74.7 190.54,70.56 184.45,66.75 178.17,63.26 171.74,60.12 165.17,57.35 158.5,54.96 151.77,52.95 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 152.81,218.45 160.59,217.83 168.29,216.82 175.87,215.41 183.31,213.6 190.55,211.42 197.58,208.86 204.35,205.94 210.83,202.67 216.99,199.08 222.8,195.17 228.23,190.97 233.26,186.5 237.85,181.78 241.99,176.82 245.66,171.67 248.84,166.34 251.52,160.85 253.67,155.24 255.3,149.53 256.39,143.74 256.93,137.92 256.93,132.08 256.39,126.26 255.3,120.47 253.67,114.76 251.52,109.15 248.84,103.66 245.66,98.33 241.99,93.18 237.85,88.22 233.26,83.5 228.23,79.03 222.8,74.83 216.99,70.92 210.83,67.33 204.35,64.06 197.58,61.14 190.55,58.58 183.31,56.4 175.87,54.59 168.29,53.18 160.59,52.17 152.81,51.55 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 151.77,217.05 158.5,215.04 165.17,212.65 171.74,209.88 178.17,206.74 184.45,203.25 190.54,199.44 196.4,195.3 202.01,190.88 207.35,186.18 212.38,181.23 217.08,176.06 221.43,170.69 225.41,165.14 229,159.44 232.18,153.63 234.93,147.73 237.25,141.76 239.11,135.76 240.52,129.76 241.46,123.79 241.94,117.86 241.94,112.02 241.46,106.3 240.52,100.71 239.11,95.29 237.25,90.06 234.93,85.06 232.18,80.29 229,75.8 225.41,71.59 221.43,67.69 217.08,64.11 212.38,60.89 207.35,58.02 202.01,55.53 196.4,53.43 190.54,51.72 184.45,50.42 178.17,49.53 171.74,49.06 165.17,49.01 158.5,49.37 151.77,50.16 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 148.91,216.02 152.79,213 156.64,209.59 160.44,205.83 164.15,201.72 167.78,197.28 171.29,192.54 174.68,187.52 177.92,182.24 181,176.74 183.9,171.03 186.62,165.14 189.13,159.11 191.43,152.96 193.5,146.72 195.33,140.43 196.92,134.11 198.26,127.79 199.34,121.51 200.15,115.29 200.69,109.17 200.97,103.18 200.97,97.34 200.69,91.69 200.15,86.24 199.34,81.04 198.26,76.09 196.92,71.44 195.33,67.09 193.5,63.07 191.43,59.41 189.13,56.11 186.62,53.2 183.9,50.68 181,48.58 177.92,46.9 174.68,45.64 171.29,44.82 167.78,44.44 164.15,44.51 160.44,45.01 156.64,45.95 152.79,47.33 148.91,49.13 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 145,215.65 145,212.25 145,208.48 145,204.35 145,199.88 145,195.09 145,190.01 145,184.67 145,179.08 145,173.28 145,167.29 145,161.14 145,154.87 145,148.5 145,142.06 145,135.59 145,129.12 145,122.68 145,116.29 145,110 145,103.83 145,97.81 145,91.97 145,86.34 145,80.95 145,75.82 145,70.98 145,66.45 145,62.26 145,58.42 145,54.95 145,51.87 145,49.2 145,46.95 145,45.12 145,43.73 145,42.79 145,42.3 145,42.26 145,42.67 145,43.53 145,44.83 145,46.58 145,48.76 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 141.09,216.02 137.21,213 133.36,209.59 129.56,205.83 125.85,201.72 122.22,197.28 118.71,192.54 115.32,187.52 112.08,182.24 109,176.74 106.1,171.03 103.38,165.14 100.87,159.11 98.57,152.96 96.5,146.72 94.67,140.43 93.08,134.11 91.74,127.79 90.66,121.51 89.85,115.29 89.31,109.17 89.03,103.18 89.03,97.34 89.31,91.69 89.85,86.24 90.66,81.04 91.74,76.09 93.08,71.44 94.67,67.09 96.5,63.07 98.57,59.41 100.87,56.11 103.38,53.2 106.1,50.68 109,48.58 112.08,46.9 115.32,45.64 118.71,44.82 122.22,44.44 125.85,44.51 129.56,45.01 133.36,45.95 137.21,47.33 141.09,49.13 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 138.23,217.05 131.5,215.04 124.83,212.65 118.26,209.88 111.83,206.74 105.55,203.25 99.46,199.44 93.6,195.3 87.99,190.88 82.65,186.18 77.62,181.23 72.92,176.06 68.57,170.69 64.59,165.14 61,159.44 57.82,153.63 55.07,147.73 52.75,141.76 50.89,135.76 49.48,129.76 48.54,123.79 48.06,117.86 48.06,112.02 48.54,106.3 49.48,100.71 50.89,95.29 52.75,90.06 55.07,85.06 57.82,80.29 61,75.8 64.59,71.59 68.57,67.69 72.92,64.11 77.62,60.89 82.65,58.02 87.99,55.53 93.6,53.43 99.46,51.72 105.55,50.42 111.83,49.53 118.26,49.06 124.83,49.01 131.5,49.37 138.23,50.16 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 137.19,218.45 129.41,217.83 121.71,216.82 114.13,215.41 106.69,213.6 99.45,211.42 92.42,208.86 85.65,205.94 79.17,202.67 73.01,199.08 67.2,195.17 61.77,190.97 56.74,186.5 52.15,181.78 48.01,176.82 44.34,171.67 41.16,166.34 38.48,160.85 36.33,155.24 34.7,149.53 33.61,143.74 33.07,137.92 33.07,132.08 33.61,126.26 34.7,120.47 36.33,114.76 38.48,109.15 41.16,103.66 44.34,98.33 48.01,93.18 52.15,88.22 56.74,83.5 61.77,79.03 67.2,74.83 73.01,70.92 79.17,67.33 85.65,64.06 92.42,61.14 99.45,58.58 106.69,56.4 114.13,54.59 121.71,53.18 129.41,52.17 137.19,51.55 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 138.23,219.84 131.5,220.63 124.83,220.99 118.26,220.94 111.83,220.47 105.55,219.58 99.46,218.28 93.6,216.57 87.99,214.47 82.65,211.98 77.62,209.11 72.92,205.89 68.57,202.31 64.59,198.41 61,194.2 57.82,189.71 55.07,184.94 52.75,179.94 50.89,174.71 49.48,169.29 48.54,163.7 48.06,157.98 48.06,152.14 48.54,146.21 49.48,140.24 50.89,134.24 52.75,128.24 55.07,122.27 57.82,116.37 61,110.56 64.59,104.86 68.57,99.31 72.92,93.94 77.62,88.77 82.65,83.82 87.99,79.12 93.6,74.7 99.46,70.56 105.55,66.75 111.83,63.26 118.26,60.12 124.83,57.35 131.5,54.96 138.23,52.95 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 141.09,220.87 137.21,222.67 133.36,224.05 129.56,224.99 125.85,225.49 122.22,225.56 118.71,225.18 115.32,224.36 112.08,223.1 109,221.42 106.1,219.32 103.38,216.8 100.87,213.89 98.57,210.59 96.5,206.93 94.67,202.91 93.08,198.56 91.74,193.91 90.66,188.96 89.85,183.76 89.31,178.31 89.03,172.66 89.03,166.82 89.31,160.83 89.85,154.71 90.66,148.49 91.74,142.21 93.08,135.89 94.67,129.57 96.5,123.28 98.57,117.04 100.87,110.89 103.38,104.86 106.1,98.97 109,93.26 112.08,87.76 115.32,82.48 118.71,77.46 122.22,72.72 125.85,68.28 129.56,64.17 133.36,60.41 137.21,57 141.09,53.98 145,51.35" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 148.21,219.66 151.41,220.55 154.6,221.3 157.77,221.92 160.93,222.4 164.06,222.75 167.16,222.97 170.23,223.05 173.26,222.99 176.24,222.8 179.18,222.47 182.07,222.01 184.89,221.41 187.66,220.68 190.36,219.82 192.99,218.82 195.55,217.7 198.02,216.45 200.42,215.08 202.73,213.58 204.95,211.96 207.08,210.22 209.12,208.36 211.05,206.4 212.88,204.32 214.61,202.13 216.23,199.85 217.75,197.46 219.14,194.97 220.43,192.4 221.6,189.73 222.65,186.98 223.58,184.15 224.39,181.24 225.08,178.27 225.64,175.22 226.08,172.12 226.39,168.95 226.58,165.74 226.64,162.48 226.58,159.17 226.39,155.83 226.08,152.45 225.64,149.05 225.08,145.63 224.39,142.19 223.58,138.74 222.65,135.28 221.6,131.83 220.43,128.37 219.14,124.93 217.75,121.51 216.23,118.1 214.61,114.72 212.88,111.37 211.05,108.06 209.12,104.79 207.08,101.57 204.95,98.4 202.73,95.28 200.42,92.23 198.02,89.24 195.55,86.32 192.99,83.48 190.36,80.71 187.66,78.03 184.89,75.44 182.07,72.94 179.18,70.54 176.24,68.23 173.26,66.03 170.23,63.94 167.16,61.95 164.06,60.08 160.93,58.32 157.77,56.68 154.6,55.16 151.41,53.76 148.21,52.49 145,51.35" stroke="#1268a5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="145,218.65 141.79,217.51 138.59,216.24 135.4,214.84 132.23,213.32 129.07,211.68 125.94,209.92 122.84,208.05 119.77,206.06 116.74,203.97 113.76,201.77 110.82,199.46 107.93,197.06 105.11,194.56 102.34,191.97 99.64,189.29 97.01,186.52 94.45,183.68 91.98,180.76 89.58,177.77 87.27,174.72 85.05,171.6 82.92,168.43 80.88,165.21 78.95,161.94 77.12,158.63 75.39,155.28 73.77,151.9 72.25,148.49 70.86,145.07 69.57,141.63 68.4,138.17 67.35,134.72 66.42,131.26 65.61,127.81 64.92,124.37 64.36,120.95 63.92,117.55 63.61,114.17 63.42,110.83 63.36,107.52 63.42,104.26 63.61,101.05 63.92,97.88 64.36,94.78 64.92,91.73 65.61,88.76 66.42,85.85 67.35,83.02 68.4,80.27 69.57,77.6 70.86,75.03 72.25,72.54 73.77,70.15 75.39,67.87 77.12,65.68 78.95,63.6 80.88,61.64 82.92,59.78 85.05,58.04 87.27,56.42 89.58,54.92 91.98,53.55 94.45,52.3 97.01,51.18 99.64,50.18 102.34,49.32 105.11,48.59 107.93,47.99 110.82,47.53 113.76,47.2 116.74,47.01 119.77,46.95 122.84,47.03 125.94,47.25 129.07,47.6 132.23,48.08 135.4,48.7 138.59,49.45 141.79,50.34 145,51.35" stroke="#1268a5" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="145,34 145,236" stroke="#bc5b07" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/><circle cx="226.6444862711981" cy="162.47581118450938" r="5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><text x="145" y="260" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">Еліпсоїд обертання</text><text x="145" y="286" fill="#123352" text-anchor="middle" font-size="19" font-weight="650">Стиснення 20 %</text></svg></div><figcaption><b>Рис. 5.5</b> Обертання навколо малої осі. Стиснення моделі перебільшено.</figcaption></figure>
+<p>Щоб порівнювати моделі різного розміру, різницю півосей ділять на екваторіальний радіус. Це відношення називають <strong>стисненням</strong> і позначають <i>f</i>.</p>
+<p class="equation">f = (a − b) / a</p>
+<p>Наприклад, у навчальної моделі з півосями 100 і 80 мм стиснення становить (100 − 80) / 100 = 0,20, або 20 %. У кулі обидві півосі однакові, тому f = 0.</p>
+<p>На перший погляд результат експедиції суперечить цій побудові. Якщо біля полюса відстань до центра менша, чому там на градус припадає більше кілометрів?</p>
+<h3>Від чого залежить довжина градуса</h3>
+<p>Відстань до центра і вигин поверхні — різні величини. Щоб виміряти вигин меридіана біля певної точки, підберемо коло, яке в невеликій околиці цієї точки якнайточніше повторює криву. Його радіус називають <strong>радіусом кривини</strong>. Центр такого кола може лежати далеко від центра еліпсоїда.</p>
+<figure class="lesson" id="fig6"><div class="board single"><svg id="curve" role="img" aria-label="Коло кривини меридіана торкається еліпса. Його радіус зростає від 64 до 125 міліметрів." viewBox="0 0 434 405"><ellipse cx="217" cy="123" rx="121" ry="96.8" stroke="#007773" fill="#d7eaed" stroke-width="2"/><circle cx="225.7299869381224" cy="152.03189937838192" r="124.15981423107333" fill="none" stroke="#bc5b07" stroke-width="2"/><polyline points="217,123 287.81,44.51" stroke="#1268a5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="225.73,152.03 287.81,44.51" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="217" cy="123" r="5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><circle cx="225.7299869381224" cy="152.03189937838192" r="5" fill="#bc5b07" stroke="#fff" stroke-width="1.6"/><circle cx="287.80989405365904" cy="44.506346125115726" r="6" fill="#123352" stroke="#fff" stroke-width="1.6"/><polyline points="28,354 48,354" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="56" y="359" fill="#1268a5" text-anchor="start" font-size="16" font-weight="550">Центр моделі</text><polyline points="217,354 237,354" stroke="#98510b" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="245" y="359" fill="#98510b" text-anchor="start" font-size="16" font-weight="550">Центр кола кривини</text><text x="217" y="391" fill="#98510b" text-anchor="middle" font-size="20" font-weight="650">Радіус кривини  102,6 мм</text></svg></div><div class="range"><label for="bend">Нахил перпендикуляра</label><input type="range" id="bend" min="0" max="90" step="0.1" value="60"><output for="bend">60°</output></div><figcaption><b>Рис. 5.6</b> Коло кривини меридіана для тієї самої моделі. Довжина помаранчевого радіуса змінюється від 64 мм на екваторі до 125 мм на полюсі.</figcaption></figure>
+<p>На більшому колі для повороту перпендикуляра на 1° треба пройти довшу дугу. Біля полюса коло кривини більше, хоча сам полюс ближчий до центра Землі. Так сплюснута модель пояснює, чому в Лапландії градус довший.</p>
+<p>Тепер спробуймо відтворити на еліпсі саме ту дугу, яку виміряла експедиція. Відома широта Торніо. Чи можна, як у <a href="../rozdil-1/index.html#fig11">методі Ератосфена</a>, відкласти в центрі Землі 57′28,67″ і так знайти північну межу дуги?</p>
+</section>
+<section aria-labelledby="p5.3">
+<h2 id="p5.3"><span>5.3</span>Три значення широти</h2>
+<p>Для цього обидва виски мали б указувати на центр Землі. Але <a href="#sector">зенітним сектором</a> вимірювали кути до зорі від місцевої вертикалі. Чи проходить вона через центр, із цих спостережень невідомо. У кожному пункті нахил місцевої вертикалі до площини екватора визначає <strong>астрономічну широту</strong>. Саме різницю цих широт, 57′28,67″, і дала експедиція.</p>
+<h3>Яку дугу моделі порівнювати з виміряною</h3>
+<p>У моделі спокійного океану висок перпендикулярний до поверхні води. На еліпсоїді йому відповідає <strong>нормаль</strong> — пряма, перпендикулярна до дотичної площини в заданій точці. На рис. 5.7 її показано помаранчевим. Кут нормалі з площиною екватора називають <strong>геодезичною широтою</strong> φ.</p>
+<p>Синя пряма сполучає ту саму точку з центром еліпсоїда, який тут сумістимо з центром мас Землі. Її кут із площиною екватора — <strong>геоцентрична широта</strong>. На <a href="../rozdil-2/index.html#latitude">кулі</a> обидві прямі збігаються. На сплюснутому еліпсоїді це відбувається лише на екваторі й полюсах.</p>
+<figure class="lesson" id="fig7"><div class="board single"><svg id="lat5" role="img" aria-label="Радіус-вектор із центра та нормаль через одну точку. Кути відкладено від площини екватора." viewBox="0 0 420 397"><ellipse cx="197" cy="183" rx="147" ry="117.6" stroke="#007773" fill="#d7eaed" stroke-width="2"/><polyline points="22,183 397,183" stroke="#517585" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/><text x="106" y="205" fill="#517585" text-anchor="middle" font-size="16" font-weight="550">Екватор</text><polyline points="197,37 197,314" stroke="#82b4c1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="341.49,139.23 282.09,79.84" stroke="#517585" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="197,183 311.79,109.54" stroke="#1268a5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="238.32,183 337.95,83.37" stroke="#bc5b07" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="227.32,163.59 227.52,163.91 227.72,164.23 227.91,164.54 228.1,164.87 228.29,165.19 228.47,165.51 228.65,165.84 228.82,166.17 229,166.5 229.16,166.83 229.33,167.16 229.49,167.5 229.65,167.84 229.81,168.18 229.96,168.52 230.11,168.86 230.25,169.2 230.39,169.55 230.53,169.89 230.66,170.24 230.79,170.59 230.92,170.94 231.04,171.29 231.16,171.65 231.28,172 231.39,172.35 231.5,172.71 231.6,173.07 231.7,173.43 231.8,173.79 231.89,174.15 231.98,174.51 232.07,174.87 232.15,175.24 232.23,175.6 232.31,175.97 232.38,176.33 232.44,176.7 232.51,177.06 232.57,177.43 232.62,177.8 232.67,178.17 232.72,178.54 232.77,178.91 232.81,179.28 232.84,179.65 232.88,180.02 232.91,180.39 232.93,180.77 232.95,181.14 232.97,181.51 232.98,181.88 232.99,182.25 233,182.63 233,183" stroke="#1268a5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="262.37,158.96 262.71,159.3 263.04,159.65 263.37,160.01 263.7,160.37 264.02,160.73 264.33,161.1 264.64,161.48 264.95,161.86 265.25,162.24 265.54,162.62 265.83,163.02 266.11,163.41 266.39,163.81 266.66,164.21 266.93,164.62 267.19,165.03 267.44,165.44 267.69,165.86 267.93,166.28 268.16,166.71 268.39,167.13 268.62,167.56 268.84,168 269.05,168.44 269.25,168.88 269.45,169.32 269.64,169.76 269.83,170.21 270.01,170.66 270.18,171.12 270.35,171.57 270.51,172.03 270.66,172.49 270.81,172.96 270.95,173.42 271.08,173.89 271.21,174.36 271.33,174.83 271.44,175.3 271.55,175.77 271.65,176.25 271.74,176.72 271.83,177.2 271.9,177.68 271.98,178.16 272.04,178.64 272.1,179.12 272.15,179.61 272.2,180.09 272.24,180.57 272.27,181.06 272.29,181.54 272.31,182.03 272.32,182.51 272.32,183" stroke="#bc5b07" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="197" cy="183" r="4" fill="#1268a5" stroke="none" stroke-width="1.6"/><circle cx="238.32357739572518" cy="183" r="3" fill="#bc5b07" stroke="none" stroke-width="1.6"/><g opacity="1" class="handle"><circle cx="311.78771498812546" cy="109.53586240759972" r="19" fill="#0077732b" stroke="none" stroke-width="1.6"/><circle cx="311.78771498812546" cy="109.53586240759972" r="8" fill="#007773" stroke="#fff" stroke-width="2"/></g><polyline points="32,339 52,339" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="60" y="344" fill="#1268a5" text-anchor="start" font-size="19" font-weight="550">Геоцентрична</text><text x="332" y="344" fill="#1268a5" text-anchor="middle" font-size="21" font-weight="650">32,6°</text><polyline points="32,372 52,372" stroke="#98510b" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="60" y="377" fill="#98510b" text-anchor="start" font-size="19" font-weight="550">Геодезична φ</text><text x="332" y="377" fill="#98510b" text-anchor="middle" font-size="21" font-weight="650">45,0°</text></svg></div><div class="range"><label for="phi5">Геодезична широта</label><input type="range" id="phi5" min="0" max="90" step="0.1" value="45"><output for="phi5">45°</output></div><figcaption><b>Рис. 5.7</b> Широти однієї точки на еліпсоїді зі стисненням 20 %. Помаранчева нормаль перпендикулярна до сірого відрізка дотичної. Синя пряма проходить через центр еліпсоїда.</figcaption></figure>
+<p>Отже, відклавши 57′28,67″ у центрі еліпса, ми вибрали б іншу дугу. У першому наближенні приймемо, що на обох кінцях дуги висок збігається з нормаллю. Від широти Торніо рухатимемося на північ уздовж меридіана моделі, доки <strong>нормаль не повернеться на 57′28,67″</strong>. Чи збігається довжина цієї дуги з результатом експедиції — 55 023,47 туаза? Добираючи півосі, перевіряють, чи та сама модель відтворює й виміряну дугу в Андах.</p>
+<h3>Коли висок може спотворити результат</h3>
+<p>Чи треба із цих 57′28,67″ окремо відняти вплив <a href="#fig1">відцентрової сили</a>? У моделі Землі, що обертається й перебуває в рівновазі, цю дію вже враховано. Саме під дією сумарної сили тяжіння висок установлюється вздовж нормалі до рівноважної поверхні. Виправляючи його напрямок до центра, ми втратили б відомості про вигин поверхні, який і хотіли виміряти.</p>
+<p>Проте реальні маси розподілені нерівномірно. В Андах пункти спостережень стояли серед гір. Якщо велика гора лежить на північ від приладу, вона притягує тягарець на північ. Протилежний кінець прямовисної лінії вказує трохи південніше, і спостерігач отримує меншу північну широту.</p>
+<figure class="lesson" id="fig8"><div class="board single"><svg id="hill5" role="img" aria-label="Гора на півночі відхиляє тягарець на північ, а зеніт на південь." viewBox="0 0 449 302"><polyline points="0,259 233,249 276,184 308,167 358,58 389,128 406,119 449,221 449,302 0,302 0,259" stroke="none" stroke-width="0" fill="#9bc8c9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="326,128 358,58 389,128 363,110 350,125 346,112 326,128" stroke="none" stroke-width="0" fill="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="0,262 202,253 280,223 340,190 370,213 399,182 449,223 449,302 0,302 0,262" stroke="none" stroke-width="0" fill="#5f989a" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="0,264 449,264" stroke="#123352" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><polyline points="181,25 181,261" stroke="#1268a5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/><polyline points="152.01,38.82 181,147" stroke="#bc5b07" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="181,147 205.07,236.83" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="195.07,236.83 205.07,250.83 215.07,236.83 205.07,222.83 195.07,236.83" stroke="none" stroke-width="0" fill="#98510b" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><rect x="150" y="143" width="62" height="7" fill="#123352" rx="2"/><circle cx="181" cy="147" r="4" fill="#123352" stroke="none" stroke-width="1.6"/><polyline points="163.92,83.25 164.22,83.17 164.53,83.09 164.83,83.01 165.13,82.94 165.44,82.86 165.75,82.79 166.05,82.72 166.36,82.64 166.66,82.58 166.97,82.51 167.28,82.44 167.59,82.38 167.89,82.31 168.2,82.25 168.51,82.19 168.82,82.13 169.13,82.08 169.44,82.02 169.75,81.97 170.06,81.91 170.37,81.86 170.68,81.81 170.99,81.76 171.3,81.72 171.61,81.67 171.92,81.63 172.23,81.59 172.54,81.54 172.85,81.5 173.16,81.47 173.48,81.43 173.79,81.4 174.1,81.36 174.41,81.33 174.73,81.3 175.04,81.27 175.35,81.24 175.67,81.22 175.98,81.19 176.29,81.17 176.61,81.15 176.92,81.13 177.23,81.11 177.55,81.09 177.86,81.07 178.17,81.06 178.49,81.05 178.8,81.04 179.12,81.03 179.43,81.02 179.74,81.01 180.06,81.01 180.37,81 180.69,81 181,81" stroke="#98510b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="138" y="38" fill="#98510b" text-anchor="end" font-size="17" font-weight="550">Зеніт</text><text x="194" y="38" fill="#1268a5" text-anchor="start" font-size="17" font-weight="550">Нормаль</text><text x="173" y="216" fill="#98510b" text-anchor="end" font-size="17" font-weight="550">Висок</text><text x="348" y="170" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Гора</text><text x="72" y="291" fill="#fff" text-anchor="middle" font-size="18" font-weight="650">Південь</text><text x="377" y="291" fill="#fff" text-anchor="middle" font-size="18" font-weight="650">Північ</text></svg></div><figcaption><b>Рис. 5.8а</b> Переріз уздовж меридіана. На відміну від нормалі, напрямок нитки залежить від розподілу мас поблизу пункту. Відхилення перебільшено.</figcaption></figure>
+<div class="with-art duo"><div class="faces"><div class="likeness" data-person="Pierre_Bouguer"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. П’єр Буґе"><img src="../assets/7ff946c818bfd508ba38.jpg" alt="П’єр Буґе"><span>П’єр Буґе</span></button><div hidden>Жан-Батіст Перронно. Портрет П’єра Буґе. Лувр. <a href="https://commons.wikimedia.org/wiki/File:Pierre_Bouguer_-_Jean-Baptiste_Perronneau.jpg">Вікісховище ↗</a></div></div><div class="likeness" data-person="big_La_Condamine"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Шарль Марі де Ла Кондамін"><img src="../assets/932e9e9734fdccf74c40.jpg" alt="Шарль Марі де Ла Кондамін"><span>Шарль Марі де Ла Кондамін</span></button><div hidden>Моріс Кантен де Латур. Репродукція з галереї MacTutor. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/La_Condamine/pictdisplay/">Університет Сент-Ендрюса ↗</a></div></div></div><p>Під час експедиції в Андах П’єр Буґе й Шарль Марі де Ла Кондамін спробували виміряти цей ефект. У 1738 році вони спостерігали зорі з двох пунктів біля вулкана Чимборасо. Один розташовувався на південному схилі, другий — нижче, на захід від гори. За цими спостереженнями Буґе оцінив вплив гори приблизно у <strong>7,5″</strong>.<sup><a id="r6" href="#s6">6</a></sup></p></div>
+<p>Кут між місцевою вертикаллю й нормаллю до обраного еліпсоїда називають <strong>відхиленням прямовисної лінії</strong>. Його складова вздовж меридіана дорівнює різниці астрономічної й геодезичної широт. Друга складова описує відхилення на схід або захід.<sup><a id="r5" href="#s5">5</a></sup></p>
+<p>Як таке відхилення вплине на <a href="#fig4">вимірювання дуги за зорями</a>? Візьмемо два пункти на одному меридіані. Від південного пункту А до північного Б вздовж меридіана рівно 111 км. Нехай за моделлю різниця їхніх широт становить 1°, тобто 3 600″. Порівняймо напрямки в зеніт, перенісши обидві стрілки в одну точку.</p>
+<figure class="lesson" id="fig8b"><div class="board single"><svg id="zenithGap" role="img" aria-label="Без відхилень кут між вертикалями дорівнює 3 600 секундам. Якщо зеніт зміщено на південь на 5 секунд тільки в Б, кут зменшується до 3 595 секунд. Однакові зміщення в А й Б зберігають кут." viewBox="0 0 448 511"><polyline points="19,22 39,22" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="47" y="27" fill="#1268a5" text-anchor="start" font-size="18" font-weight="550">А · південний пункт</text><polyline points="233,22 253,22" stroke="#98510b" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="261" y="27" fill="#98510b" text-anchor="start" font-size="18" font-weight="550">Б · північний пункт</text><polyline points="13,43 435,43" stroke="#a6c9d2" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,177 79.57,124.87 81.06,124.17 82.57,123.51 84.1,122.9 85.64,122.33 87.2,121.8 88.77,121.32 90.36,120.88 91.95,120.49 93.56,120.14 95.18,119.84 96.8,119.58 98.43,119.37 100.07,119.21 101.71,119.09 103.36,119.02 105,119 106.64,119.02 108.29,119.09 109.93,119.21 111.57,119.37 113.2,119.58 114.82,119.84 116.44,120.14 118.05,120.49 119.64,120.88 121.23,121.32 122.8,121.8 124.36,122.33 125.9,122.9 127.43,123.51 128.94,124.17 130.43,124.87 105,177" stroke="none" stroke-width="0" fill="#addeda" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="79.57,124.87 80.44,124.46 81.31,124.06 82.19,123.68 83.07,123.31 83.96,122.95 84.85,122.61 85.75,122.29 86.66,121.98 87.57,121.68 88.48,121.4 89.4,121.14 90.33,120.89 91.25,120.65 92.19,120.43 93.12,120.23 94.06,120.04 95,119.87 95.94,119.71 96.89,119.57 97.84,119.44 98.79,119.33 99.74,119.24 100.7,119.16 101.65,119.1 102.61,119.05 103.56,119.02 104.52,119 105.48,119 106.44,119.02 107.39,119.05 108.35,119.1 109.3,119.16 110.26,119.24 111.21,119.33 112.16,119.44 113.11,119.57 114.06,119.71 115,119.87 115.94,120.04 116.88,120.23 117.81,120.43 118.75,120.65 119.67,120.89 120.6,121.14 121.52,121.4 122.43,121.68 123.34,121.98 124.25,122.29 125.15,122.61 126.04,122.95 126.93,123.31 127.81,123.68 128.69,124.06 129.56,124.46 130.43,124.87" stroke="#007773" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,177 62.92,90.72" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="62.92,90.72 71.69,98.9 63.96,102.67 62.92,90.72" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="55.46406041283424" y="81.43627276819414" fill="#1268a5" text-anchor="middle" font-size="19" font-weight="650">А</text><polyline points="105,177 147.08,90.72" stroke="#98510b" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="147.08,90.72 146.04,102.67 138.31,98.9 147.08,90.72" stroke="none" stroke-width="0" fill="#98510b" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="154.53593958716576" y="81.43627276819413" fill="#98510b" text-anchor="middle" font-size="19" font-weight="650">Б</text><circle cx="105" cy="177" r="5" fill="#123352" stroke="none" stroke-width="1.6"/><text x="182" y="80" fill="#123352" text-anchor="start" font-size="20" font-weight="650">Без відхилень</text><text x="182" y="116" fill="#517585" text-anchor="start" font-size="20" font-weight="550">1° = 3 600″</text><text x="182" y="154" fill="#123352" text-anchor="start" font-size="19" font-weight="550">Різниця широт</text><text x="427" y="154" fill="#007773" text-anchor="end" font-size="23" font-weight="700">3 600″</text><polyline points="13,198 435,198" stroke="#a6c9d2" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,332 79.57,279.87 80.57,279.39 81.58,278.94 82.6,278.5 83.63,278.08 84.66,277.68 85.7,277.31 86.75,276.95 87.8,276.61 88.86,276.29 89.93,275.99 91,275.72 92.08,275.46 93.16,275.22 94.24,275.01 95.33,274.81 96.43,274.64 97.52,274.48 98.62,274.35 99.72,274.24 100.83,274.15 101.93,274.08 103.04,274.03 104.15,274.01 105.25,274 106.36,274.02 107.47,274.05 108.57,274.11 109.68,274.19 110.78,274.29 111.88,274.41 112.98,274.55 114.07,274.71 105,332" stroke="none" stroke-width="0" fill="#fbdbb4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="79.57,279.87 80.16,279.59 80.74,279.32 81.33,279.05 81.91,278.79 82.51,278.54 83.1,278.29 83.7,278.05 84.3,277.82 84.9,277.59 85.51,277.37 86.12,277.16 86.73,276.95 87.34,276.75 87.95,276.56 88.57,276.38 89.19,276.2 89.81,276.02 90.43,275.86 91.06,275.7 91.68,275.55 92.31,275.4 92.94,275.27 93.57,275.14 94.2,275.01 94.84,274.9 95.47,274.79 96.11,274.69 96.75,274.59 97.38,274.5 98.02,274.42 98.66,274.35 99.3,274.28 99.94,274.22 100.59,274.17 101.23,274.12 101.87,274.08 102.52,274.05 103.16,274.03 103.8,274.01 104.45,274 105.09,274 105.74,274 106.38,274.02 107.02,274.04 107.67,274.06 108.31,274.09 108.95,274.13 109.6,274.18 110.24,274.24 110.88,274.3 111.52,274.37 112.16,274.44 112.8,274.53 113.44,274.62 114.07,274.71" stroke="#98510b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,332 62.92,245.72" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="62.92,245.72 71.69,253.9 63.96,257.67 62.92,245.72" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="55.46406041283424" y="236.43627276819416" fill="#1268a5" text-anchor="middle" font-size="19" font-weight="650">А</text><polyline points="105,332 147.52,244.82" stroke="#517585" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><polyline points="140.95,258.3 119.24,251.25" stroke="#517585" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="119.24,251.25 131.22,250.62 128.56,258.8 119.24,251.25" stroke="none" stroke-width="0" fill="#517585" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,332 120.02,237.18" stroke="#98510b" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="120.02,237.18 122.51,248.92 114.02,247.57 120.02,237.18" stroke="none" stroke-width="0" fill="#98510b" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="122.6770945495461" y="226.39121751274945" fill="#98510b" text-anchor="middle" font-size="19" font-weight="650">Б</text><circle cx="105" cy="332" r="5" fill="#123352" stroke="none" stroke-width="1.6"/><text x="182" y="235" fill="#123352" text-anchor="start" font-size="20" font-weight="650">Поворот на 5″ лише в Б</text><text x="182" y="271" fill="#517585" text-anchor="start" font-size="20" font-weight="550">3 600″ − 5″</text><text x="182" y="309" fill="#123352" text-anchor="start" font-size="19" font-weight="550">Різниця широт</text><text x="427" y="309" fill="#98510b" text-anchor="end" font-size="23" font-weight="700">3 595″</text><polyline points="13,353 435,353" stroke="#a6c9d2" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,487 65.44,444.58 66.66,443.48 67.91,442.41 69.19,441.37 70.5,440.38 71.84,439.42 73.2,438.5 74.59,437.61 76,436.77 77.44,435.97 78.89,435.21 80.37,434.49 81.87,433.81 83.39,433.18 84.93,432.58 86.48,432.04 88.04,431.53 89.62,431.08 91.21,430.66 92.82,430.29 94.43,429.97 96.05,429.69 97.68,429.46 99.32,429.28 100.95,429.14 102.6,429.05 104.24,429 105.89,429.01 107.53,429.06 109.17,429.15 110.81,429.29 112.45,429.48 114.07,429.71 105,487" stroke="none" stroke-width="0" fill="#addeda" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="65.44,444.58 66.15,443.93 66.87,443.3 67.59,442.68 68.33,442.06 69.07,441.47 69.83,440.88 70.6,440.31 71.37,439.74 72.16,439.2 72.95,438.66 73.75,438.14 74.56,437.63 75.38,437.13 76.21,436.65 77.04,436.18 77.88,435.73 78.73,435.29 79.59,434.86 80.45,434.45 81.33,434.05 82.2,433.67 83.09,433.3 83.97,432.95 84.87,432.61 85.77,432.28 86.67,431.97 87.59,431.68 88.5,431.4 89.42,431.13 90.34,430.88 91.27,430.65 92.2,430.43 93.14,430.23 94.08,430.04 95.02,429.87 95.96,429.71 96.91,429.57 97.86,429.44 98.81,429.33 99.76,429.24 100.72,429.16 101.67,429.1 102.63,429.05 103.58,429.02 104.54,429 105.5,429 106.45,429.02 107.41,429.05 108.37,429.1 109.32,429.16 110.28,429.24 111.23,429.34 112.18,429.45 113.13,429.57 114.07,429.71" stroke="#007773" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,487 62.48,399.82" stroke="#517585" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><polyline points="69.05,413.3 50.13,426.06" stroke="#517585" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="50.13,426.06 57.01,416.23 61.82,423.36 50.13,426.06" stroke="none" stroke-width="0" fill="#517585" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,487 39.53,416.79" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="39.53,416.79 50.31,422.05 44.02,427.92 39.53,416.79" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="27.934185312937686" y="410.3570317170337" fill="#1268a5" text-anchor="middle" font-size="19" font-weight="650">А</text><polyline points="105,487 147.52,399.82" stroke="#517585" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><polyline points="140.95,413.3 119.24,406.25" stroke="#517585" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="119.24,406.25 131.22,405.62 128.56,413.8 119.24,406.25" stroke="none" stroke-width="0" fill="#517585" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="105,487 120.02,392.18" stroke="#98510b" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="120.02,392.18 122.51,403.92 114.02,402.57 120.02,392.18" stroke="none" stroke-width="0" fill="#98510b" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="122.6770945495461" y="381.39121751274945" fill="#98510b" text-anchor="middle" font-size="19" font-weight="650">Б</text><circle cx="105" cy="487" r="5" fill="#123352" stroke="none" stroke-width="1.6"/><text x="182" y="390" fill="#123352" text-anchor="start" font-size="20" font-weight="650">Поворот на 5″ в А і Б</text><text x="182" y="426" fill="#517585" text-anchor="start" font-size="20" font-weight="550">3 600″ − 5″ + 5″</text><text x="182" y="464" fill="#123352" text-anchor="start" font-size="19" font-weight="550">Різниця широт</text><text x="427" y="464" fill="#007773" text-anchor="end" font-size="23" font-weight="700">3 600″</text></svg></div><figcaption><b>Рис. 5.8б</b> Зеніт у пункті А позначено синім, у Б — помаранчевим. Пунктир показує початкові напрямки. Кути й відхилення збільшено для наочності.</figcaption></figure>
+<p>Коли лише в пункті Б зеніт зміщується на 5″ на південь, стрілка Б наближається до стрілки А. Тепер на ті самі 111 км припадає 3 595″. Якщо за цим виміром обчислити довжину повного градуса, отримаємо 111 000 × 3 600 / 3 595 ≈ <strong>111 154 м</strong>. Через різницю в 5″ градус здається на 154 м довшим.</p>
+<p>Якщо в пункті А зеніт теж зміститься на 5″ на південь, обидві стрілки повернуться разом. Кут між ними знову становитиме 1°. Отже, на результат впливає <strong>різниця відхилень на кінцях дуги</strong>.</p>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="alt_Clairaut"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Алексі Клод Клеро"><img src="../assets/18657ec84c797c9c0937.jpg" alt="Алексі Клод Клеро"><span>Алексі Клод Клеро</span></button><div hidden>Профільний портрет із галереї історії математики MacTutor. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Clairaut/pictdisplay/">Університет Сент-Ендрюса ↗</a></div></div></div><p>Так місцеве тяжіння може вплинути на оцінку стиснення. Звідси ще одна причина вимірювати дуги в різних частинах Землі. У 1743 році Алексі Клод Клеро, учасник північної експедиції, показав, як пов’язане стиснення Землі із загальною зміною тяжіння від екватора до полюса.<sup><a id="r6b" href="#s6">6</a></sup></p></div>
+<p>Порівняння дуг вимагало цілої мережі пунктів. Для визначення власної широти вистачало спостережень з одного місця. Навіть з палуби мореплавець міг виміряти <a href="../rozdil-3/index.html#fig10">висоту Сонця</a>. А як визначити другу координату — довготу? Хитавиця заважала втримати в полі зору труби <a href="../rozdil-4/index.html#fig11">супутник Юпітера</a> й зафіксувати час його зникнення. Як іще дізнатися в морі, котра година на віддаленому меридіані?</p>
+</section>
+<section aria-labelledby="p5.4">
+<h2 id="p5.4"><span>5.4</span>Як портовий час опинився на борту</h2>
+<p>Ще у XVI столітті <a href="../rozdil-3/index.html#p3.3">Гемма Фрізіус запропонував</a> узяти в море годинник, звірений у порту. Через два століття англійським майстрам належало довести, що такий годинник зберігатиме час упродовж переходу через Атлантику. Та як перевірити його після прибуття, якщо різниця між показом годинника й місцевим часом залежить і від довготи?</p>
+<h3 id="v5.4" data-milestone="5.4" tabindex="-1" data-period="1761–1762 рр.">Як перевірили годинник Гаррісона</h3>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="John_Harrison"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Джон Гаррісон"><img src="../assets/6ffab8c70ae00ee42aa7.jpg" alt="Джон Гаррісон"><span>Джон Гаррісон</span></button><div hidden>Портрет англійського годинникаря з його приладами. <a href="https://commons.wikimedia.org/wiki/File:John_Harrison_%28Gem%C3%A4lde%29.jpg">Вікісховище ↗</a></div></div></div><p>На судні маятник розгойдує хитавиця. В англійського майстра Джона Гаррісона в морському годиннику H4 хід регулювало невелике колесо — баланс. Колесо коливалося на осі, закручуючи й розкручуючи тонку спіральну пружину. Зміни температури впливали на хід механізму, тому Гаррісон додав пристрій із двох металів, що при нагріванні розширюються по-різному. Вигинаючись, він змінював робочу довжину пружини.</p></div>
+<p>У листопаді 1761 року Вільям Гаррісон, син майстра, вирушив із Портсмута на Ямайку з H4 на борту. Перед відплиттям у Портсмуті хід годинника перевіряли за астрономічними спостереженнями. За дев’ять діб він відстав на 24 секунди, у середньому на <strong>2⅔ секунди за добу</strong>.<sup><a id="r7" href="#s7">7</a></sup></p>
+<p>Гаррісон вважав, що для мореплавця головне — сталість ходу. Якщо годинник і в морі відставатиме так само, штурман знатиме, скільки секунд додати до показу. За 81 добу набіжить 9 таких дев’ятиденних проміжків, тож поправка становитиме 9 × 24 = <strong>216 секунд</strong>, або 3 хвилини 36 секунд.</p>
+<figure class="lesson" id="fig9"><div class="board pair"><button class="map-scan" aria-label="Збільшити. Морський годинник Гаррісона H4"><img src="../assets/c8b51ea93e3b6cfdff16.jpg" alt="Морський годинник Гаррісона H4"><span>Збільшити ↗</span></button><div class="log5"><b>Портсмут · 1761</b><div>Визначити, на скільки секунд за добу відстає H4.</div><b>Порт-Роял · 1762</b><div>Місцевий час + різниця часу між портами = час Портсмута.</div><b>Звірення</b><div>Порівняти час Портсмута з показом H4 після поправки за 81 добу.</div></div></div><figcaption><b>Рис. 5.9</b> Годинник H4 і порядок звірення під час рейсу на Ямайку. Портсмут лежить східніше, тому різницю часу додають.</figcaption></figure>
+<p>У Порт-Роялі на Ямайці астрономи визначили місцевий час. Знаючи різницю довгот портів, вони могли обчислити, котра година в ту саму мить у Портсмуті. За розрахунком Гаррісона, <strong>після внесення поправки</strong> показ H4 відрізнявся від цього часу приблизно на п’ять секунд.</p>
+<p>Чому ж комісія вимагала ще одного рейсу? Штурман мусить знати добову поправку вже в морі. Якби її дозволили добирати після прибуття, можна було б просто поділити виявлене відставання на кількість діб і отримати ідеальний збіг. Під час першого випробування виникла суперечка, чи достатньо надійно встановили добовий хід H4 до відплиття. Сумніви викликала й точність самої довготи Порт-Рояла.<sup><a id="r7b" href="#s7">7</a></sup></p>
+<p data-period="1764 р.">Перед другим рейсом, до Барбадосу в 1764 році, поправку офіційно заявили заздалегідь. Тепер можна було перевірити, наскільки точно вона передбачала хід годинника в морі.<sup><a id="r7c" href="#s7">7</a></sup></p>
+<p>А як дізнатися час у далекому порту ще посеред океану, якщо на борту немає годинника, якому можна довіряти після кількох тижнів плавання?</p>
+<h3 id="lunar-time">Як прочитати час на небі</h3>
+<p>Корабель може місяцями не заходити в порт, але з його палуби видно, як Місяць переміщується серед <a href="../rozdil-2/index.html#sky-rotation">далеких зір</a>. За годину він зміщується приблизно на ширину свого диска. Якщо на його шляху є яскрава зоря, за зміною кута між нею й Місяцем можна простежити плин часу.</p>
+<p>Цей кут називають <strong>місячною відстанню</strong>. Астрономи обирали зорі, до яких Місяць у певні дні помітно наближався або від яких віддалявся. Для кожної з них обчислювали кути на визначені години за часом Гринвіча. Штурман розв’язував обернену задачу — за кутом знаходив час.</p>
+<p>Тут є одна складність. З палуб різних кораблів у ту саму мить можна побачити різні кути, а таблиця для всіх одна. Спершу подивимося, як за нею знайти час. Потім розберемо, <a href="#moon-triangle">як перерахувати для неї вимір із палуби</a>, ще не знаючи довготи.</p>
+<h3 data-period="1767 р.">Як читати таблицю за 10 січня 1767 року</h3>
+<p>Відкриймо британський «Морський альманах» на січень. Ліворуч стоїть день місяця, поруч — назва зорі. Для 10 січня це Поллукс (<i>Pollux</i>). Угорі години відлічено від сонячного полудня в Гринвічі. Тому <i>6 Hours</i> означає 18:00, а <i>9 Hours</i> — 21:00 за гринвіцьким сонячним часом.<sup><a id="r8" href="#s8">8</a></sup></p>
+<figure class="lesson" id="fig10"><div class="board table5"><button class="map-scan" aria-label="Збільшити. Морський альманах на 1767 рік, с. 9. Місячні відстані за січень"><img src="../assets/b6a45ada7643c81b9b3c.jpg" alt="Морський альманах на 1767 рік, с. 9. Місячні відстані за січень"><span>Збільшити ↗</span></button><svg id="table5" role="img" aria-label="Середина інтервалу між 18 і 21 годиною відповідає куту 47 градусів 5 мінут 33 секунди." viewBox="0 0 500 121"><polyline points="80,60 420,60" stroke="#517585" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="80" y="34" fill="#123352" text-anchor="middle" font-size="20" font-weight="650">47°52′57″</text><circle cx="80" cy="60" r="7" fill="#007773" stroke="#fff" stroke-width="1.6"/><text x="80" y="98" fill="#123352" text-anchor="middle" font-size="20" font-weight="650">18:00</text><text x="250" y="34" fill="#98510b" text-anchor="middle" font-size="20" font-weight="650">47°05′33″</text><circle cx="250" cy="60" r="7" fill="#bc5b07" stroke="#fff" stroke-width="1.6"/><text x="250" y="98" fill="#98510b" text-anchor="middle" font-size="20" font-weight="650">19:30</text><text x="420" y="34" fill="#123352" text-anchor="middle" font-size="20" font-weight="650">46°18′09″</text><circle cx="420" cy="60" r="7" fill="#007773" stroke="#fff" stroke-width="1.6"/><text x="420" y="98" fill="#123352" text-anchor="middle" font-size="20" font-weight="650">21:00</text></svg></div><figcaption><b>Рис. 5.10</b> Місячна відстань до Поллукса 10 січня 1767 року. Крайні значення взято з таблиці. Помаранчевим позначено приклад виміру посередині між ними.</figcaption></figure>
+<p>О 18:00 кут між Місяцем і Поллуксом мав становити <strong>47°52′57″</strong>, а о 21:00 — <strong>46°18′09″</strong>. Якби після перерахунку штурман отримав кут <strong>46°18′09″</strong>, він знайшов би його у стовпці <i>9 Hours</i> і знав би, що в Гринвічі дев’ята вечора. Звідки ж астрономи відлічували ці кути?</p>
+<h3>Чому кут обчислювали з центра Землі</h3>
+<p>З двох віддалених кораблів напрямки на Поллукс <a href="../rozdil-1/index.html#star-reference">практично паралельні</a>. Місяць значно ближчий. З одного корабля його видно трохи ближче до Поллукса, з іншого — трохи далі. Таке видиме зміщення через зміну місця спостереження називають <strong>паралаксом</strong>.</p>
+<p>Якби для кожного корабля друкували кути, видимі з його палуби, довелося б заздалегідь знати, де він буде. Тому для всіх обрали одну точку — центр Землі. Для кожної години астрономи подумки проводили звідти дві прямі, одну до центра Місяця, другу до зорі. Кут між ними й записували в таблицю.</p>
+<figure class="lesson" id="fig11"><div class="board single"><svg id="parallax5" role="img" aria-label="З палуби й із центра Землі напрямки на Поллукс паралельні, а на Місяць різні. Тому різняться й кути." viewBox="0 0 450 350"><circle cx="109" cy="245" r="90.24411338142781" fill="#c2e4e6" stroke="#007773" stroke-width="1.6"/><polyline points="109,245 129,157" stroke="#517585" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><polyline points="109,245 316,42" stroke="#1268a5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="109,245 427,245" stroke="#1268a5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="427,245 415.8,249.3 415.8,240.7 427,245" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="143.98,210.69 144.46,211.19 144.94,211.69 145.4,212.2 145.86,212.72 146.31,213.24 146.76,213.77 147.2,214.31 147.62,214.85 148.05,215.4 148.46,215.95 148.87,216.51 149.26,217.07 149.65,217.64 150.03,218.22 150.41,218.8 150.77,219.39 151.13,219.98 151.48,220.58 151.82,221.18 152.15,221.78 152.47,222.4 152.79,223.01 153.09,223.63 153.39,224.25 153.68,224.88 153.96,225.51 154.23,226.15 154.49,226.79 154.74,227.43 154.99,228.08 155.22,228.73 155.44,229.38 155.66,230.04 155.87,230.7 156.06,231.36 156.25,232.03 156.43,232.69 156.6,233.36 156.76,234.04 156.91,234.71 157.05,235.39 157.18,236.07 157.3,236.75 157.41,237.43 157.51,238.11 157.61,238.8 157.69,239.48 157.76,240.17 157.82,240.86 157.88,241.55 157.92,242.24 157.96,242.93 157.98,243.62 158,244.31 158,245" stroke="#1268a5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="109" cy="245" r="5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><text x="100" y="270" fill="#1268a5" text-anchor="middle" font-size="17" font-weight="650">Центр Землі</text><text x="421" y="235" fill="#1268a5" text-anchor="end" font-size="16" font-weight="600">На Поллукс</text><polyline points="129,157 316,42" stroke="#98510b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="129,157 427,157" stroke="#98510b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="427,157 415.8,161.3 415.8,152.7 427,157" stroke="none" stroke-width="0" fill="#98510b" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="170.74,131.33 170.99,131.75 171.25,132.17 171.49,132.6 171.73,133.03 171.97,133.46 172.21,133.89 172.44,134.32 172.66,134.76 172.88,135.2 173.1,135.64 173.31,136.08 173.52,136.53 173.72,136.97 173.92,137.42 174.11,137.87 174.3,138.33 174.49,138.78 174.67,139.24 174.84,139.7 175.01,140.16 175.18,140.62 175.34,141.08 175.5,141.55 175.65,142.02 175.8,142.48 175.94,142.95 176.08,143.43 176.22,143.9 176.35,144.37 176.47,144.85 176.59,145.32 176.7,145.8 176.81,146.28 176.92,146.76 177.02,147.24 177.11,147.72 177.2,148.21 177.29,148.69 177.37,149.17 177.45,149.66 177.52,150.15 177.58,150.63 177.65,151.12 177.7,151.61 177.75,152.1 177.8,152.59 177.84,153.07 177.88,153.56 177.91,154.05 177.94,154.54 177.96,155.04 177.98,155.53 177.99,156.02 178,156.51 178,157" stroke="#98510b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="129" cy="157" r="5" fill="#98510b" stroke="#fff" stroke-width="1.6"/><text x="122" y="145" fill="#98510b" text-anchor="end" font-size="17" font-weight="650">Палуба</text><text x="421" y="147" fill="#98510b" text-anchor="end" font-size="16" font-weight="600">На Поллукс</text><circle cx="316" cy="42" r="22" fill="#ffcd68" stroke="#98510b" stroke-width="1.3"/><circle cx="316" cy="42" r="3" fill="#123352" stroke="none" stroke-width="1.6"/><text x="353" y="47" fill="#123352" text-anchor="start" font-size="17" font-weight="650">Місяць</text><text x="109" y="310" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Земля</text><polyline points="220,294 240,294" stroke="#98510b" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="248" y="299" fill="#98510b" text-anchor="start" font-size="17" font-weight="550">Кут із палуби</text><polyline points="220,323 240,323" stroke="#1268a5" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="248" y="328" fill="#1268a5" text-anchor="start" font-size="17" font-weight="550">Кут в альманасі</text></svg></div><figcaption><b>Рис. 5.11</b> Одна мить, дві точки відліку. Показано лише вплив паралаксу. Місяць умовно наближено до Землі, щоб різницю кутів було видно.</figcaption></figure>
+<p>При складанні таблиці для моряків астрономи відлічували години за сонячним часом Гринвіча, а кути обчислювали з центра Землі. Як штурман міг перенести туди свій вимір, якщо ще не знав довготи корабля?</p>
+<h3>Що вимірювали з палуби</h3>
+<p>Штурман наводив <strong>секстант</strong> на Поллукс. Крізь прозору частину скла він бачив зорю, а в дзеркалі — відображення Місяця. Повертаючи дзеркало, підводив ближній край місячного диска до зорі. У мить дотику зчитував зі шкали кут між зорею і цим краєм.<sup><a id="r9" href="#s9">9</a></sup></p>
+<figure class="lesson" id="fig12"><div class="board pair dark"><button class="map-scan" aria-label="Збільшити. Секстант Джессі Рамсдена"><img src="../assets/74cda27195de665a48af.jpg" alt="Секстант Джессі Рамсдена"><span>Збільшити ↗</span></button><svg id="lunar" role="img" aria-label="Зорю видно прямо. У полі зору труби відбите зображення Місяця наближається до зорі." viewBox="0 0 372 383"><circle cx="58" cy="52" r="23" fill="#ffd477" stroke="none" stroke-width="1.6"/><circle cx="48" cy="47" r="19" fill="#102d4c" stroke="none" stroke-width="1.6"/><polyline points="286,41 288.12,49.88 297,52 288.12,54.12 286,63 283.88,54.12 275,52 283.88,49.88 286,41" stroke="none" stroke-width="0" fill="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="58,52 186,158 286,52" stroke="#82b4c1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="150,127.79 150.91,126.73 151.86,125.7 152.84,124.69 153.85,123.72 154.88,122.77 155.95,121.86 157.04,120.98 158.16,120.13 159.3,119.32 160.46,118.54 161.65,117.8 162.86,117.09 164.09,116.42 165.34,115.78 166.61,115.19 167.9,114.63 169.2,114.11 170.52,113.62 171.85,113.18 173.19,112.78 174.54,112.42 175.91,112.1 177.28,111.82 178.66,111.58 180.05,111.38 181.44,111.22 182.84,111.11 184.24,111.03 185.64,111 187.04,111.01 188.44,111.06 189.84,111.16 191.24,111.29 192.63,111.47 194.01,111.69 195.39,111.95 196.76,112.25 198.12,112.59 199.47,112.97 200.81,113.39 202.13,113.85 203.44,114.36 204.73,114.9 206.01,115.47 207.27,116.09 208.51,116.74 209.73,117.43 210.93,118.16 212.11,118.92 213.26,119.71 214.39,120.55 215.5,121.41 216.58,122.3 217.63,123.23 218.65,124.19" stroke="#ffd477" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="186" cy="158" r="4" fill="#fff" stroke="none" stroke-width="1.6"/><text x="61" y="99" fill="#ffd477" text-anchor="middle" font-size="16" font-weight="550">Місяць</text><text x="289" y="88" fill="#fff" text-anchor="middle" font-size="16" font-weight="550">Зоря</text><text x="186" y="183" fill="#fff" text-anchor="middle" font-size="17" font-weight="650">Вигляд у трубі</text><circle cx="186" cy="265" r="70" fill="#193e5b" stroke="#82b4c1" stroke-width="2"/><circle cx="183" cy="265" r="34" fill="#ffd477" stroke="none" stroke-width="1.6"/><circle cx="173" cy="258" r="29" fill="#193e5b" stroke="none" stroke-width="1.6"/><circle cx="217" cy="265" r="8" fill="#16334b" stroke="none" stroke-width="1.6"/><polyline points="217,254 219.12,262.88 228,265 219.12,267.12 217,276 214.88,267.12 206,265 214.88,262.88 217,254" stroke="none" stroke-width="0" fill="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="186" cy="265" r="70" fill="none" stroke="#82b4c1" stroke-width="2"/><text x="186" y="362" fill="#8ae5dc" text-anchor="middle" font-size="17" font-weight="650">Край торкається зорі</text></svg></div><figcaption><b>Рис. 5.12</b> Секстант кінця XVIII століття. Дзеркало переміщує зображення Місяця в полі зору труби. Справжнє положення світил за час наведення майже не змінюється.</figcaption></figure>
+<p>Додавши до відліку кутовий радіус Місяця, штурман отримував кут від Поллукса до <strong>центра місячного диска</strong>. Точка спостереження поки що залишалася на палубі.</p>
+<p>Для перерахунку потрібні були ще два виміри. Майже одночасно з місячною відстанню визначали <a href="../rozdil-1/index.html#horizon">висоти над горизонтом</a> обох світил. Спершу за висотою Місяця знайдемо, на який кут зміниться напрямок на нього. Далі нам знадобиться й висота Поллукса, щоб з’ясувати, як зміниться кут між світилами.<sup><a id="r9b" href="#s9">9</a></sup></p>
+<h3 id="moon-triangle">Як знайти паралакс, не знаючи довготи</h3>
+<p>Візьмемо для прикладу три умовні результати спостереження. Вважатимемо, що вже враховано розмір місячного диска й заломлення світла в атмосфері.</p>
+<table class="catalog"><caption>Спостереження з палуби</caption><tbody><tr><th scope="row">Висота центра Місяця</th><td>30°</td></tr><tr><th scope="row">Висота Поллукса</th><td>10°</td></tr><tr><th scope="row">Кут між ними</th><td>46°52′07″</td></tr></tbody></table>
+<p>У наближенні кулі напрямок із корабля <strong>К</strong> до центра Землі <strong>О</strong> завжди спрямований прямовисно вниз. Він утворює з горизонтом прямий кут. Місяць <strong>М</strong> видно на 30° вище горизонту. Отже, у трикутнику ОКМ кут при кораблі вже відомий — <strong>90° + 30° = 120°</strong>.</p>
+<p>Відома й довжина ОК — радіус Землі, близько 6 371 км. Для ОМ візьмемо середню відстань між центрами Землі й Місяця, 384 400 км. Двох сторін і кута навпроти довшої з них досить, щоб за <a href="../rozdil-4/index.html#m4.1">теоремою синусів</a> знайти кут <i>p</i> при Місяці. Саме на цей кут розходяться напрямки на Місяць із палуби й із центра Землі.</p>
+<figure class="lesson" id="fig13"><div class="board single"><svg id="triangle5" role="img" aria-label="О — центр Землі, К — корабель, М — центр Місяця. Зі зростанням висоти Місяця паралакс зменшується." viewBox="0 0 434 400"><circle cx="94" cy="311" r="76" fill="#c2e4e6" stroke="#007773" stroke-width="1.8"/><text x="94" y="360" fill="#123352" text-anchor="middle" font-size="17" font-weight="650">Земля</text><polyline points="94,46 98.24,46.03 102.48,46.14 106.71,46.31 110.95,46.54 115.18,46.85 119.4,47.22 123.62,47.66 127.83,48.17 132.03,48.74 136.22,49.38 140.4,50.09 144.56,50.87 148.72,51.71 152.86,52.62 156.99,53.59 161.1,54.64 165.19,55.74 169.26,56.91 173.32,58.15 177.36,59.45 181.37,60.82 185.36,62.25 189.33,63.74 193.27,65.3 197.19,66.92 201.08,68.6 204.95,70.34 208.78,72.15 212.59,74.02 216.36,75.94 220.11,77.93 223.82,79.98 227.5,82.08 231.15,84.25 234.76,86.47 238.33,88.75 241.87,91.09 245.37,93.48 248.83,95.93 252.25,98.44 255.63,101 258.97,103.61 262.26,106.28 265.52,108.99 268.73,111.76 271.89,114.58 275.01,117.46 278.09,120.38 281.11,123.35 284.09,126.36 287.02,129.43 289.9,132.54 292.73,135.7 295.51,138.9 298.24,142.14 300.91,145.43 303.53,148.76 306.1,152.14 308.62,155.55 311.08,159 313.48,162.5 315.83,166.03 318.12,169.59 320.35,173.2 322.53,176.84 324.65,180.51 326.7,184.22 328.7,187.96 330.64,191.73 332.52,195.53 334.34,199.36 336.09,203.22 337.78,207.1 339.41,211.02 340.98,214.96 342.49,218.92 343.93,222.91 345.31,226.92 346.62,230.95 347.87,235" stroke="#82b4c1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/><polyline points="14,235 418,235" stroke="#517585" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><text x="417" y="269" fill="#123352" text-anchor="end" font-size="16" font-weight="550">Горизонт</text><polyline points="94,235 94,311" stroke="#123352" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="94,251 110,251 110,235" stroke="#123352" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="94,311 283.4,125.65" stroke="#1268a5" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="94,235 283.4,125.65" stroke="#98510b" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="134.7,211.5 134.93,211.89 135.14,212.28 135.36,212.67 135.57,213.07 135.78,213.46 135.98,213.86 136.18,214.26 136.37,214.67 136.56,215.07 136.75,215.48 136.94,215.88 137.12,216.29 137.29,216.7 137.47,217.12 137.63,217.53 137.8,217.95 137.96,218.37 138.11,218.78 138.27,219.21 138.42,219.63 138.56,220.05 138.7,220.48 138.84,220.9 138.97,221.33 139.1,221.76 139.22,222.19 139.34,222.62 139.46,223.05 139.57,223.49 139.68,223.92 139.78,224.35 139.88,224.79 139.97,225.23 140.06,225.67 140.15,226.11 140.23,226.54 140.31,226.99 140.39,227.43 140.46,227.87 140.52,228.31 140.58,228.75 140.64,229.2 140.69,229.64 140.74,230.09 140.79,230.53 140.83,230.98 140.86,231.42 140.9,231.87 140.92,232.32 140.95,232.76 140.97,233.21 140.98,233.66 140.99,234.11 141,234.55 141,235" stroke="#98510b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="241.94,166.22 241.76,166.03 241.58,165.84 241.39,165.65 241.21,165.46 241.03,165.26 240.85,165.07 240.67,164.87 240.49,164.68 240.31,164.48 240.14,164.29 239.96,164.09 239.79,163.89 239.61,163.69 239.44,163.49 239.27,163.29 239.09,163.09 238.92,162.88 238.75,162.68 238.59,162.48 238.42,162.27 238.25,162.07 238.09,161.86 237.92,161.65 237.76,161.44 237.6,161.24 237.43,161.03 237.27,160.82 237.11,160.61 236.95,160.39 236.8,160.18 236.64,159.97 236.48,159.75 236.33,159.54 236.17,159.33 236.02,159.11 235.87,158.89 235.72,158.68 235.57,158.46 235.42,158.24 235.27,158.02 235.12,157.8 234.97,157.58 234.83,157.36 234.69,157.14 234.54,156.91 234.4,156.69 234.26,156.47 234.12,156.24 233.98,156.02 233.84,155.79 233.7,155.56 233.57,155.34 233.43,155.11 233.3,154.88 233.17,154.65" stroke="#743985" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="155.81925288250036" y="218.43558111343867" fill="#98510b" text-anchor="middle" font-size="18" font-weight="650">h</text><text x="248.48475252425914" y="182.24801461671177" fill="#743985" text-anchor="middle" font-size="18" font-weight="650">p</text><circle cx="94" cy="311" r="5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="94" cy="235" r="5" fill="#123352" stroke="#fff" stroke-width="1.6"/><text x="75" y="318" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">О</text><text x="75" y="225" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">К</text><text x="47" y="275" fill="#123352" text-anchor="middle" font-size="16" font-weight="650">90°</text><polyline points="60,271 78,271 102,245" stroke="#517585" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><g opacity="1" class="moon-handle"><circle cx="283.39656765076165" cy="125.65184068324157" r="22" fill="#ffcf661f" stroke="none" stroke-width="1.6"/><circle cx="283.39656765076165" cy="125.65184068324157" r="14" fill="#ffd16f" stroke="#ae6912" stroke-width="1.4"/><circle cx="283.39656765076165" cy="125.65184068324157" r="3" fill="#123352" stroke="none" stroke-width="1.6"/><text x="310.39656765076165" y="131.65184068324157" fill="#123352" text-anchor="middle" font-size="19" font-weight="650">М</text></g><text x="190" y="302" fill="#123352" text-anchor="start" font-size="17" font-weight="550">Кут ОКМ</text><text x="417" y="302" fill="#123352" text-anchor="end" font-size="19" font-weight="650">120°</text><text x="190" y="339" fill="#743985" text-anchor="start" font-size="17" font-weight="550">Паралакс p</text><text x="417" y="339" fill="#743985" text-anchor="end" font-size="19" font-weight="650">49′21″</text><text x="190" y="376" fill="#1268a5" text-anchor="start" font-size="17" font-weight="550">Висота h + p</text><text x="417" y="376" fill="#1268a5" text-anchor="end" font-size="19" font-weight="650">30°49′21″</text></svg></div><div class="range"><label for="moonHeight">Висота Місяця h</label><input type="range" id="moonHeight" min="0" max="90" step="1" value="30"><output for="moonHeight">30°</output></div><figcaption><b>Рис. 5.13</b> Напрямок на Місяць із корабля позначено помаранчевим, із центра Землі — синім. На схемі Місяць наближено. Числа обчислено для відстані 384 400 км.</figcaption></figure>
+<p>За висоти 30° паралакс становить приблизно <strong>49′21″</strong>. Із центра Землі напрямок на Місяць нахилений до площини, паралельної місцевому горизонту, на 30°49′21″. Якби Місяць був у <a href="../rozdil-1/index.html#zenith">зеніті</a>, усі три точки лежали б на одній прямій і поправка дорівнювала б нулю.</p>
+<p>Ось чому довготу можна було визначити пізніше. <strong>Кут при кораблі дав місцевий горизонт.</strong> Для побудови трикутника не потрібно знати, на якому меридіані розташований корабель.</p>
+<details class="math"><summary>Звідки взялися 49′21″ і що брали з таблиць</summary><div>
+<p>Навпроти кута <i>p</i> лежить радіус Землі ОК, а навпроти кута 120° — відстань ОМ. За теоремою синусів</p>
+<p class="equation">sin <i>p</i> = (6 371 / 384 400) · sin 120°.</p>
+<p>Звідси <i>p</i> ≈ 0,8224°, або 49′21″. У морі замість середньої відстані враховували, що Місяць то наближається до Землі, то віддаляється. В альманасі для цього наводили <strong>горизонтальний паралакс</strong> — значення <i>p</i> для висоти 0°. Його синус і є відношенням ОК до ОМ.</p>
+<p>Для першого вибору табличного значення вистачало приблизного часу, оціненого за <a href="../rozdil-3/index.html#fig9">зчисленням шляху</a> й місцевим часом. Отримавши точніший час за Місяцем, розрахунок за потреби повторювали.</p>
+</div></details>
+<h3>Як змінився кут до Поллукса</h3>
+<p>Чи можна тепер просто додати 49′21″ до виміряної місячної відстані? Так було б, якби Поллукс лежав прямо під Місяцем. У нашому прикладі різниця висот лише 20°, а кут між світилами майже 47°. Отже, зоря розташована ще й осторонь.</p>
+<p>З’єднаємо на небі зеніт, Місяць і Поллукс дугами <a href="../rozdil-3/index.html#sphere-triangle">сферичного трикутника</a>. Від зеніту до Місяця маємо 90° − 30° = 60°, до Поллукса — 90° − 10° = 80°. Третю сторону, 46°52′07″, дав секстант. За трьома сторонами можна обчислити кут при зеніті — на скільки розходяться напрямки на світила вздовж горизонту.</p>
+<figure class="lesson" id="fig14"><div class="board single"><svg id="skyTriangle5" role="img" aria-label="Від зеніту до Місяця 60°, до Поллукса 80°. Після поправки Місяць зміщується до зеніту, кут A залишається сталим." viewBox="0 0 434 322"><polyline points="148.73,216.84 218,52 310.36,271.78" stroke="#517585" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="148.73,216.84 151.51,218.81 154.36,220.78 157.27,222.75 160.24,224.71 163.28,226.66 166.38,228.59 169.54,230.52 172.77,232.43 176.05,234.32 179.4,236.18 182.8,238.03 186.26,239.84 189.77,241.63 193.34,243.38 196.96,245.1 200.62,246.78 204.34,248.43 208.09,250.02 211.89,251.58 215.73,253.08 219.6,254.54 223.5,255.95 227.43,257.3 231.39,258.59 235.36,259.83 239.36,261.01 243.37,262.14 247.39,263.2 251.41,264.2 255.44,265.14 259.47,266.01 263.5,266.82 267.52,267.57 271.53,268.26 275.52,268.88 279.5,269.44 283.46,269.94 287.39,270.38 291.3,270.76 295.18,271.08 299.03,271.34 302.84,271.54 306.62,271.69 310.36,271.78" stroke="#007773" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="236.6,96.25 235.95,96.52 235.31,96.77 234.66,97.02 234.01,97.25 233.35,97.48 232.69,97.7 232.03,97.9 231.36,98.1 230.69,98.29 230.02,98.47 229.35,98.64 228.67,98.8 228,98.95 227.31,99.09 226.63,99.22 225.95,99.34 225.26,99.45 224.58,99.55 223.89,99.64 223.2,99.72 222.51,99.79 221.82,99.85 221.12,99.9 220.43,99.94 219.74,99.97 219.04,99.99 218.35,100 217.65,100 216.96,99.99 216.26,99.97 215.57,99.94 214.88,99.9 214.18,99.85 213.49,99.79 212.8,99.72 212.11,99.64 211.42,99.55 210.74,99.45 210.05,99.34 209.37,99.22 208.69,99.09 208,98.95 207.33,98.8 206.65,98.64 205.98,98.47 205.31,98.29 204.64,98.1 203.97,97.9 203.31,97.7 202.65,97.48 201.99,97.25 201.34,97.02 200.69,96.77 200.05,96.52 199.4,96.25" stroke="#123352" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="218" y="28" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Зеніт</text><circle cx="218" cy="52" r="5" fill="#123352" stroke="none" stroke-width="1.6"/><text x="218" y="124" fill="#123352" text-anchor="middle" font-size="19" font-weight="650">A</text><text x="144" y="140" fill="#98510b" text-anchor="middle" font-size="19" font-weight="650">60°</text><text x="294" y="140" fill="#1268a5" text-anchor="middle" font-size="19" font-weight="650">80°</text><polyline points="156.48,198.4 172.75,159.68" stroke="#98510b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="172.75,159.68 172.37,171.67 164.44,168.34 172.75,159.68" stroke="none" stroke-width="0" fill="#98510b" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="148.72962844575926" cy="216.83645114093372" r="11" fill="#ffce67" stroke="#98510b" stroke-width="1.6"/><text x="130.72962844575926" y="222.83645114093372" fill="#98510b" text-anchor="end" font-size="17" font-weight="650">Місяць</text><polyline points="310.36,259.78 313.19,268.95 322.36,271.78 313.19,274.61 310.36,283.78 307.53,274.61 298.36,271.78 307.53,268.95 310.36,259.78" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="328.36049540565443" y="277.78193485457825" fill="#1268a5" text-anchor="start" font-size="17" font-weight="650">Поллукс</text><text x="207" y="299" fill="#007773" text-anchor="middle" font-size="19" font-weight="650">46°52′07″</text></svg></div><figcaption><b>Рис. 5.14</b> Дуги на небі до внесення поправки за паралакс. Стрілка показує, у якому напрямку зміщується Місяць.</figcaption></figure>
+<p>Під час переходу до центра Землі Місяць зміщується до зеніту вздовж тієї самої дуги. Напрямок на далеку зорю практично не змінюється. Отже, <strong>кут при зеніті зберігається</strong>, а сторона від зеніту до Місяця коротшає на 49′21″. За двома сторонами й кутом між ними знаходимо нову місячну відстань — <strong>47°05′33″</strong>. Вона зросла лише на 13′26″.<sup><a id="r10" href="#s10">10</a></sup></p>
+<details class="math"><summary>Як обчислити обидва кути</summary><div>
+<p>Позначимо дуги від зеніту до Місяця й зорі через <i>m</i> і <i>s</i>, кут при зеніті через <i>A</i>, а місячну відстань через <i>d</i>. У сучасному записі теорема косинусів для сферичного трикутника дає</p>
+<p class="equation">cos <i>d</i> = cos <i>m</i> · cos <i>s</i> + sin <i>m</i> · sin <i>s</i> · cos <i>A</i>.</p>
+<p>Спочатку підставляємо три відомі сторони й знаходимо кут між дугами.</p>
+<p class="equation">cos <i>A</i> = (cos <i>d</i> − cos <i>m</i> · cos <i>s</i>) / (sin <i>m</i> · sin <i>s</i>).</p>
+<p>Виходить <i>A</i> ≈ 45°35′16″. Тепер у першій формулі замінюємо 60° на 60° − 49′21″ = 59°10′39″. Залишаємо <i>s</i> = 80° і той самий кут <i>A</i>. Нове значення <i>d</i> ≈ 47°05′33″. Проміжні значення тут показано з округленням до секунди.</p>
+</div></details>
+<h3>Як визначити час між двома табличними значеннями</h3>
+<p>Повернімося до <a href="#fig10">рядка за 10 січня</a>. Від значення на 18:00 кут зменшився на 47°52′57″ − 47°05′33″ = 47′24″. До значення на 21:00 залишилося ще стільки ж.</p>
+<p>За ці три години вважатимемо зміну кута рівномірною. Минула половина проміжку, тобто півтори години. Отже, у Гринвічі було приблизно <strong>19:30</strong>.</p>
+<p>А на кораблі від <a href="../rozdil-3/index.html#p3.3">місцевого сонячного полудня</a> минуло лише шість із половиною годин. Цей короткий проміжок можна було відлічити звичайним годинником. Місцевий час — <strong>18:30</strong>. Полудень тут настав на годину пізніше, ніж у Гринвічі, отже, судно перебувало на <strong>15° західної довготи</strong>.</p>
+<h3>Скільки кілометрів коштують чотири хвилини</h3>
+<p>Якщо помилитися в часі на чотири хвилини, тобто на п’ятнадцяту частину години, помилка в довготі становитиме 1°. Якій відстані на поверхні Землі відповідає така помилка?</p>
+<figure class="lesson" id="fig15"><div class="board single"><svg id="arcs5" role="img" aria-label="Дуга між двома меридіанами коротшає зі збільшенням широти." viewBox="0 0 418 378"><circle cx="209" cy="170" r="133" fill="#d7eaed" stroke="#007773" stroke-width="2"/><polyline points="209,297.19 202.04,297.01 195.1,296.49 188.19,295.62 181.35,294.41 174.58,292.85 167.9,290.96 161.34,288.74 154.9,286.19 148.62,283.33 142.5,280.15 136.56,276.67 130.82,272.9 125.3,268.84 120.01,264.52 114.95,259.94 110.16,255.11 105.64,250.04 101.4,244.76 97.46,239.27 93.82,233.59 90.5,227.74 87.5,221.73 84.83,215.58 82.51,209.3 80.53,202.92 78.91,196.44 77.64,189.9 76.73,183.29 76.18,176.66 76,170 76.18,163.34 76.73,156.71 77.64,150.1 78.91,143.56 80.53,137.08 82.51,130.7 84.83,124.42 87.5,118.27 90.5,112.26 93.82,106.41 97.46,100.73 101.4,95.24 105.64,89.96 110.16,84.89 114.95,80.06 120.01,75.48 125.3,71.16 130.82,67.1 136.56,63.33 142.5,59.85 148.62,56.67 154.9,53.81 161.34,51.26 167.9,49.04 174.58,47.15 181.35,45.59 188.19,44.38 195.1,43.51 202.04,42.99 209,42.81" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 202.97,298.03 196.96,298.52 190.98,298.66 185.05,298.45 179.19,297.89 173.41,296.97 167.72,295.71 162.15,294.1 156.71,292.15 151.41,289.87 146.27,287.26 141.3,284.33 136.51,281.08 131.93,277.53 127.55,273.68 123.4,269.55 119.49,265.15 115.82,260.49 112.4,255.58 109.25,250.43 106.37,245.07 103.78,239.49 101.47,233.73 99.46,227.79 97.74,221.7 96.34,215.46 95.24,209.1 94.45,202.63 93.98,196.07 93.82,189.44 93.98,182.76 94.45,176.04 95.24,169.31 96.34,162.57 97.74,155.86 99.46,149.19 101.47,142.57 103.78,136.03 106.37,129.58 109.25,123.24 112.4,117.03 115.82,110.97 119.49,105.07 123.4,99.34 127.55,93.81 131.93,88.49 136.51,83.39 141.3,78.53 146.27,73.92 151.41,69.57 156.71,65.5 162.15,61.72 167.72,58.23 173.41,55.04 179.19,52.18 185.05,49.63 190.98,47.42 196.96,45.54 202.97,44 209,42.81" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 205.52,298.78 202.05,300.01 198.6,300.89 195.17,301.41 191.79,301.57 188.45,301.37 185.17,300.81 181.95,299.89 178.81,298.61 175.75,296.99 172.78,295.01 169.91,292.69 167.15,290.04 164.5,287.05 161.98,283.75 159.58,280.13 157.32,276.21 155.2,272 153.23,267.51 151.41,262.76 149.75,257.75 148.25,252.5 146.92,247.02 145.75,241.33 144.77,235.45 143.95,229.38 143.32,223.16 142.86,216.79 142.59,210.29 142.5,203.68 142.59,196.97 142.86,190.2 143.32,183.36 143.95,176.5 144.77,169.61 145.75,162.72 146.92,155.86 148.25,149.03 149.75,142.26 151.41,135.57 153.23,128.97 155.2,122.48 157.32,116.13 159.58,109.92 161.98,103.88 164.5,98.01 167.15,92.35 169.91,86.9 172.78,81.67 175.75,76.69 178.81,71.96 181.95,67.5 185.17,63.33 188.45,59.44 191.79,55.86 195.17,52.59 198.6,49.65 202.05,47.03 205.52,44.75 209,42.81" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 209,299.05 209,300.56 209,301.71 209,302.49 209,302.92 209,302.98 209,302.68 209,302.01 209,300.98 209,299.59 209,297.85 209,295.75 209,293.32 209,290.54 209,287.43 209,284 209,280.26 209,276.22 209,271.88 209,267.27 209,262.39 209,257.26 209,251.88 209,246.29 209,240.48 209,234.48 209,228.3 209,221.97 209,215.49 209,208.89 209,202.18 209,195.38 209,188.51 209,181.59 209,174.64 209,167.68 209,160.72 209,153.79 209,146.9 209,140.08 209,133.34 209,126.7 209,120.18 209,113.79 209,107.56 209,101.5 209,95.63 209,89.96 209,84.51 209,79.29 209,74.33 209,69.62 209,65.19 209,61.05 209,57.21 209,53.68 209,50.46 209,47.57 209,45.02 209,42.81" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 212.48,298.78 215.95,300.01 219.4,300.89 222.83,301.41 226.21,301.57 229.55,301.37 232.83,300.81 236.05,299.89 239.19,298.61 242.25,296.99 245.22,295.01 248.09,292.69 250.85,290.04 253.5,287.05 256.02,283.75 258.42,280.13 260.68,276.21 262.8,272 264.77,267.51 266.59,262.76 268.25,257.75 269.75,252.5 271.08,247.02 272.25,241.33 273.23,235.45 274.05,229.38 274.68,223.16 275.14,216.79 275.41,210.29 275.5,203.68 275.41,196.97 275.14,190.2 274.68,183.36 274.05,176.5 273.23,169.61 272.25,162.72 271.08,155.86 269.75,149.03 268.25,142.26 266.59,135.57 264.77,128.97 262.8,122.48 260.68,116.13 258.42,109.92 256.02,103.88 253.5,98.01 250.85,92.35 248.09,86.9 245.22,81.67 242.25,76.69 239.19,71.96 236.05,67.5 232.83,63.33 229.55,59.44 226.21,55.86 222.83,52.59 219.4,49.65 215.95,47.03 212.48,44.75 209,42.81" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 215.03,298.03 221.04,298.52 227.02,298.66 232.95,298.45 238.81,297.89 244.59,296.97 250.28,295.71 255.85,294.1 261.29,292.15 266.59,289.87 271.73,287.26 276.7,284.33 281.49,281.08 286.07,277.53 290.45,273.68 294.6,269.55 298.51,265.15 302.18,260.49 305.6,255.58 308.75,250.43 311.63,245.07 314.22,239.49 316.53,233.73 318.54,227.79 320.26,221.7 321.66,215.46 322.76,209.1 323.55,202.63 324.02,196.07 324.18,189.44 324.02,182.76 323.55,176.04 322.76,169.31 321.66,162.57 320.26,155.86 318.54,149.19 316.53,142.57 314.22,136.03 311.63,129.58 308.75,123.24 305.6,117.03 302.18,110.97 298.51,105.07 294.6,99.34 290.45,93.81 286.07,88.49 281.49,83.39 276.7,78.53 271.73,73.92 266.59,69.57 261.29,65.5 255.85,61.72 250.28,58.23 244.59,55.04 238.81,52.18 232.95,49.63 227.02,47.42 221.04,45.54 215.03,44 209,42.81" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 215.96,297.01 222.9,296.49 229.81,295.62 236.65,294.41 243.42,292.85 250.1,290.96 256.66,288.74 263.1,286.19 269.38,283.33 275.5,280.15 281.44,276.67 287.18,272.9 292.7,268.84 297.99,264.52 303.05,259.94 307.84,255.11 312.36,250.04 316.6,244.76 320.54,239.27 324.18,233.59 327.5,227.74 330.5,221.73 333.17,215.58 335.49,209.3 337.47,202.92 339.09,196.44 340.36,189.9 341.27,183.29 341.82,176.66 342,170 341.82,163.34 341.27,156.71 340.36,150.1 339.09,143.56 337.47,137.08 335.49,130.7 333.17,124.42 330.5,118.27 327.5,112.26 324.18,106.41 320.54,100.73 316.6,95.24 312.36,89.96 307.84,84.89 303.05,80.06 297.99,75.48 292.7,71.16 287.18,67.1 281.44,63.33 275.5,59.85 269.38,56.67 263.1,53.81 256.66,51.26 250.1,49.04 243.42,47.15 236.65,45.59 229.81,44.38 222.9,43.51 215.96,42.99 209,42.81" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,299.59 213.64,299.54 218.26,299.4 222.83,299.17 227.33,298.84 231.74,298.42 236.05,297.91 240.22,297.32 244.24,296.64 248.09,295.88 251.75,295.04 255.19,294.13 258.42,293.16 261.4,292.12 264.13,291.02 266.59,289.87 268.77,288.67 270.66,287.43 272.25,286.16 273.52,284.85 274.49,283.52 275.14,282.18 275.46,280.83 275.46,279.47 275.14,278.12 274.49,276.77 273.52,275.44 272.25,274.14 270.66,272.87 268.77,271.63 266.59,270.43 264.13,269.28 261.4,268.18 258.42,267.14 255.19,266.16 251.75,265.25 248.09,264.42 244.24,263.66 240.22,262.98 236.05,262.39 231.74,261.88 227.33,261.46 222.83,261.13 218.26,260.89 213.64,260.75 209,260.71 204.36,260.75 199.74,260.89 195.17,261.13 190.67,261.46 186.26,261.88 181.95,262.39 177.78,262.98 173.76,263.66 169.91,264.42 166.25,265.25 162.81,266.16 159.58,267.14 156.6,268.18 153.87,269.28 151.41,270.43 149.23,271.63 147.34,272.87 145.75,274.14 144.48,275.44 143.51,276.77 142.86,278.12 142.54,279.47 142.54,280.83 142.86,282.18 143.51,283.52 144.48,284.85 145.75,286.16 147.34,287.43 149.23,288.67 151.41,289.87 153.87,291.02 156.6,292.12 159.58,293.16 162.81,294.13 166.25,295.04 169.91,295.88 173.76,296.64 177.78,297.32 181.95,297.91 186.26,298.42 190.67,298.84 195.17,299.17 199.74,299.4 204.36,299.54 209,299.59" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,267.27 217.03,267.19 225.03,266.94 232.95,266.53 240.75,265.97 248.39,265.24 255.85,264.36 263.07,263.33 270.04,262.15 276.7,260.84 283.04,259.39 289.01,257.82 294.6,256.13 299.76,254.33 304.49,252.43 308.75,250.43 312.52,248.36 315.79,246.21 318.54,244 320.76,241.74 322.43,239.44 323.55,237.11 324.11,234.77 324.11,232.42 323.55,230.07 322.43,227.75 320.76,225.45 318.54,223.19 315.79,220.98 312.52,218.83 308.75,216.76 304.49,214.76 299.76,212.86 294.6,211.06 289.01,209.37 283.04,207.8 276.7,206.35 270.04,205.04 263.07,203.86 255.85,202.83 248.39,201.95 240.75,201.22 232.95,200.65 225.03,200.25 217.03,200 209,199.92 200.97,200 192.97,200.25 185.05,200.65 177.25,201.22 169.61,201.95 162.15,202.83 154.93,203.86 147.96,205.04 141.3,206.35 134.96,207.8 128.99,209.37 123.4,211.06 118.24,212.86 113.51,214.76 109.25,216.76 105.48,218.83 102.21,220.98 99.46,223.19 97.24,225.45 95.57,227.75 94.45,230.07 93.89,232.42 93.89,234.77 94.45,237.11 95.57,239.44 97.24,241.74 99.46,244 102.21,246.21 105.48,248.36 109.25,250.43 113.51,252.43 118.24,254.33 123.4,256.13 128.99,257.82 134.96,259.39 141.3,260.84 147.96,262.15 154.93,263.33 162.15,264.36 169.61,265.24 177.25,265.97 185.05,266.53 192.97,266.94 200.97,267.19 209,267.27" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,208.89 218.28,208.79 227.51,208.51 236.65,208.04 245.66,207.38 254.49,206.54 263.1,205.52 271.44,204.33 279.48,202.98 287.18,201.46 294.49,199.79 301.39,197.97 307.84,196.02 313.81,193.94 319.26,191.74 324.18,189.44 328.54,187.05 332.32,184.57 335.49,182.02 338.05,179.41 339.98,176.75 341.27,174.06 341.92,171.36 341.92,168.64 341.27,165.94 339.98,163.25 338.05,160.59 335.49,157.98 332.32,155.43 328.54,152.95 324.18,150.56 319.26,148.26 313.81,146.06 307.84,143.98 301.39,142.03 294.49,140.21 287.18,138.54 279.48,137.02 271.44,135.67 263.1,134.48 254.49,133.46 245.66,132.62 236.65,131.96 227.51,131.49 218.28,131.21 209,131.11 199.72,131.21 190.49,131.49 181.35,131.96 172.34,132.62 163.51,133.46 154.9,134.48 146.56,135.67 138.52,137.02 130.82,138.54 123.51,140.21 116.61,142.03 110.16,143.98 104.19,146.06 98.74,148.26 93.82,150.56 89.46,152.95 85.68,155.43 82.51,157.98 79.95,160.59 78.02,163.25 76.73,165.94 76.08,168.64 76.08,171.36 76.73,174.06 78.02,176.75 79.95,179.41 82.51,182.02 85.68,184.57 89.46,187.05 93.82,189.44 98.74,191.74 104.19,193.94 110.16,196.02 116.61,197.97 123.51,199.79 130.82,201.46 138.52,202.98 146.56,204.33 154.9,205.52 163.51,206.54 172.34,207.38 181.35,208.04 190.49,208.51 199.72,208.79 209,208.89" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,140.08 217.03,140 225.03,139.75 232.95,139.35 240.75,138.78 248.39,138.05 255.85,137.17 263.07,136.14 270.04,134.96 276.7,133.65 283.04,132.2 289.01,130.63 294.6,128.94 299.76,127.14 304.49,125.24 308.75,123.24 312.52,121.17 315.79,119.02 318.54,116.81 320.76,114.55 322.43,112.25 323.55,109.93 324.11,107.58 324.11,105.23 323.55,102.89 322.43,100.56 320.76,98.26 318.54,96 315.79,93.79 312.52,91.64 308.75,89.57 304.49,87.57 299.76,85.67 294.6,83.87 289.01,82.18 283.04,80.61 276.7,79.16 270.04,77.85 263.07,76.67 255.85,75.64 248.39,74.76 240.75,74.03 232.95,73.47 225.03,73.06 217.03,72.81 209,72.73 200.97,72.81 192.97,73.06 185.05,73.47 177.25,74.03 169.61,74.76 162.15,75.64 154.93,76.67 147.96,77.85 141.3,79.16 134.96,80.61 128.99,82.18 123.4,83.87 118.24,85.67 113.51,87.57 109.25,89.57 105.48,91.64 102.21,93.79 99.46,96 97.24,98.26 95.57,100.56 94.45,102.89 93.89,105.23 93.89,107.58 94.45,109.93 95.57,112.25 97.24,114.55 99.46,116.81 102.21,119.02 105.48,121.17 109.25,123.24 113.51,125.24 118.24,127.14 123.4,128.94 128.99,130.63 134.96,132.2 141.3,133.65 147.96,134.96 154.93,136.14 162.15,137.17 169.61,138.05 177.25,138.78 185.05,139.35 192.97,139.75 200.97,140 209,140.08" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,79.29 213.64,79.25 218.26,79.11 222.83,78.87 227.33,78.54 231.74,78.12 236.05,77.61 240.22,77.02 244.24,76.34 248.09,75.58 251.75,74.75 255.19,73.84 258.42,72.86 261.4,71.82 264.13,70.72 266.59,69.57 268.77,68.37 270.66,67.13 272.25,65.86 273.52,64.56 274.49,63.23 275.14,61.88 275.46,60.53 275.46,59.17 275.14,57.82 274.49,56.48 273.52,55.15 272.25,53.84 270.66,52.57 268.77,51.33 266.59,50.13 264.13,48.98 261.4,47.88 258.42,46.84 255.19,45.87 251.75,44.96 248.09,44.12 244.24,43.36 240.22,42.68 236.05,42.09 231.74,41.58 227.33,41.16 222.83,40.83 218.26,40.6 213.64,40.46 209,40.41 204.36,40.46 199.74,40.6 195.17,40.83 190.67,41.16 186.26,41.58 181.95,42.09 177.78,42.68 173.76,43.36 169.91,44.12 166.25,44.96 162.81,45.87 159.58,46.84 156.6,47.88 153.87,48.98 151.41,50.13 149.23,51.33 147.34,52.57 145.75,53.84 144.48,55.15 143.51,56.48 142.86,57.82 142.54,59.17 142.54,60.53 142.86,61.88 143.51,63.23 144.48,64.56 145.75,65.86 147.34,67.13 149.23,68.37 151.41,69.57 153.87,70.72 156.6,71.82 159.58,72.86 162.81,73.84 166.25,74.75 169.91,75.58 173.76,76.34 177.78,77.02 181.95,77.61 186.26,78.12 190.67,78.54 195.17,78.87 199.74,79.11 204.36,79.25 209,79.29" stroke="#82b4c1" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 206.56,298.8 204.12,300.11 201.69,301.1 199.28,301.78 196.89,302.14 194.54,302.18 192.22,301.9 189.93,301.3 187.7,300.39 185.51,299.17 183.39,297.63 181.32,295.78 179.32,293.64 177.39,291.19 175.54,288.45 173.77,285.43 172.08,282.13 170.49,278.56 168.98,274.72 167.57,270.64 166.27,266.31 165.06,261.75 163.96,256.97 162.97,251.98 162.09,246.79 161.32,241.42 160.67,235.88 160.13,230.17 159.72,224.33 159.42,218.35 159.24,212.25 159.18,206.05 159.24,199.77 159.42,193.41 159.72,187 160.13,180.55 160.67,174.07 161.32,167.58 162.09,161.1 162.97,154.64 163.96,148.21 165.06,141.84 166.27,135.54 167.57,129.32 168.98,123.19 170.49,117.18 172.08,111.3 173.77,105.56 175.54,99.97 177.39,94.55 179.32,89.32 181.32,84.28 183.39,79.44 185.51,74.83 187.7,70.44 189.93,66.29 192.22,62.39 194.54,58.75 196.89,55.38 199.28,52.29 201.69,49.48 204.12,46.96 206.56,44.73 209,42.81" stroke="#123352" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="209,297.19 211.44,298.8 213.88,300.11 216.31,301.1 218.72,301.78 221.11,302.14 223.46,302.18 225.78,301.9 228.07,301.3 230.3,300.39 232.49,299.17 234.61,297.63 236.68,295.78 238.68,293.64 240.61,291.19 242.46,288.45 244.23,285.43 245.92,282.13 247.51,278.56 249.02,274.72 250.43,270.64 251.73,266.31 252.94,261.75 254.04,256.97 255.03,251.98 255.91,246.79 256.68,241.42 257.33,235.88 257.87,230.17 258.28,224.33 258.58,218.35 258.76,212.25 258.82,206.05 258.76,199.77 258.58,193.41 258.28,187 257.87,180.55 257.33,174.07 256.68,167.58 255.91,161.1 255.03,154.64 254.04,148.21 252.94,141.84 251.73,135.54 250.43,129.32 249.02,123.19 247.51,117.18 245.92,111.3 244.23,105.56 242.46,99.97 240.61,94.55 238.68,89.32 236.68,84.28 234.61,79.44 232.49,74.83 230.3,70.44 228.07,66.29 225.78,62.39 223.46,58.75 221.11,55.38 218.72,52.29 216.31,49.48 213.88,46.96 211.44,44.73 209,42.81" stroke="#123352" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="76,170 76.26,172.44 77.05,174.87 78.36,177.29 80.18,179.67 82.51,182.02 85.34,184.31 88.66,186.56 92.45,188.73 96.7,190.84 101.4,192.86 106.52,194.79 112.05,196.62 117.96,198.35 124.22,199.96 130.82,201.46 137.74,202.83 144.93,204.08 152.37,205.18 160.04,206.15 167.9,206.98 175.92,207.66 184.08,208.2 192.33,208.58 200.65,208.81 209,208.89 217.35,208.81 225.67,208.58 233.92,208.2 242.08,207.66 250.1,206.98 257.96,206.15 265.63,205.18 273.07,204.08 280.26,202.83 287.18,201.46 293.78,199.96 300.04,198.35 305.95,196.62 311.48,194.79 316.6,192.86 321.3,190.84 325.55,188.73 329.34,186.56 332.66,184.31 335.49,182.02 337.82,179.67 339.64,177.29 340.95,174.87 341.74,172.44 342,170" stroke="#007773" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="159.18,206.05 161.29,206.3 163.41,206.53 165.55,206.75 167.7,206.96 169.87,207.16 172.04,207.35 174.23,207.53 176.42,207.7 178.63,207.86 180.84,208 183.07,208.14 185.3,208.26 187.53,208.38 189.78,208.48 192.02,208.57 194.28,208.65 196.53,208.71 198.8,208.77 201.06,208.82 203.33,208.85 205.6,208.87 207.87,208.88 210.13,208.88 212.4,208.87 214.67,208.85 216.94,208.82 219.2,208.77 221.47,208.71 223.72,208.65 225.98,208.57 228.22,208.48 230.47,208.38 232.7,208.26 234.93,208.14 237.16,208 239.37,207.86 241.58,207.7 243.77,207.53 245.96,207.35 248.13,207.16 250.3,206.96 252.45,206.75 254.59,206.53 256.71,206.3 258.82,206.05" stroke="#007773" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="159.17732307568372" cy="206.05394911209493" r="4" fill="#007773" stroke="#fff" stroke-width="1.6"/><circle cx="258.8226769243163" cy="206.05394911209493" r="4" fill="#007773" stroke="#fff" stroke-width="1.6"/><polyline points="142.5,59.85 142.63,61.07 143.02,62.29 143.68,63.49 144.59,64.69 145.75,65.86 147.17,67.01 148.83,68.13 150.73,69.22 152.85,70.27 155.2,71.28 157.76,72.24 160.52,73.16 163.48,74.02 166.61,74.83 169.91,75.58 173.37,76.27 176.96,76.89 180.69,77.44 184.52,77.93 188.45,78.34 192.46,78.68 196.54,78.95 200.67,79.14 204.82,79.26 209,79.29 213.18,79.26 217.33,79.14 221.46,78.95 225.54,78.68 229.55,78.34 233.48,77.93 237.31,77.44 241.04,76.89 244.63,76.27 248.09,75.58 251.39,74.83 254.52,74.02 257.48,73.16 260.24,72.24 262.8,71.28 265.15,70.27 267.27,69.22 269.17,68.13 270.83,67.01 272.25,65.86 273.41,64.69 274.32,63.49 274.98,62.29 275.37,61.07 275.5,59.85" stroke="#bc5b07" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="184.09,77.88 185.14,78 186.21,78.12 187.28,78.23 188.35,78.33 189.43,78.43 190.52,78.53 191.61,78.62 192.71,78.7 193.81,78.78 194.92,78.85 196.03,78.92 197.15,78.98 198.27,79.04 199.39,79.09 200.51,79.14 201.64,79.17 202.77,79.21 203.9,79.24 205.03,79.26 206.16,79.28 207.3,79.29 208.43,79.29 209.57,79.29 210.7,79.29 211.84,79.28 212.97,79.26 214.1,79.24 215.23,79.21 216.36,79.17 217.49,79.14 218.61,79.09 219.73,79.04 220.85,78.98 221.97,78.92 223.08,78.85 224.19,78.78 225.29,78.7 226.39,78.62 227.48,78.53 228.57,78.43 229.65,78.33 230.72,78.23 231.79,78.12 232.86,78 233.91,77.88" stroke="#bc5b07" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="184.08866153784186" cy="77.87847430367319" r="4" fill="#bc5b07" stroke="#fff" stroke-width="1.6"/><circle cx="233.91133846215814" cy="77.87847430367319" r="4" fill="#bc5b07" stroke="#fff" stroke-width="1.6"/><text x="209" y="236" fill="#007773" text-anchor="middle" font-size="17" font-weight="550">Екватор</text><text x="209" y="327" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">1° на екваторі   ≈ 111 км</text><text x="209" y="358" fill="#98510b" text-anchor="middle" font-size="19" font-weight="650">1° на широті 60°   ≈ 56 км</text></svg></div><div class="range"><label for="latError">Північна широта</label><input type="range" id="latError" min="0" max="80" step="1" value="60"><output for="latError">60°</output></div><figcaption><b>Рис. 5.15</b> Між тими самими меридіанами на різних паралелях. Для наочності кут між меридіанами збільшено. Значення наведено для 1° довготи.</figcaption></figure>
+<p>У <a href="../rozdil-2/index.html#p2.3">наближенні кулі</a> з довжиною екватора 40 000 км один градус на екваторі становить близько 111 км. На широті 60° радіус паралелі вдвічі менший, тому та сама помилка дає близько 56 км уздовж паралелі.</p>
+</section>
+<div class="end">
+<p>На <a href="../rozdil-3/index.html#fig17">карті Меркатора</a> обидві дуги займають однакову ширину, хоча на місцевості одна вдвічі коротша за іншу. До того ж на півночі картограф збільшив і проміжки між паралелями, щоб зберегти кути. Як тоді за картою порівняти площі земель у різних широтах?</p>
+<p class="next">У розділі 6</p><h2>Як перенести поверхню Землі на площину</h2>
+<a class="prevlink" href="../rozdil-4/index.html">← Розділ 4. Тріангуляція та прямокутні координати</a>
+</div></article></main>
+<footer id="notes"><div><h2>Джерела та ілюстрації</h2>
+<ol><li id="s1"><a href="https://www.aps.org/apsnews/2022/10/newton-earth-shape">Ньютон і форма Землі</a>, Американське фізичне товариство. <a href="https://www.maupertuis.fi/en/history/history-of-science/background-and-preparations/">Суперечка про вимірювання Кассіні й вибір місця експедицій</a>, Maupertuis.fi. <a href="https://discovery.ucl.ac.uk/id/eprint/10095805/1/Gravity_surveying_in_early_geophysics_I.pdf">Ранні дослідження тяжіння</a>, частина I. <a href="https://irem.univ-lille.fr/2023/01/12/bis-de-la-geometrie-elementaire-dans-les-travaux-geodesiques/">Університет Лілля. Дві французькі дуги та прогноз Кассіні для Лапландії</a>. <a href="https://www.gutenberg.org/files/69831/69831-p/69831.pdf#page=189">Ісаак Тодхантер. Порівняння даних Кассіні з повторними вимірюваннями</a>. У таблиці подано опубліковані Кассіні середні значення. <a href="#r1">До тексту</a></li>
+<li id="s2"><a href="https://www.maupertuis.fi/en/what-is-this-all-about/">Експедиція в долині Турне</a> і <a href="https://www.maupertuis.fi/en/history/history-of-science/measuring-instruments/">її вимірювальні прилади</a>. Рис. 5.3 — <a href="https://commons.wikimedia.org/wiki/File:Triangles_Laponie_BnF.jpg">карта трикутників Режинальда Утьє</a> й <a href="https://commons.wikimedia.org/wiki/File:Secteur_Maupertuis_1738.jpg">зенітний сектор Грема у виданні Мопертюї 1738 року</a>. Національна бібліотека Франції, Gallica, через Wikimedia Commons. Суспільне надбання. <a href="#r2">До тексту</a></li>
+<li id="s3"><a href="https://www.e-rara.ch/download/pdf/282213.pdf#page=17">П. Л. Мопертюї. La Figure de la Terre</a>, с. 133–144. Відліки сектора, поправки та прийняте у звіті середнє за двома зорями. <a href="https://www.kig.kartografija.hr/index.php/kig/article/download/671/1251#page=11">М. і Н. Соларич. Вимірювання дуг меридіана</a>. Дані про довжину дуги й повторні спостереження двох зір у Лапландії. <a href="#r3">До тексту</a></li>
+<li id="s4"><a href="https://press.uchicago.edu/books/HOC/HOC_V4/HOC_VOLUME4_L.pdf#page=14">The History of Cartography</a>, том IV, стаття про градусні вимірювання. Для Анд наведено один з історичних результатів. За різних способів опрацювання спостережень отримували також 56 749 туазів. Обидві експедиції визначали середню довжину градуса на своїй дузі. <a href="https://www.gutenberg.org/files/69831/69831-p/69831.pdf#page=189">Повторна перевірка у Франції</a>. Для Парижа й Дюнкерка початкова різниця широт становила 2°12′09,5″, уточнена — 2°11′55,5″. Відстань уточнили з 125 454 до 125 508 туазів. <a href="#r4">До тексту</a></li>
+<li id="s5">Національна геодезична служба США. <a href="https://www.ngs.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf">Геометрія еліпсоїда та широти</a>. <a href="https://www.ngs.noaa.gov/PUBS_LIB/GeoLay.pdf#page=16">Відхилення прямовисної лінії</a>. Назви кутів і позначення в розділі подано в сучасному вжитку. <a href="#r5">До тексту</a></li>
+<li id="s6"><a href="https://hgss.copernicus.org/articles/9/1/2018/">Спостереження біля Чимборасо</a>, History of Geo- and Space Sciences. <a href="https://discovery.ucl.ac.uk/id/eprint/10095804/1/Gravity_surveying_in_early_geophysics_II.pdf">Дослідження тяжіння й теорія Клеро</a>, частина II. <a href="#r6">До тексту</a></li>
+<li id="s7"><a href="https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem">Годинники Гаррісона</a>, Королівські музеї Гринвіча. <a href="https://navlist.net/imgx/marinechronomete00gouluoft_b.pdf#page=124">Р. Т. Ґулд. Дев’ятиденна перевірка в Портсмуті та сумніви комісії</a>, с. 56–57. <a href="https://www.tesa.prd.fr/documents/26/robust_gnss_day_2019_closas.pdf#page=30">П. Клосас. Відставання на 24 секунди за 9 діб</a>. Дж. Сіґел, <a href="https://www.jsiegel.net/publications/Longitude.pdf#page=19">розрахунок Гаррісона й рішення комісії</a>, с. 18–19. <a href="https://tf.nist.gov/general/pdf/2533.pdf#page=6">Суперечка про добову поправку та випробування 1764 року</a>. Для пояснення обчислень узято 81 повну добу. Рис. 5.9 — <a href="https://commons.wikimedia.org/wiki/File:Harrison_H4_chronometer.jpg">фото H4</a>, Colonel Warden, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, зменшено роздільність. <a href="#r7">До тексту</a></li>
+<li id="s8">Рис. 5.10 — <a href="https://archive.org/details/nauticalalmanac00offigoog/page/n23/mode/1up">The Nautical Almanac and Astronomical Ephemeris for the Year 1767</a>, с. 9, фрагмент із виділенням рядка. Скан Google Books, Internet Archive. <a href="https://www.royalobservatorygreenwich.org/articles.php?article=935">Історія морського альманаху</a>. <a href="#r8">До тексту</a></li>
+<li id="s9"><a href="https://www.reednavigation.com/lunars/easylunars/">Френк Рід. Вимірювання й опрацювання місячних відстаней</a>. Рис. 5.12 — <a href="https://commons.wikimedia.org/wiki/File:Sextant_anglais_de_Ramsden_Arts_et_Metiers.jpg">секстант Джессі Рамсдена</a>, кінець XVIII ст., Музей мистецтв і ремесел у Парижі. Фото David Monniaux, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, зменшено роздільність. <a href="#r9">До тексту</a></li>
+<li id="s10"><a href="https://celnav.de/astro.pdf#page=48">Геннінґ Умланд. A Short Guide to Celestial Navigation</a>, розділ 7. Перерахунок місячної відстані за висотами двох світил. <a href="https://www.survivorlibrary.com/library/admiralty_manual_of_navigation_1914.pdf#page=129">Manual of Navigation</a>, паралакс за висотою і горизонтальний паралакс. Наведено сучасну геометричну форму розрахунку для кулястої Землі. <a href="#r10">До тексту</a></li></ol>
+<p>Сцена в Академії — уявна реконструкція. Панораму Анд створено за допомогою ШІ. Схеми й анімації виконано для посібника. Умовне зміщення зеніту на 5″, півосі 100 і 80 мм, результат спостереження Поллукса та місцевий час на судні в прикладі вибрано для пояснення методу. Табличні кути взято з видання 1767 року.</p>
+<a class="up" href="#top">↑ На початок розділу</a></div></footer>
+<dialog id="zoom" aria-labelledby="scan-title"><form method="dialog"><span id="scan-title"></span><button aria-label="Закрити">×</button></form><div class="scroll"><img alt=""></div></dialog>
+
+<script>
+{
+const ink='#123352',teal='#007773',blue='#1268a5',gold='#bc5b07',light='#82b4c1',white='#fff',pale='#b9e0e1'
+const rad=Math.PI/180,cos=d=>Math.cos(d*rad),sin=d=>Math.sin(d*rad)
+const pos=([x,y],r,d)=>[x+r*cos(d),y+r*sin(d)]
+const points=pts=>pts.map(p=>p.map(z=>+z.toFixed(2)).join(',')).join(' ')
+const path=(pts,c=ink,w=2,dash='',fill='none')=>'<polyline points="'+points(pts)+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+(dash||'none')+'"/>'
+const poly=(pts,c)=>path([...pts,pts[0]],'none',0,'',c)
+const dot=([x,y],r=4,c=ink,b='none',w=1.6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'"/>'
+const text=(x,y,s,c=ink,z=17,a='middle',w=550)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="'+z+'" font-weight="'+w+'">'+s+'</text>'
+const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
+const arc=(o,r,a,b,c=ink,w=2)=>path(seq(55,t=>pos(o,r,a+(b-a)*t)),c,w)
+const arrow=(a,b,c=ink,w=2.3)=>{let angle=Math.atan2(b[1]-a[1],b[0]-a[0])/rad;return path([a,b],c,w)+poly([b,pos(b,12,angle+159),pos(b,12,angle+201)],c)}
+const svg=(x,y,label,s)=>'<svg role="img" aria-label="'+label+'" viewBox="0 0 '+x+' '+y+'">'+s+'</svg>'
+const fmt=(x,n=0)=>(+x.toFixed(n)||0).toFixed(n).replace('.',',').replace('-','−')
+const mix=(a,b,t)=>a+(b-a)*t,lerp=([x,y],[X,Y],t)=>[mix(x,X,t),mix(y,Y,t)]
+const clip=t=>Math.max(0,Math.min(1,t)),ease=t=>clip(t)**2*(3-2*clip(t)),phase=(t,start,end)=>ease((t-start)/(end-start))
+const group=(s,opacity=1,attr='')=>'<g opacity="'+opacity+'" '+attr+'>'+s+'</g>'
+const at=(x,y,s)=>group(s,1,'transform="translate('+x+' '+y+')"')
+const round=(x,y,w,h,c,r=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+const title=(x,y,t,c=ink,z=18)=>text(x,y,t,c,z,'middle',650)
+const paint=(o,t,dx,dy,c=ink)=>dot(o,5,c,white,1.5)+title(o[0]+dx,o[1]+dy,t,c)
+const amber='#98510b',steel='#517585',mist='#d7eaed',sand='#f3cf83'
+const ellipse=([x,y],a,b,c=teal,fill=mist,w=2)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+w+'"/>'
+const loop=t=>(1-cos(360*t))/2
+const diam=(a,b,d)=>Math.hypot(a*cos(d),b*sin(d))
+// A surface point indexed by the angle of its outward normal.
+function surface([x,y],a,b,d){
+ const D=diam(a,b,d)
+ return [x+a*a*cos(d)/D,y-b*b*sin(d)/D]
+}
+const key5=(x,y,c,s,z=16)=>path([[x,y-5],[x+20,y-5]],c,3.6)+text(x+28,y,s,c,z,'start')
+function gravity(){
+ const o=[139,157],p=pos(o,105,-43),q=pos(p,105,137),w=pos(p,51,0),v=pos(q,51,0)
+ return dot(o,105,mist,teal,2)+path([[139,26],[139,284]],steel,1.5,'5 4')+path([[34,157],[244,157]],light,1.5,'5 3')+text(139,18,'Вісь обертання')+text(82,177,'Екватор',steel,14)+path([[139,p[1]],p],steel,1.2,'4 4')+path([q,v,w],steel,1.2,'4 4')+arrow(p,q,blue,3)+arrow(p,w,gold,3)+arrow(p,v,teal,3.4)+dot(p,5)+dot(o,3)+key5(283,100,blue,'Притягання')+key5(283,143,gold,'Відцентрова дія')+key5(283,186,teal,'Сила тяжіння')
+}
+function prediction(flat,d){
+ const a=flat?115:82,b=flat?82:115,o=[145,161],P=x=>surface(o,a,b,x)
+ let s=title(145,23,flat?'Сплюснута':'Витягнута',ink,22)+ellipse(o,a,b,steel,mist,1.6)+path([[145,36],[145,286]],steel,1.2,'4 4')+path([[22,161],[268,161]],steel,1.2,'4 4')+dot(o,3)+round(94,101,102,51,mist)+title(145,121,'Поворот',ink,19)+title(145,146,fmt(d)+'°',ink,22)
+ for(const [start,end,c,y,label] of [[90,90-d,teal,310,'Полюс'],[0,d,gold,338,'Екватор']]){
+  const pts=seq(40,t=>P(mix(start,end,t)))
+  const len=pts.slice(1).reduce((v,p,i)=>v+Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),0)
+  for(const x of [start,end])s+=path([pos(P(x),25,180-x),pos(P(x),16,-x)],c,1.8)
+  s+=path(pts,c,6)+text(85,y,label,c,19,'end')+round(96,y-12,len*2.35,13,c)
+ }
+ return s
+}
+function stars(t){
+ // Meridian sections aligned on the direction to δ Draconis. Angles enlarged.
+ const Y='#ffd273',C='#7ae3dc',L='#ffb693',D=-56,mid=[220,195]
+ const join=phase(t,.21,.48)-phase(t,.79,.99),compare=phase(join,.88,1)
+ const stations=[[104,-106,white,'Торніо'],[336,-74,C,'Киттісваара']]
+ let s=title(220,26,'Одна зоря · δ Дракона',Y,18)
+ for(const [x,z,c,name] of stations){
+  const p=[mix(x,mid[0],join),mid[1]],sky=pos(p,154,D)
+  s+=group(path([[x,195],pos([x,195],119,z)],c,1.7,'4 5')+dot([x,195],4,c),join*.28)
+  s+=arrow(p,pos(p,137,z),c,3)+path([p,sky],Y,2)+text(sky[0],sky[1]+6,'✦',Y,24)
+  s+=group(arc(p,65,z,D,c,2.7),1-compare)+dot(p,4,c)
+  s+=title(x,224,name,c,17)+text(x,244,x<220?'південний пункт':'північний пункт',c,15)
+ }
+ s+=group(arc(mid,69,-106,-74,L,3.5)+path([[220,120],[220,65]],L,1.5)+title(220,54,'57′26,93″',L,18),compare)
+ return s+path([[24,260],[416,260]],'#49728a',1)+key5(23,289,white,'Зеніт Торніо',16)+key5(215,289,C,'Зеніт Киттісваари',16)
+}
+function axes(){
+ const o=[145,135]
+ return title(145,23,'Переріз через вісь',ink,20)+ellipse(o,112,89.6)+path([[145,34],[145,235]],steel,1.4,'4 4')+path([[33,135],[257,135]],steel,1.4,'4 4')+arrow(o,[257,135],teal,3)+arrow(o,[145,45.4],gold,3)+dot(o)+title(201,157,'a',teal,20)+title(128,91,'b',gold,20)+title(145,260,'a = 100 мм',teal)+title(145,286,'b = 80 мм',amber)
+}
+function spin(t){
+ const a=112,b=89.6,pitch=21
+ function pt(lon,lat){
+  const x=a*cos(lat)*sin(lon),y=b*sin(lat),z=a*cos(lat)*cos(lon)
+  return [145+x,135-y*cos(pitch)+z*sin(pitch)]
+ }
+ let s=title(145,23,'Обертання еліпса',ink,20)+ellipse([145,135],a,diam(b,a,pitch),teal,'#d0e9e9')
+ for(const lat of [-60,-30,0,30,60])s+=path(seq(90,u=>pt(u*360,lat)),lat?light:teal,lat?1:2)
+ for(let x=0;x<360;x+=30)s+=path(seq(45,u=>pt(x,180*u-90)),light,1)
+ const a1=t*360
+ for(const x of [a1,a1+180])s+=path(seq(80,u=>pt(x,180*u-90)),blue,cos(x)>0?3:1.9,cos(x)>0?'':'4 4')
+ return s+path([[145,34],[145,236]],gold,2,'6 4')+dot(pt(a1,0),5,blue,white)+title(145,260,'Еліпсоїд обертання',teal)+title(145,286,'Стиснення 20 %',ink,19)
+}
+function curvature(d){
+ const o=[217,123],a=100,b=80,k=1.21,p=surface(o,a*k,b*k,d),r=(a*b)**2/diam(a,b,d)**3,q=pos(p,r*k,180-d)
+ return ellipse(o,a*k,b*k,teal,mist)+dot(q,r*k,'none',gold,2)+path([o,p],blue,2,'5 4')+path([q,p],gold,3)+dot(o,5,blue,white)+dot(q,5,gold,white)+dot(p,6,ink,white)+key5(28,359,blue,'Центр моделі')+key5(217,359,amber,'Центр кола кривини')+title(217,391,'Радіус кривини  '+fmt(r,1)+' мм',amber,20)
+}
+function latitude(d){
+ const o=[197,183],a=147,b=117.6,p=surface(o,a,b,d),q=[o[0]+(a*a-b*b)*cos(d)/diam(a,b,d),o[1]],g=Math.atan2(b*b*sin(d),a*a*cos(d))/rad
+ let s=ellipse(o,a,b)+path([[22,183],[397,183]],steel,1.5,'6 3')+text(106,205,'Екватор',steel,16)+path([[197,37],[197,314]],light,1.5,'5 4')
+ s+=path([pos(p,42,90-d),pos(p,42,-90-d)],steel,2.6)+path([o,p],blue,3)+path([q,pos(p,37,-d)],gold,2.6)+arc(o,36,-g,0,blue,2.7)+arc(q,34,-d,0,gold,2.7)+dot(o,4,blue)+dot(q,3,gold)
+ return s+group(dot(p,19,'#0077732b')+dot(p,8,teal,white,2),1,'class="handle"')+key5(32,344,blue,'Геоцентрична',19)+title(332,344,fmt(g,1)+'°',blue,21)+key5(32,377,amber,'Геодезична φ',19)+title(332,377,fmt(d,1)+'°',amber,21)
+}
+function zenithGap(){
+ const names=['Без відхилень','Поворот на 5″ лише в Б','Поворот на 5″ в А і Б']
+ let s=key5(19,27,blue,'А · південний пункт',18)+key5(233,27,amber,'Б · північний пункт',18)
+ for(let i=0;i<3;i++){
+  const o=[105,177+i*155],a0=-116,b0=-64
+  // Exaggerate the deflections so the two equal rotations are visible.
+  const a=a0-(i===2?17:0),b=b0-(i>0?17:0),seconds=i===1?3595:3600
+  const arcPoints=seq(32,u=>pos(o,58,mix(a,b,u)))
+  s+=path([[13,o[1]-134],[435,o[1]-134]],'#a6c9d2',1)
+  s+=poly([o,...arcPoints],i===1?'#fbdbb4':'#addeda')+arc(o,58,a,b,i===1?amber:teal,2.6)
+  for(const [letter,d,ref,c] of [['А',a,a0,blue],['Б',b,b0,amber]]){
+   if(d!==ref){
+    s+=path([o,pos(o,97,ref)],steel,1.8,'4 5')
+    s+=arrow(pos(o,82,ref),pos(o,82,d+1),steel,1.7)
+   }
+   const q=pos(o,113,d)
+   s+=arrow(o,pos(o,96,d),c,3.6)+title(q[0],q[1]+6,letter,c,19)
+  }
+  s+=dot(o,5,ink)+text(182,o[1]-97,names[i],ink,20,'start',650)
+  s+=text(182,o[1]-61,i===1?'3 600″ − 5″':i===2?'3 600″ − 5″ + 5″':'1° = 3 600″',steel,20,'start')
+  s+=text(182,o[1]-23,'Різниця широт',ink,19,'start')+text(427,o[1]-23,seconds===3595?'3 595″':'3 600″',i===1?amber:teal,23,'end',700)
+ }
+ return s
+}
+function mountain(t){
+ const o=[181,147],d=15*(phase(t,.09,.49)-phase(t,.79,.99)),q=pos(o,93,90-d),p=pos(o,112,-90-d)
+ return poly([[0,259],[233,249],[276,184],[308,167],[358,58],[389,128],[406,119],[449,221],[449,302],[0,302]],'#9bc8c9')+poly([[326,128],[358,58],[389,128],[363,110],[350,125],[346,112]],white)+poly([[0,262],[202,253],[280,223],[340,190],[370,213],[399,182],[449,223],[449,302],[0,302]],'#5f989a')+path([[0,264],[449,264]],ink,2,'7 5')+path([[181,25],[181,261]],blue,2,'6 4')+path([p,o],gold,2.8,'5 4')+path([o,q],gold,3)+poly([pos(q,10,180),pos(q,14,90),pos(q,10,0),pos(q,14,-90)],amber)+round(150,143,62,7,ink)+dot(o,4)+arc(o,66,-90-d,-90,amber,2)+text(138,38,'Зеніт',amber,17,'end')+text(194,38,'Нормаль',blue,17,'start')+text(173,216,'Висок',amber,17,'end')+title(348,170,'Гора')+title(72,291,'Південь',white)+title(377,291,'Північ',white)
+}
+function lunarParallax(){
+ const earth=[109,245],ship=[129,157],moon=[316,42],r=Math.hypot(20,88)
+ let s=dot(earth,r,'#c2e4e6',teal,1.6)+path([earth,ship],steel,1.5,'4 5')
+ for(const [p,c,label] of [[earth,blue,'Центр Землі'],[ship,amber,'Палуба']]){
+  const d=Math.atan2(moon[1]-p[1],moon[0]-p[0])/rad
+  s+=path([p,moon],c,2.5)+arrow(p,[427,p[1]],c,2.5)+arc(p,49,d,0,c,3)
+  s+=dot(p,5,c,white)
+  s+=p===ship?text(p[0]-7,p[1]-12,label,c,17,'end',650):title(p[0]-9,p[1]+25,label,c,17)
+  s+=text(421,p[1]-10,'На Поллукс',c,16,'end',600)
+ }
+ return s+dot(moon,22,'#ffcd68',amber,1.3)+dot(moon,3,ink)+text(353,47,'Місяць',ink,17,'start',650)+title(109,310,'Земля',ink,18)+key5(220,299,amber,'Кут із палуби',17)+key5(220,328,blue,'Кут в альманасі',17)
+}
+function lunar(t){
+ const y='#ffd477',c='#8ae5dc',d=phase(t,.08,.64)-phase(t,.87,1),o=[186,158],a=[58,52],b=[286,52]
+ const star=(x,y)=>poly(seq(7,i=>pos([x,y],Math.round(i*7)%2===0?11:3,315*i-90)),white)
+ let s=dot(a,23,y)+dot([48,47],19,'#102d4c')+star(...b)+path([a,o,b],light,1.5,'5 4')+arc(o,47,220,314,y,2)+dot(o,4,white)+text(61,99,'Місяць',y,16)+text(289,88,'Зоря',white,16)+title(186,183,'Вигляд у трубі',white,17)
+ const x=149+d*34
+ s+=dot([186,265],70,'#193e5b',light,2)+dot([x,265],34,y)+dot([x-10,258],29,'#193e5b')+dot([217,265],8,'#16334b')+star(217,265)+dot([186,265],70,'none',light,2)
+ return s+title(186,362,d>.995?'Край торкається зорі':'Суміщення зображень',c,17)
+}
+// Use the true distance ratio for the numbers, and a closer orbit for the drawing.
+function lunarShift(h){
+ return Math.asin(6371/384400*cos(h))/rad
+}
+function dms5(d){
+ const total=Math.round(d*3600)
+ return (total>=3600?Math.floor(total/3600)+'°':'')+Math.floor(total/60)%60+'′'+String(total%60).padStart(2,'0')+'″'
+}
+function moonTriangle(h){
+ const O=[94,311],K=[94,235],R=76,L=265,p=lunarShift(h)
+ const visual=Math.asin(R/L*cos(h))/rad,M=pos(O,L,-h-visual)
+ const violet='#743985'
+ const readout=(y,caption,val,c)=>text(190,y,caption,c,17,'start')+text(417,y,val,c,19,'end',650)
+ let s=dot(O,R,'#c2e4e6',teal,1.8)+title(94,360,'Земля',ink,17)
+ s+=path(seq(80,t=>pos(O,L,mix(-90,-Math.asin(R/L)/rad,t))),light,1.5,'3 6')
+ s+=path([[14,235],[418,235]],steel,1.6,'5 5')+text(417,269,'Горизонт',ink,16,'end')
+ s+=path([K,O],ink,2.5)+path([[94,251],[110,251],[110,235]],ink,1.5)
+ s+=path([O,M],blue,3.4)+path([K,M],amber,3.2,h>82?'7 5':'')
+ s+=arc(K,47,-h,0,amber,3)+arc(M,58,180-h-visual,180-h,violet,4)
+ if(h>20)s+=title(...pos(K,64,-h/2),'h',amber,18)
+ if(h<81){
+  const q=pos(M,59,180-h-visual/2)
+  s+=title(q[0]+20*sin(h+visual/2),q[1]+20*cos(h+visual/2)+5,'p',violet,18)
+ }
+ s+=dot(O,5,ink,white)+dot(K,5,ink,white)+title(75,318,'О')+title(75,225,'К')
+ s+=title(47,275,'90°',ink,16)+path([[60,271],[78,271],[102,245]],steel,1)
+ s+=group(dot(M,22,'#ffcf661f')+dot(M,14,'#ffd16f','#ae6912',1.4)+dot(M,3,ink)+title(M[0]+27,M[1]+6,'М',ink,19),1,'class="moon-handle"')
+ s+=readout(302,'Кут ОКМ',fmt(90+h)+'°',ink)+readout(339,'Паралакс p',dms5(p),violet)+readout(376,'Висота h + p',dms5(h+p),blue)
+ return s
+}
+function skyTriangle(){
+ // Azimuthal equidistant view centred on the zenith. Project the shortest
+ // great-circle arc from the Moon to the star by normalising its chord.
+ const Z=[218,52],m=60,s=80,d=46+52/60+7/3600
+ const A=Math.acos((cos(d)-cos(m)*cos(s))/(sin(m)*sin(s)))/rad
+ const dir=(a,z)=>[sin(a)*sin(z),cos(a)*sin(z),cos(z)]
+ const project=([x,y,z])=>pos(Z,2.98*Math.atan2(Math.hypot(x,y),z)/rad,Math.atan2(y,x)/rad)
+ const u=dir(-A/2,m),v=dir(A/2,s),M=project(u),P=project(v)
+ const edge=seq(44,t=>project(u.map((n,i)=>mix(n,v[i],t))))
+ let b=path([M,Z,P],steel,2.5)+path(edge,teal,3)+arc(Z,48,90-A/2,90+A/2,ink,2.4)
+ b+=title(218,28,'Зеніт')+dot(Z,5,ink)+title(218,124,'A',ink,19)
+ b+=title(144,140,'60°',amber,19)+title(294,140,'80°',blue,19)
+ b+=arrow(pos(M,20,-90+A/2),pos(M,62,-90+A/2),amber,4)
+ b+=dot(M,11,'#ffce67',amber)+text(M[0]-18,M[1]+6,'Місяць',amber,17,'end',650)
+ b+=poly(Array.from({length:8},(_,i)=>pos(P,i%2===0?12:4,i*45-90)),blue)+text(P[0]+18,P[1]+6,'Поллукс',blue,17,'start',650)
+ return b+title(207,299,'46°52′07″',teal,19)
+}
+function scale5(d){
+ const o=[209,170],r=133,pitch=17
+ function p(x,y){return [o[0]+r*cos(y)*sin(x),o[1]+r*(cos(y)*cos(x)*sin(pitch)-sin(y)*cos(pitch))]}
+ let s=dot(o,r,mist,teal,2)
+ for(let x=-90;x<=90;x+=30)s+=path(seq(60,u=>p(x,u*180-90)),light,1)
+ for(let y=-60;y<=60;y+=30)s+=path(seq(90,u=>p(360*u,y)),light,1)
+ for(let x of [-22,22])s+=path(seq(64,u=>p(x,u*180-90)),ink,1.7)
+ for(let y of [0,d]){
+  const c=y?gold:teal
+  s+=path(seq(50,u=>p(u*180-90,y)),c,1.6)+path(seq(45,u=>p(u*44-22,y)),c,6)+dot(p(-22,y),4,c,white)+dot(p(22,y),4,c,white)
+ }
+ return s+text(209,236,'Екватор',teal)+title(209,327,'1° на екваторі   ≈ 111 км',teal)+title(209,358,'1° на широті '+fmt(d)+'°   ≈ '+fmt(40000/360*cos(d))+' км',amber,19)
+}
+
+const get=id=>document.getElementById(id)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const tasks=new Map()
+let current=0
+const watch=new IntersectionObserver(entries=>{
+ for(const e of entries) tasks.get(e.target).visible=e.isIntersecting
+ schedule()
+})
+function schedule(){
+ if(!current&&!document.hidden&&!reduced.matches&&[...tasks.values()].some(t=>t.visible))current=requestAnimationFrame(tick)
+}
+let last=0
+function tick(now){
+ current=0
+ if(now-last>30){
+  const dt=Math.min(60,now-last)
+  last=now
+  for(const task of tasks.values()){
+   if(!task.visible||task.held||now<task.wait||reduced.matches)continue
+   task.t=(task.t+dt/task.ms)%1
+   task.draw(task.t)
+  }
+ }
+ schedule()
+}
+function run(id,ms,draw){
+ const node=get(id),task={t:0,ms,visible:false,held:false,wait:0,draw}
+ tasks.set(node,task)
+ watch.observe(node)
+ return task
+}
+function setValue(input,val,s){
+ input.value=val;input.nextElementSibling.textContent=s;input.setAttribute('aria-valuetext',s)
+}
+function manual(task,input,render){
+ const delay=()=>{task.held=false;task.wait=performance.now()+6500}
+ input.addEventListener('pointerdown',e=>{task.held=true;input.setPointerCapture(e.pointerId)})
+ for(const event of ['lostpointercapture','pointercancel','pointerup','blur'])input.addEventListener(event,delay)
+ input.addEventListener('input',()=>{render(+input.value);task.wait=performance.now()+6500})
+ return delay
+}
+
+run('flat',7600,t=>{
+ const d=6+14*loop(t)
+ get('flat').innerHTML=prediction(true,d)
+ get('longAxis').innerHTML=prediction(false,d)
+})
+for(const [id,ms,fn] of [['stars5',7200,stars],['spin',8300,spin],['hill5',6500,mountain],['lunar',6700,lunar]])run(id,ms,t=>get(id).innerHTML=fn(t))
+function dial5(id,sliderId,draw,max){
+ const panel=get(id),input=get(sliderId)
+ function render(v){
+  v=Math.round(v/+input.step)*+input.step
+  setValue(input,v,fmt(v,+input.step===1?0:1)+'°')
+  panel.innerHTML=draw(v)
+ }
+ const moon=id==='triangle5'
+ const task=run(id,moon?22000:15800,t=>render(max*loop(t)))
+ function sync(v){
+  task.t=Math.acos(1-2*clip(v/max))/(2*Math.PI)
+  render(v)
+ }
+ sync(+input.value)
+ const delay=manual(task,input,sync)
+ if(id!=='lat5'&&!moon)return
+ const move=e=>{
+  const {x,y}=new DOMPoint(e.clientX,e.clientY).matrixTransform(panel.getScreenCTM().inverse())
+  if(moon)sync(Math.atan2(Math.max(0,235-y),Math.max(0,x-94))/rad)
+  else sync(Math.atan2(Math.max(0,183-y),.64*Math.max(0,x-197))/rad)
+ }
+ panel.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||(moon&&!e.target.closest('.moon-handle')))return
+  panel.setPointerCapture(e.pointerId);task.held=true
+  if(!moon)move(e)
+ })
+ panel.addEventListener('pointermove',e=>{if(panel.hasPointerCapture(e.pointerId))move(e)})
+ panel.addEventListener('lostpointercapture',delay)
+}
+dial5('curve','bend',curvature,90)
+dial5('lat5','phi5',latitude,90)
+dial5('triangle5','moonHeight',moonTriangle,90)
+dial5('arcs5','latError',scale5,80)
+document.addEventListener('visibilitychange',schedule)
+reduced.addEventListener('change',schedule)
+const zoom=get('zoom'),img=zoom.querySelector('img'),box=zoom.querySelector('.scroll')
+for(const b of document.querySelectorAll('.map-scan'))b.onclick=e=>{
+ const src=b.querySelector('img'),rect=src.getBoundingClientRect()
+ get('scan-title').textContent=img.alt=src.alt
+ img.style.setProperty('--width',src.naturalWidth+'px')
+ img.style.transform=src.style.transform;img.src=src.src
+ zoom.showModal()
+ const x=e.detail?(e.clientX-rect.left)/rect.width:.5,y=e.detail?(e.clientY-rect.top)/rect.height:.5
+ img.decode().then(()=>{
+ if(!zoom.open)return
+ box.scrollLeft=img.width*x-box.clientWidth/2;box.scrollTop=img.height*y-box.clientHeight/2
+ }).catch(()=>{})
+}
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+
+}
+const cover=document.querySelector('.hero')
+cover.style.setProperty('--sky','url("'+cover.querySelector('img').src+'")')
+
+const menu=document.getElementById('menu'), size=document.getElementById('size'), bar=document.querySelector('.progress');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('nav a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+const track=(()=>{
+ const label=document.querySelector('.period-label')
+ const periods=[...document.querySelectorAll('[data-period]')]
+ const marks=[...document.querySelectorAll('.milestone')]
+ const header=document.querySelector('header')
+ const rail=document.querySelector('.reading-track')
+ let stops=[],range=1,frame,inspected,timer
+ const read=()=>{
+  const y=Math.max(0,scrollY)
+  const fraction=Math.min(1,y/range)
+  bar.style.transform='scaleX('+fraction+')'
+  let index=0
+  while(index+1<stops.length&&stops[index+1]<=y)index++
+  const date=periods[index].dataset.period
+  if(label.textContent!==date)label.textContent=date
+  for(const link of marks){
+   const at=link.periodIndex
+   link.classList.toggle('passed',index>=at)
+   link.classList.toggle('current',index>=at&&y<stops[at]+Math.min(innerHeight*.55,450))
+  }
+ }
+ const measure=()=>{
+  frame=0
+  const h=header.getBoundingClientRect().height
+  // Use the same reading position for date changes, icons and progress.
+  const line=h+Math.max(76,Math.min((innerHeight-h)*.27,132))
+  range=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+  stops=periods.map(p=>Math.max(0,p.getBoundingClientRect().top+scrollY-line))
+  const w=rail.clientWidth,tipWidth=Math.min(265,w-24)
+  for(const link of marks){
+   link.periodIndex=periods.indexOf(document.getElementById(link.hash.slice(1)))
+   const x=Math.max(23,Math.min(w-23,w*stops[link.periodIndex]/range))
+   const tipLeft=Math.max(12,Math.min(w-12-tipWidth,x-tipWidth/2))
+   link.style.setProperty('--at',x+'px')
+   link.style.setProperty('--tip',22+tipLeft-x+'px')
+  }
+  read()
+ }
+ const layout=()=>{if(!frame)frame=requestAnimationFrame(measure)}
+ function closeTip(){
+  clearTimeout(timer)
+  timer=null
+  inspected?.classList.remove('inspect')
+  inspected=null
+ }
+ function showTip(link){
+  closeTip()
+  inspected=link
+  link.classList.add('inspect')
+ }
+ for(const link of marks){
+  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTip(link)})
+  link.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closeTip()})
+  link.addEventListener('focus',()=>showTip(link))
+  link.addEventListener('blur',()=>{if(inspected===link&&!timer)closeTip()})
+  link.addEventListener('click',e=>{
+   menu.open=false
+   if(e.detail&&matchMedia('(hover: none)').matches){
+    showTip(link)
+    timer=setTimeout(closeTip,2200)
+   }else closeTip()
+  })
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()})
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.milestone'))closeTip()})
+ addEventListener('scroll',read,{passive:true})
+ addEventListener('resize',layout)
+ addEventListener('pageshow',layout)
+ addEventListener('hashchange',layout)
+ const observer=new ResizeObserver(layout)
+ for(const node of [document.body,header,rail,document.querySelector('main'),...periods])observer.observe(node)
+ document.fonts.ready.then(layout)
+ measure()
+ return layout
+})()
+
+size.onclick=()=>{
+ const near=[...document.querySelectorAll('article>p, section>p, .with-art, aside.history-note, figure, h2,h3')].find(el=>el.getBoundingClientRect().bottom>80);
+ const y=near?.getBoundingClientRect().top;
+ const large=document.body.classList.toggle('large');
+ size.setAttribute('aria-pressed',large);
+ size.title=large?'Звичайний розмір тексту':'Збільшити текст';
+ if(near&&scrollY>document.querySelector('.hero').offsetHeight)scrollBy(0,near.getBoundingClientRect().top-y);
+ track()
+};
+</script>
+<dialog id="portrait-view" aria-labelledby="portrait-name"><form method="dialog"><strong id="portrait-name"></strong><button aria-label="Закрити">×</button></form><img alt=""><div class="portrait-credit"></div></dialog><script>(()=>{
+ const dialog=document.getElementById('portrait-view'),photo=dialog.querySelector('img')
+ for(const button of document.querySelectorAll('.likeness button')){
+  button.addEventListener('click',()=>{
+   const orig=button.querySelector('img')
+   document.getElementById('portrait-name').textContent=orig.alt
+   photo.alt=orig.alt
+   photo.src=orig.src
+   dialog.querySelector('.portrait-credit').innerHTML=button.nextElementSibling.innerHTML
+   dialog.showModal()
+  })
+ }
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return
+  const b=dialog.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ })
+})()
+</script></body>
+</html>

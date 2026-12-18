@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfdf9">
+<title>Перші плани й вимірювання Землі · Розділ 1 · Системи координат для тих, хто ще не зорієнтувався</title>
+<link rel="icon" href="../globe.svg">
+<style>
+@font-face{font-family:'Source Sans 3';src:url(../assets/042fe2cc0b933e328410.ttf) format("truetype");font-weight:200 900;font-display:swap}
+:root{overflow-anchor:none;--ink:#102e50;--sea:#006a6d;--page:#fcfdf9;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;--h:68px;--fs:clamp(19px,1.5vw,22px);scroll-padding-top:calc(var(--h) + 24px)}
+*{box-sizing:border-box}
+body{--measure:calc(var(--fs) * 51);margin:0;background:var(--page);color:var(--ink);font-family:var(--sans)}
+body.large{--fs:clamp(22px,1.85vw,26px)}
+::selection{background:#ffdf86;color:var(--ink)}
+a{color:var(--sea);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:#934b03}
+:focus-visible{outline:3px solid #bd6707;outline-offset:4px}
+.skip{position:fixed;left:1em;top:-5em;z-index:10;background:white;padding:.7em}
+.skip:focus{top:5px}
+header{height:var(--h);position:sticky;top:0;z-index:6;background:var(--page);box-shadow:0 1px #16345218}
+.bar,.brand,.controls,summary,.era{display:flex;align-items:center}
+.bar{height:100%;padding:0 5vw;justify-content:space-between;max-width:2000px;margin:auto}
+.brand{font:600 clamp(15px,1.4vw,21px)/1.25 var(--sans);gap:13px;text-decoration:none;color:var(--ink);letter-spacing:-.025em}
+.brand .small{display:none}
+.controls{gap:clamp(16px,2.4vw,34px)}
+summary,button{border:0;background:transparent;cursor:pointer;font:600 16px var(--sans);color:var(--ink);min-height:43px;list-style:none;padding:0}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;stroke:currentColor;stroke-width:1.6;margin-right:10px}
+summary span{white-space:pre}
+button{font:600 22px var(--sans);width:43px;border-radius:100%}
+button[aria-pressed=true]{background:var(--ink);color:white}
+summary:hover,details[open] summary,button:hover{color:var(--sea)}
+nav{position:absolute;right:5vw;top:100%;background:var(--page);padding:12px 24px 22px;width:min(420px,90vw);max-height:calc(96dvh - var(--h));overflow:auto;box-shadow:0 14px 35px #102e5026;border-radius:0 0 12px 12px}
+nav a{display:flex;gap:9px;text-decoration:none;padding:12px 0;color:var(--ink);font-size:16px;line-height:1.4}
+nav a:first-child{font-weight:650}
+nav b{min-width:2em;color:var(--sea)}
+.progress{background:#008989;height:3px;transform-origin:0 50%;transform:scaleX(0)}
+.hero{position:relative;background:#c9e6fa;overflow:hidden;isolation:isolate}
+.hero img{width:100%;height:auto;display:block}
+.cover{position:absolute;left:6.5%;top:10%;color:#0b2c52}
+.era{font:600 clamp(14px,1.22vw,28px) var(--sans);gap:1.1vw}
+.era i{height:1px;background:currentColor;width:3vw}
+h1,h2,h3{font-family:var(--sans);font-weight:650;text-wrap:balance}
+h1{font-size:5.08vw;line-height:1.04;margin:1.35vw 0 0;letter-spacing:-.035em}
+article{font:var(--fs)/1.67 var(--sans);padding:clamp(38px,4.3vw,82px) 0 0;color:#192f44}
+article>p,section>p,article h2,h3,aside,blockquote,.end,.formula{max-width:min(var(--measure),89%);margin:0 auto 1.05em}
+p{text-wrap:pretty}
+.lead{font:450 1.21em/1.55 var(--sans);letter-spacing:-.005em;color:var(--ink);margin-bottom:.8em}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+.lead::first-letter{-webkit-initial-letter:2;initial-letter:2;font-weight:550;color:var(--sea);margin-right:3px}
+}
+article h2{font-size:1.94em;line-height:1.19;letter-spacing:-.022em;color:var(--ink);margin:2.05em auto .8em}
+h2>span{display:flex;align-items:center;gap:.7em;color:var(--sea);font:600 .51em var(--sans);margin-bottom:.7em;letter-spacing:0}
+h2>span:after{content:'';width:2.8em;height:2px;background:#d89a29}
+h3{font-size:1.25em;line-height:1.35;letter-spacing:-.02em;margin:1.8em auto .65em;color:var(--ink);font-weight:600}
+section h2+h3{margin-top:1em}
+strong{color:#0a3c56}
+sup{font:600 .68em var(--sans);line-height:0}
+sup a{padding:0 .2em}
+article :target:not(h2),li:target{background:#ffe6a3}
+blockquote{font:500 1.16em/1.55 var(--sans);margin:1.45em auto;padding-left:1.15em;border-left:4px solid #e3a621;color:var(--sea)}
+aside{background:#e5f4ee;padding:1.3em 1.6em;font:1em/1.57 var(--sans);margin:2em auto;color:#134947}
+.history-note{font-size:.92em;background:none;border-left:3px solid #d89a29;padding:.1em 0 .1em 1em;margin:1.45em auto;color:#435b70}
+figure{margin:2em auto 2.15em;max-width:min(40em,94%)}
+.plate{background:#eaf5f8;display:flex;justify-content:space-evenly;align-items:center;padding:.85em .6em;font-family:var(--sans)}
+.night .plate{background:#112d50}
+.plate svg{display:block;width:100%;height:auto;flex:0 1 auto;min-width:0}
+.pair svg,.pair .original{width:49%}
+.profiles svg{width:33.333%}
+@media(max-width:680px){
+.profiles .plate{flex-direction:column;gap:.4em}
+.profiles .plate svg{width:min(95%,210px)}
+.profiles svg+svg{border-top:1px solid #bed7dd;padding-top:.4em}
+}
+#fig1 .plate{background:#fff;outline:1px solid #dae8ec;container-type:inline-size}
+.original{text-align:center;color:var(--ink);font:500 2.2cqw/1.25 var(--sans)}
+.original img{display:block;width:73%;height:auto;margin:0 auto 4.1%}
+.credit{display:block;margin-top:.4em;font-size:.95em}
+.slim{max-width:min(34em,94%)}
+.slim svg{max-width:25em}
+figcaption{font:.79em/1.52 var(--sans);max-width:min(43em,95%);margin:.8em auto 0;color:#475e70;text-wrap:pretty}
+figcaption b{color:var(--sea);font-weight:650;margin-right:.4em;white-space:nowrap}
+.formula{font:500 1.25em var(--sans);text-align:center;margin:1em auto}
+.formula span{display:inline-block;vertical-align:middle}
+.formula span span{display:block;border-top:1.5px solid;padding:0 .25em}
+.end{padding-top:1.3em;margin:2.4em auto 3.5em;border-top:2px solid #e0b34e}
+.end p{margin:0 0 1em}
+.end .next{color:var(--sea);font:600 .86em var(--sans);margin:2.3em 0 .45em}
+.end h2{margin:0;max-width:100%;font-size:1.55em}
+footer{background:#e7f3f4;padding:3.2em 0;font:calc(var(--fs)*.82)/1.62 var(--sans)}
+footer>div{margin:auto;max-width:min(var(--measure),89%)}
+footer h2{font-size:1.6em;margin:0 0 .9em}
+ol{padding-left:1.3em}
+li{margin-bottom:.75em;padding-left:.28em}
+li::marker{color:var(--sea);font-weight:650}
+.up{display:inline-block;margin-top:1em;font-weight:650}
+@media(max-width:900px){:root{--h:60px}.cover{left:5%;top:8%}.era{font-size:1.6vw}.brand{max-width:320px}.bar{padding:0 4vw}.controls{gap:16px}}
+@media(max-width:680px){
+:root{--h:55px}.brand{gap:8px;font-size:17px}.brand svg{width:31px}.brand span:first-of-type,summary span{display:none}.brand .small{display:inline}.controls{gap:10px}summary{font-size:15px}summary svg{margin-right:6px}
+.hero{padding-top:53vw;background-image:linear-gradient(#d1ecff88,#c6e5fa),var(--sky);background-size:250% auto}.hero img{width:162%;max-width:none;margin-left:-62%}
+.hero:before{content:'';position:absolute;inset:0 0 auto;height:63vw;background:linear-gradient(transparent 65%,#c6e5fa 83%,transparent);pointer-events:none}
+.cover{left:5.5%;top:7vw}.era{font-size:3.4vw;gap:2.4vw}.era i{width:7vw}h1{font-size:10.8vw;line-height:1.04;margin-top:4vw}
+.lead{font-size:1.13em}article{line-height:1.58}article h2{font-size:1.64em;margin-top:1.65em}h2>span{font-size:.56em}h3{font-size:1.2em}
+figure,.slim{max-width:100%}.plate{padding:1em .32em}.pair .plate{flex-direction:column;gap:1em}.pair svg,.pair .original{width:min(98%,390px)}
+.original{font-size:clamp(14px,4.4cqw,17.5px)}
+figcaption{max-width:89%;font-size:.82em}.end h2{font-size:1.33em}aside{padding:1em}blockquote{font-size:1.06em}.formula{font-size:1.06em}
+}
+@media print{header,.skip,.up{display:none}.hero{break-after:avoid}article{font-size:12pt}figure,blockquote,aside{break-inside:avoid}h2,h3{break-after:avoid}body{print-color-adjust:exact}footer{font-size:10pt}}
+.astro{font-family:var(--sans)}
+.astro svg{display:block;width:100%;height:auto}
+.moons{background:#252f4a;display:flex;align-items:center;padding:1.8% 2%;gap:1.4%}
+.moons span{flex:1;aspect-ratio:1;background-image:url(../assets/2608cf6b6e9d41f07de3.jpg);background-size:2115.9% auto;background-repeat:no-repeat;clip-path:circle(40%)}
+.orbit{background:#102d4c;padding:1.2% 2%}
+.astro figcaption{font-family:var(--sans)}
+.shadow-lab{padding:12px;background:#eaf5f8}
+.shadow-lab svg{max-width:460px;margin:auto}
+#tilt-value{display:block;text-align:center;font-size:clamp(15px,1.1vw,18px);font-weight:600;font-variant-numeric:tabular-nums}
+.starlab{background:#102d4c;color:white;max-width:760px;margin:auto}
+.skykeys,.horizonkeys,#star-values{display:flex;align-items:center;justify-content:space-around;font-size:clamp(15px,1.23vw,19px);padding:.65em .2em;line-height:1.23}
+.skykeys{background:#0b233d;border-bottom:1px solid #43647b}
+.skykeys span:first-child,#star-values span:first-child{color:#78e2cf}
+.skykeys span+span,#star-values span+span{color:#ffd064}
+.skykeys span:before{content:'✦';margin-right:.32em}
+.horizonkeys{font-size:clamp(14px,1.1vw,17px);justify-content:center;gap:2em;background:#15536b;color:#e5f6ff}
+.horizonkeys span:before{display:inline-block;content:'';width:1.8em;vertical-align:middle;border-top:2px solid;margin-right:.45em}
+.horizonkeys span+span:before{border-top-style:dashed}
+.skycontrol{font-size:clamp(15px,1.2vw,18px);line-height:1.2;padding:12px 4% 5px;background:#eaf5f8;text-align:center;color:#0e3657;font-weight:600}
+.skycontrol div{display:flex;align-items:center;gap:.8em}
+#traveller{flex:1;min-width:0;width:100%;height:44px;cursor:ew-resize;accent-color:#006c70;margin:0}
+#star-values{border-top:1px solid #45607b;background:#0b233d}
+#star-values b{font-variant-numeric:tabular-nums;display:inline-block;min-width:2.5em;text-align:center}
+@media(max-width:680px){
+.astro figcaption{font-size:.82em}
+.skycontrol div{font-size:14px;gap:8px}
+.skykeys,#star-values{font-size:14px}
+#star-values b{display:block;font-size:1.4em}
+.starlab svg text,.orbit text{font-size:21px}
+.starlab svg text[font-size="22"]{font-size:24px}
+}
+@media(min-width:681px){.starlab{max-width:clamp(510px,calc((100vh - 325px)*1.11),760px)}}
+@media print{.skycontrol{display:none}.starlab{max-width:520px}}
+
+</style>
+<!--
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>.with-art{max-width:min(var(--measure),89%);margin:0 auto 1.1em;display:flow-root}
+.with-art>p,.with-art>aside{margin:0;max-width:none}
+.with-art.in-note{margin:1.45em auto;max-width:min(var(--measure),89%)}
+.faces{float:right;display:flex;align-items:start;gap:.85em;margin:.15em 0 .38em 1.5em}
+.likeness{width:6.35em;text-align:center;line-height:1.16}
+.duo .likeness{width:5.75em}
+.panorama .likeness{width:13em}
+.in-note .likeness{width:4.95em}
+.likeness button{display:block;width:100%;height:auto;min-height:0;border-radius:0;cursor:zoom-in;color:var(--ink);font:inherit;text-align:center}
+.likeness img{display:block;margin:0 auto .38em;max-width:100%;width:auto;height:6.9em;object-fit:contain;transition:box-shadow .15s}
+.in-note .likeness img{height:4.4em}
+.panorama .likeness img{height:auto}
+.likeness span,.likeness small{display:block;font:600 clamp(14px,.76em,20px)/1.15 var(--sans);text-wrap:balance}
+.likeness small{font-size:clamp(13px,.68em,17px);font-weight:400;color:#456379;margin-top:.15em}
+.likeness button:is(:hover,:focus-visible) img{box-shadow:0 0 0 2px var(--sea)}
+#portrait-view{width:fit-content;height:fit-content;max-width:94vw;max-height:94dvh;overflow:auto;padding:0;border:0;background:var(--page);color:var(--ink);margin:auto}
+#portrait-view form{display:flex;align-items:center;justify-content:space-between;gap:1em;background:#0a243b;color:white;padding:.25rem .6rem .25rem 1rem;font:600 19px/1.2 var(--sans)}
+#portrait-view form strong{color:white}
+#portrait-view button{font-size:28px;flex-shrink:0;color:white}
+#portrait-view button:hover{color:#ffcc63}
+#portrait-view img{display:block;margin:0 auto;width:auto;max-width:min(91vw,960px);max-height:65dvh;object-fit:contain}
+#portrait-view .portrait-credit{font:400 16px/1.43 var(--sans);padding:.8rem 1.1rem;width:min(94vw,24rem);min-width:100%;max-width:100%;overflow-wrap:anywhere}
+#portrait-view .portrait-credit a{color:#006a6e}
+#portrait-view::backdrop{background:#09213fbc}
+@media(max-width:760px){
+.faces{margin-left:.8em}
+.likeness{width:min(27vw,6em)}
+.with-art .likeness img{height:min(31vw,6.5em)}
+.in-note .likeness img{height:23vw}
+.with-art.duo .faces,.with-art.panorama .faces{float:none;justify-content:center;gap:1.55em;margin:.9em auto}
+.with-art.duo .likeness{width:33vw;max-width:7em}
+.panorama .likeness{width:min(88vw,20em)}
+.with-art.panorama img{height:auto}
+}
+@media print{.with-art{break-inside:avoid}}
+</style><style>.reading-period{display:flex;flex:1;align-items:center;justify-content:center;gap:15px;white-space:nowrap;color:var(--sea);font:650 clamp(17px,1.4vw,21px)/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.reading-period::before,.reading-period::after{content:"";width:36px;height:12px;background:linear-gradient(currentColor,currentColor) right center/2px 100% no-repeat,repeating-linear-gradient(to left,transparent 0 8px,currentColor 8px 9px) right center/100% 50% no-repeat;opacity:.52}
+.reading-period::after{transform:scaleX(-1)}
+:root{--dock:calc(44px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--dock)}
+body{padding-bottom:var(--dock)}
+.reading-track{position:fixed;bottom:0;left:0;right:0;height:var(--dock);background:var(--page);box-shadow:0 -1px #16345218}
+.reading-track::before,.reading-track .progress{position:absolute;left:0;top:20px;height:4px;width:100%}
+.reading-track::before{content:"";background:#c3d9d8}
+.progress{background:#007d7d}
+header nav{z-index:2;max-height:calc(100dvh - var(--h) - var(--dock) - 4px)}
+.milestone{position:absolute;top:0;left:var(--at);width:44px;height:44px;transform:translateX(-50%);cursor:pointer;display:none;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.milestone[style]{display:block}
+.event-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;box-sizing:border-box;padding:4px;border-radius:50%;border:1.5px solid #48738a;background:var(--page);box-shadow:0 0 0 2px var(--page);color:var(--ink);--detail:#b85a06;--light:#ec940e;pointer-events:none}
+.event-symbol .accent{stroke:var(--detail)}
+.event-symbol .light{fill:var(--light);stroke:none}
+.event-symbol .survey-points{fill:var(--light);stroke-width:1.35}
+.milestone.passed .event-symbol{background:#006864;border-color:#006864;color:white;--light:#ffd577;--detail:#ffcf65}
+.milestone.current .event-symbol,.milestone.inspect .event-symbol{background:#ffcb64;border-color:#9b5405;color:#0b2f4b;--light:#873f00;--detail:#873f00}
+.milestone:focus-visible{outline:none}
+.milestone:focus-visible .event-symbol{outline:2px solid var(--ink);outline-offset:3px}
+.event-tip{position:absolute;left:var(--tip);bottom:48px;width:min(265px,calc(100vw - 24px));font:550 16px/1.25 var(--sans);text-wrap:balance;padding:12px 16px 14px;box-shadow:0 6px 20px #0b365b2b;border-radius:6px;background:#103454;color:white;display:none;pointer-events:none}
+.event-tip b{display:block;color:#ffcd68;font-weight:650;margin-bottom:3px}
+.milestone.inspect{z-index:1}
+.milestone.inspect .event-tip{display:block}
+article [data-milestone]:target{background:transparent}
+article [data-milestone]:focus-visible{outline-offset:2px}
+@media print{body{padding-bottom:0}}
+@media(max-width:960px){
+.brand span:first-of-type{display:none}.brand .small{display:inline}
+.reading-period{font-size:17px}
+.event-symbol{width:30px;height:30px;padding:3px}
+}
+@media(max-width:600px){
+.reading-period{gap:7px;font-size:16px}
+.reading-period::before,.reading-period::after{width:18px}
+}
+@media(max-width:510px){
+.reading-period::before,.reading-period::after{display:none}
+}
+@media(max-width:430px){
+.bar{padding:0 10px}.controls{gap:0}
+header summary{font-size:0;justify-content:center;width:42px}
+header summary svg{margin:0;width:22px}
+}
+@media(max-width:370px){
+.bar .brand .small{display:none}
+.bar .brand{padding:0 4px}
+}
+@media(forced-colors:active){
+.milestone .event-symbol{forced-color-adjust:none;border-color:CanvasText;background:Canvas;color:CanvasText;--light:currentColor;--detail:currentColor}
+.milestone.passed .event-symbol{background:CanvasText;color:Canvas;--light:currentColor;--detail:currentColor}
+.milestone:is(.current,.inspect) .event-symbol{background:Highlight;color:HighlightText;outline:2px solid CanvasText;--light:currentColor;--detail:currentColor}
+}
+</style></head>
+<body id="top">
+<a href="#story" class="skip">До тексту</a>
+<header>
+<div class="bar">
+<a class="brand" href="../index.html" aria-label="До змісту посібника">
+<svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="rotate(23 20 20)"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8.7" ry="16"/><path d="M20 1V39 M4 20H36M7 11Q20 17 33 11M7 29Q20 23 33 29"/></g><circle cx="30" cy="9" r="4.3" fill="#f8b937" stroke="#fcfdf9"/></svg>
+<span>Як людство навчилося вимірювати Землю</span><span class="small">Розділ 1</span></a>
+<div class="reading-period" role="group" aria-label="Історичний період"><span class="period-label">III тис. до н. е.</span></div>
+<div class="controls">
+<details id="menu">
+<summary aria-label="Зміст розділу"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h11"/></svg>Зміст<span>&nbsp;розділу</span></summary>
+<nav aria-label="Зміст першого розділу">
+<a href="#top"><b>1</b>Перші плани й вимірювання Землі</a>
+<a href="#p1.1"><b>1.1</b>Плани полів у Давньому Межиріччі</a>
+<a href="#p1.2"><b>1.2</b>Відновлення межі за виміряними відстанями</a>
+<a href="#p1.3"><b>1.3</b>Орієнтування за Сонцем</a>
+<a href="#p1.4"><b>1.4</b>Визначення розмірів Землі методом Ератосфена</a>
+<a href="#notes"><b>§</b>Джерела та ілюстрації</a>
+<a href="../rozdil-2/index.html"><b>→</b>Розділ 2. Два числа для точки на земній кулі</a>
+<a class="back" href="../index.html#chapters">Усі розділи посібника</a></nav></details>
+<button type="button" id="size" aria-label="Збільшити текст" aria-pressed="false" title="Збільшити текст">Аа</button>
+</div>
+</div>
+<div class="reading-track"><div class="progress" aria-hidden="true"></div><a class="milestone" href="#v1.4" aria-label="III ст. до н. е. · Ератосфен оцінює розмір Землі"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle class="light" cx="6.8" cy="7.2" r="3.1"/>
+  <path class="accent" d="M6.8 1.5v1M1.3 7.2h1m.2-4 .9.9M6.8 12v1m4-10-.8.9M3.4 10.6l-.8.8"/>
+  <path class="accent" d="M11.6 7.2H15l6.8 12"/>
+  <path d="M2 20Q12 14 22 20M15 7.2v10.1" /></svg><span class="event-tip" aria-hidden="true"><b>III ст. до н. е.</b>Ератосфен оцінює розмір Землі</span></a></div>
+</header>
+<main>
+<div class="hero">
+<img alt="Художня реконструкція. Двоє землемірів натягують мотузку на краю поля біля зрошувального каналу в Межиріччі." width="2022" height="778" src="../assets/ffbcd9c6af45db18cadd.webp">
+<div class="cover">
+<div class="era">Розділ 1 <i></i> Давнина — III ст. до н. е.</div>
+<h1>Перші плани<br>й вимірювання<br>Землі</h1>
+</div>
+</div>
+<article id="story" data-period="III тис. до н. е.">
+<p class="lead">На світанку біля зрошувального каналу зустрічаються двоє сусідів. До початку поливу треба відновити межу між їхніми полями. Обидва добре пам’ятають великий камінь, біля якого межа повертала до води. Але камінь зник.</p>
+<p>Один із сусідів встромляє в землю кілок. Другий відходить на кілька кроків і ставить свій. Якщо від кожного кілка провести межу до каналу, між двома лініями опиниться ціла смуга ячменю. Кому дістанеться врожай із цієї смуги?</p>
+<p>Землемір звіряється зі старою глиняною табличкою, розмотує мотузку й подає один кінець помічникові. Сусіди чекають, біля якого кілка той стане. А він іде до кута огорожі.</p>
+<section aria-labelledby="p1.1">
+<h2 id="p1.1"><span>1.1</span>Плани полів у Давньому Межиріччі</h2>
+<p>Знайти поле в цій уявній сцені з давнього Межиріччя можна й за коротким описом шляху — від воріт уздовж каналу до третього відгалуження. Такий опис зберігає послідовність орієнтирів. Щоб з’ясувати, які ділянки межують між собою і як до них надходить вода, зручніше показати всю місцевість згори. Таке зображення невеликої ділянки називають <strong>планом</strong>.</p>
+<p>З Межиріччя походять плани полів, датовані III тисячоліттям до н. е. Один із пізніших зразків знайдено в Ніппурі на території сучасного Іраку. На глиняній табличці завдовжки 12,5 см, виготовленій близько 1500 року до н. е., зображено поля та зрошувальні канали обабіч крутого вигину русла.<sup><a href="#s1" id="r1">1</a></sup></p>
+<figure class="pair" id="fig1" data-period="II тис. до н. е."><div class="plate"><div class="original"><img src="../assets/9f3256b15f44783b79c1.png" width="800" height="944" alt="Фото глиняної таблички CBS 13885 з Ніппура. Між клинописними написами дві смуги сходяться в крутому вигині русла."><span>Ніппур, близько 1500 р. до н. е.</span></div><svg class="" viewBox="0 0 356 360" role="img" aria-label="Схема плану. Синім позначено вигин русла, зеленим — зрошувальні канали, жовтим — одну з ділянок." xmlns="http://www.w3.org/2000/svg"><g transform="translate(49 12) scale(.65)"><path d="M16 2Q2 2 2 17L4 220L36 263L11 267L4 282L2 402L11 459L144 460L165 441L224 445L250 396L253 350L358 338L365 322L388 319L392 23Q393 3 358 5Z" fill="#f5e6bb" /><path d="M96 39L291 72L274 122L109 105Z" fill="#e9b747" /><path d="M27 6L30 137L35 220M93 37L292 71M109 106L275 123M303 47L324 177M349 8L353 313M31 162L120 175M179 196L214 285M51 268L63 379Q91 414 216 433M63 273L100 342M114 337L248 362M85 372Q140 401 218 407M0 348L59 345M37 443L168 439M48 403L78 433M27 31Q47 53 79 37M225 297L292 220L357 215" fill="none" stroke="#927652" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M77 1Q109 108 129 188Q146 253 158 277C167 298 214 306 226 279L314 3" fill="none" stroke="#1767a1" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" /><path d="M4 117L101 119M117 114L271 133 M5 187L386 189M3 424L160 283M222 289L362 296 M218 294L254 352" fill="none" stroke="#007871" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" /></g><circle cx="37" cy="337" r="6" fill="#1767a1" /><text x="49" y="342" fill="#13365a" font-size="16" text-anchor="start" font-weight="500">русло</text><circle cx="119" cy="337" r="6" fill="#007871" /><text x="131" y="342" fill="#13365a" font-size="16" text-anchor="start" font-weight="500">канали</text><circle cx="219" cy="337" r="6" fill="#e9b747" /><text x="231" y="342" fill="#13365a" font-size="16" text-anchor="start" font-weight="500">ділянка</text></svg></div><figcaption><b>Рис. 1.1</b> План полів із Ніппура. На схемі синім позначено русло, зеленим — зрошувальні канали, жовтим — одну з ділянок. <span class="credit">Фото з колекції Penn Museum, CBS 13885. <a href="https://press.uchicago.edu/sites/hoc/HOC_V1/HOC_VOLUME1_chapter6.pdf#page=7">Публікація А. Мілларда, с. 113, рис. 6.8</a>.</span></figcaption></figure>
+<p>За лініями на табличці можна визначити, які поля мають спільну межу. З довжинами складніше. На деяких давніх планах писарі малювали ділянки без дотримання пропорцій, а справжні довжини сторін зазначали клинописом уздовж меж.</p>
+<aside class="history-note"><strong>Вавилонський рахунок.</strong> У шістдесятковій системі числення 60 одиниць одного розряду становлять одиницю наступного. До поділу на 60 частин ми повернемося під час вивчення кутових мір.<sup><a href="#s2" id="r2">2</a></sup></aside>
+<p>Навіть якби сусіди точно знали довжину межі, вони могли б відкласти її від різних кілків. Щоб відновити межу, треба спершу знайти на землі точку, в якій вона повертала.</p>
+</section>
+<section aria-labelledby="p1.2">
+<h2 id="p1.2"><span>1.2</span>Відновлення межі за виміряними відстанями</h2>
+<p>Землемір починає з кута огорожі, бо від часу першого обміру він залишився на тому самому місці. Від такого орієнтира можна повторити давнє вимірювання.</p>
+<h3>Визначення точки за двома відстанями</h3>
+<p>Нехай поле рівне, а в записах землеміра зазначено, що від кута огорожі (А) до каменя було п’ять мір довжини.</p>
+<p>Помічник тримає кінець мотузки в точці А. За п’ять мір від неї землемір зав’язує вузол. Якщо повертати натягнуту мотузку навколо А, вузол опише <strong>коло</strong>. Кожна його точка відповідає записаній відстані. Щоб вибрати одну з них, потрібен ще один орієнтир.</p>
+<p>За другим записом від зарубки на порозі комори (Б) до каменя також було п’ять мір. Ця відстань задає друге коло. Камінь міг лежати лише в точці перетину обох кіл.</p>
+<figure class="pair" id="fig2"><div class="plate"><svg class="" viewBox="0 0 360 286" role="img" aria-label="П’ять мір від точки А у будь-якому напрямку дають коло" xmlns="http://www.w3.org/2000/svg"><circle cx="180" cy="145" r="101" fill="#d7edfa" /><circle cx="180" cy="145" r="100" fill="none" stroke="#1767a1" stroke-width="2.4" /><path d="M180 145H280" fill="none" stroke="#1767a1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(17 180 145)" stroke-dasharray="6 6"/><path d="M180 145H280" fill="none" stroke="#1767a1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(92 180 145)" stroke-dasharray="6 6"/><path d="M180 145H280" fill="none" stroke="#1767a1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(167 180 145)" stroke-dasharray="6 6"/><path d="M180 145H280" fill="none" stroke="#1767a1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(242 180 145)" stroke-dasharray="6 6"/><path d="M180 145H280" fill="none" stroke="#13365a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="200" cy="145" r="3" fill="#ce7904" /><circle cx="220" cy="145" r="3" fill="#ce7904" /><circle cx="240" cy="145" r="3" fill="#ce7904" /><circle cx="260" cy="145" r="3" fill="#ce7904" /><circle cx="280" cy="145" r="6" fill="#ce7904" /><circle cx="180" cy="145" r="5" fill="#13365a" /><text x="162" y="148" fill="#13365a" font-size="17" text-anchor="middle" font-weight="500">А</text><text x="230" y="132" fill="#13365a" font-size="16" text-anchor="middle" font-weight="500">5 мір</text><text x="180" y="277" fill="#1767a1" font-size="17" text-anchor="middle" font-weight="600">Одна відстань</text></svg><svg class="" viewBox="0 0 360 286" role="img" aria-label="Зліва від напрямку від А до Б лежить верхній перетин двох кіл. Нижній перетин праворуч." xmlns="http://www.w3.org/2000/svg"><circle cx="120" cy="145" r="100" fill="#d7edfa" /><circle cx="240" cy="145" r="100" fill="#b0e3ce" opacity=".55"/><circle cx="120" cy="145" r="100" fill="none" stroke="#1767a1" stroke-width="2.4" /><circle cx="240" cy="145" r="100" fill="none" stroke="#007871" stroke-width="2.4" /><path d="M120 145H240" fill="none" stroke="#13365a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#13365a" transform="translate(224 145) rotate(0)"/><path d="M120 145L180 225L240 145" fill="none" stroke="#48627b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/><path d="M120 145L180 65L240 145" fill="none" stroke="#13365a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" /><circle cx="120" cy="145" r="5" fill="#13365a" /><circle cx="240" cy="145" r="5" fill="#13365a" /><text x="102" y="151" fill="#13365a" font-size="16" text-anchor="middle" font-weight="500">А</text><text x="257" y="151" fill="#13365a" font-size="16" text-anchor="middle" font-weight="500">Б</text><text x="180" y="27" fill="#007871" font-size="17" text-anchor="middle" font-weight="650">ліворуч</text><path d="M180 36V55" fill="none" stroke="#007871" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="180" cy="65" r="8" fill="#ffca48" stroke="#75450b" stroke-width="2"/><circle cx="180" cy="225" r="6" fill="none" stroke="#48627b" stroke-width="2" /><text x="180" y="255" fill="#48627b" font-size="15" text-anchor="middle" font-weight="500">праворуч</text><text x="180" y="277" fill="#007871" font-size="17" text-anchor="middle" font-weight="600">Дві відстані й напрямок</text></svg></div><figcaption><b>Рис. 1.2</b> Відновлення положення межового знака. Обидві точки перетину кіл розташовані за п’ять мір від А і Б. Жовтим позначено точку ліворуч від напрямку АБ.</figcaption></figure>
+<p>У цьому випадку підходять дві точки, симетричні відносно прямої АБ. Розрізнити їх дає змогу коротка примітка до вимірювань.</p>
+<blockquote>Камінь розташований ліворуч, якщо дивитися від А до Б.</blockquote>
+<p>Цій умові відповідає верхня точка перетину на <a href="#fig2">рис. 1.2</a>. Порядок орієнтирів задає <strong id="base">напрямок відліку</strong>. Якщо дивитися від Б до А, камінь опиниться праворуч.</p>
+<p id="unit">Результат залежить і від самої мірки. Якщо вона довша за ту, якою користувалися під час першого обміру, кола збільшаться, а точка перетину зміститься. Тому разом із числом потрібно зберегти відомості про <strong>одиницю довжини</strong>.</p>
+<p>У нашій історії точка перетину виявляється між кілками, за крок від першого. Там сусіди встановлюють новий камінь. Від нього межа проходить до каналу й ділить спірну смугу ячменю між обома полями.</p>
+<aside id="coords">Запам’ятаймо термін <strong>«координати»</strong>. У розділі 2 розглянемо, як за допомогою чисел однозначно вказати місце на земній кулі.</aside>
+<p>Землемір зміг повторити два вимірювання, бо їхні результати свого часу записали. А як визначити за планом відстань між двома точками, якщо її окремо не вимірювали?</p>
+<h3>Масштаб плану</h3>
+<p>З плану можна зчитувати відстані, якщо під час його побудови всі довжини зменшили в однакову кількість разів. На нерівній місцевості спершу потрібно вирішити, яку саме довжину переносити на план.</p>
+<p>Уявімо дві точки на однаковій висоті по різні боки пагорба. Якби пагорб зрівняли, шлях по землі між точками скоротився б, хоча на плані вони залишилися б на тих самих місцях. Тому на план переносять <strong>горизонтальну відстань</strong> — у цьому прикладі довжину прямого відрізка між точками.</p>
+<p id="scale"><strong>Масштаб плану</strong> — відношення довжини відрізка на плані до відповідної горизонтальної відстані на місцевості. Обидві довжини виражають в однакових одиницях.</p>
+<figure class="pair" id="fig3"><div class="plate"><svg class="" viewBox="0 0 340 264" role="img" aria-label="На плані квадрат зі стороною один сантиметр має площу один квадратний сантиметр" xmlns="http://www.w3.org/2000/svg"><path d="M82 20H258V205H82Z" fill="#fcfdf9" /><path d="M95 36v150M95 36h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M110 36v150M95 51h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M125 36v150M95 66h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M140 36v150M95 81h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M155 36v150M95 96h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M170 36v150M95 111h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M185 36v150M95 126h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M200 36v150M95 141h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M215 36v150M95 156h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M230 36v150M95 171h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M245 36v150M95 186h150" fill="none" stroke="#c1dfeb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M140 81h60v60h-60Z" fill="#f8db90" /><path d="M140 81h60v60h-60Z" fill="none" stroke="#13365a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><text x="170" y="117" fill="#13365a" font-size="16" text-anchor="middle" font-weight="500">1 см²</text><path d="M140 151v9m0 -5h60m0 -4v9" fill="none" stroke="#13365a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /><text x="170" y="177" fill="#13365a" font-size="16" text-anchor="middle" font-weight="500">1 см</text><text x="170" y="238" fill="#1767a1" font-size="18" text-anchor="middle" font-weight="600">На плані</text></svg><svg class="" viewBox="0 0 340 264" role="img" aria-label="На місцевості десять рядів по десять квадратів зі стороною метр" xmlns="http://www.w3.org/2000/svg"><path d="M90 22h160v160H90Z" fill="#ffe1a0" /><path d="M90 22v160M90 22h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M106 22v160M90 38h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M122 22v160M90 54h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M138 22v160M90 70h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M154 22v160M90 86h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M170 22v160M90 102h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M186 22v160M90 118h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M202 22v160M90 134h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M218 22v160M90 150h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M234 22v160M90 166h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M250 22v160M90 182h160" fill="none" stroke="#ba7c27" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M90 22h16v16H90Z" fill="#ce7904" /><path d="M90 22h160v160H90Z" fill="none" stroke="#13365a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M90 190v9m0 -5h160m0 -4v9M259 22h9m-5 0v160m-4 0h9" fill="none" stroke="#13365a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /><text x="170" y="212" fill="#13365a" font-size="16" text-anchor="middle" font-weight="500">10 м</text><text x="290" y="108" fill="#13365a" font-size="16" text-anchor="middle" font-weight="500">10 м</text><text x="170" y="238" fill="#007871" font-size="18" text-anchor="middle" font-weight="600">На місцевості</text></svg></div><figcaption><b>Рис. 1.3</b> Масштаб 1 : 1 000. Кожна клітинка на рисунку поля відповідає одному квадратному метру. Розміри на екрані умовні.</figcaption></figure>
+<p>У сучасному записі масштаб <strong>1 : 1 000</strong> означає, що 1 см на плані відповідає 1 000 см, або 10 м, на місцевості. Під час обчислення площі масштаб ураховують двічі — для довжини й ширини. Квадрат зі стороною 1 см на плані відповідає ділянці зі стороною 10 м і площею <strong>10 м × 10 м = 100 м²</strong>.</p>
+<p>Припустімо, що потрібно виміряти відстань між двома каналами на сусідніх полях. Плани полів складено в одному масштабі, і на обох позначено ту саму криницю. Якщо сумістити позначки криниці, один план усе ще можна повертати відносно іншого. Від повороту залежить і виміряна відстань між каналами.</p>
+<p>Другий спільний орієнтир дав би змогу <a href="#base">задати напрямок</a>. Якщо спільна лише криниця, потрібен напрямок, який можна визначити на кожному полі незалежно. Для цього зручно скористатися <strong>напрямком на північ</strong>.</p>
+</section>
+<section aria-labelledby="p1.3">
+<h2 id="p1.3"><span>1.3</span>Орієнтування за Сонцем</h2>
+<h3>Як визначити напрямок на північ</h3>
+<p>На території України в момент, коли Сонце піднімається найвище за день, воно перебуває на півдні. Тінь прямовисного стрижня тоді вказує на північ. Залишається визначити момент спостереження.</p>
+<p>Стрижень, за тінню якого визначають положення Сонця, називають <strong id="gnomon">гномоном</strong>. На рівному майданчику вранці тінь коротшає, а після того, як Сонце досягне найбільшої висоти, починає довшати. Найкоротша тінь дає змогу визначити <strong id="noon">місцевий сонячний полудень</strong>.<sup><a href="#s3" id="r3">3</a></sup></p>
+<figure class="slim" id="fig4"><div class="plate"><svg class="" viewBox="0 0 500 300" role="img" aria-label="Три тіні на горизонтальному майданчику в Україні. Полуденна тінь найкоротша й спрямована на північ." xmlns="http://www.w3.org/2000/svg"><text x="250" y="30" fill="#13365a" font-size="18" text-anchor="middle" font-weight="650">північ</text><path d="M250 50V242" fill="none" stroke="#13365a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#13365a" transform="translate(250 47) rotate(-90)"/><path d="M56 221H444" fill="none" stroke="#48627b" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/><text x="56" y="246" fill="#48627b" font-size="18" text-anchor="middle" font-weight="500">захід</text><text x="444" y="246" fill="#48627b" font-size="18" text-anchor="middle" font-weight="500">схід</text><text x="250" y="280" fill="#48627b" font-size="18" text-anchor="middle" font-weight="500">південь</text><path d="M64 103L250 221L436 103" fill="none" stroke="#87a9c9" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" /><path d="M250 221V135" fill="none" stroke="#1767a1" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" /><text x="66" y="78" fill="#13365a" font-size="18" text-anchor="middle" font-weight="500">ранок</text><text x="424" y="78" fill="#13365a" font-size="18" text-anchor="middle" font-weight="500">надвечір</text><text x="267" y="128" fill="#1767a1" font-size="18" text-anchor="start" font-weight="650">полудень</text><circle cx="250" cy="221" r="11" fill="#13365a" /><circle cx="250" cy="221" r="6" fill="#ffca48" /><text x="268" y="248" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">гномон</text></svg></div><figcaption><b>Рис. 1.4</b> Тінь гномона в різні години дня на території України. Вигляд згори. Найкоротша тінь указує на північ.</figcaption></figure>
+<p>Напрямок від основи гномона до кінця найкоротшої тіні позначають на кожному плані стрілкою. Тепер можна сумістити позначки криниці й повернути плани так, щоб обидві стрілки вказували в один бік. Відстань між каналами визначають за <a href="#scale">масштабом</a>.</p>
+<p>Однак достатньо трохи нахилити гномон, щоб кінець його тіні змістився. Як перевірити положення стрижня незалежно від нахилу поля?</p>
+<h3>Як установити стрижень на схилі</h3>
+<p id="vertical">Щоб перевірити положення стрижня незалежно від нахилу поля, використовують <strong>висок</strong> — тягарець на нитці. Коли тягарець перестає гойдатися, натягнута нитка вказує напрямок дії сили тяжіння. Пряму вздовж нитки називають <strong>місцевою вертикаллю</strong>. Стрижень установлюють паралельно до неї.</p>
+<p>Навіть після такої перевірки однакові гномони, встановлені поруч, можуть одночасно відкидати тіні різної довжини. Причина криється в нахилі поверхні, на яку падає тінь.</p>
+<figure class="profiles" id="fig5"><div class="plate"><svg class="" viewBox="0 0 236 260" role="img" aria-label="Підйом. Тінь коротша. Темна лінія показує тінь від основи стрижня до точки, де промінь перетинає поверхню." xmlns="http://www.w3.org/2000/svg"><text x="118" y="22" fill="#13365a" font-size="17" text-anchor="middle" font-weight="650">Підйом</text><path d="M10 173.8L226 109V222H10Z" fill="#efdeb5" /><path d="M10 173.8L226 109" fill="none" stroke="#977a45" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M66 66V157" fill="none" stroke="#1767a1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" /><path d="M66 157L136 136" fill="none" stroke="#13365a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" /><path d="M35 35L136 136" fill="none" stroke="#ce7904" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(55 55) rotate(45)"/><circle cx="136" cy="136" r="4.5" fill="#ffca48" stroke="#8c5706" stroke-width="1.4"/><text x="118" y="247" fill="#007871" font-size="16" text-anchor="middle" font-weight="600">Тінь коротша</text></svg><svg class="" viewBox="0 0 236 260" role="img" aria-label="Без нахилу. Тінь для порівняння. Темна лінія показує тінь від основи стрижня до точки, де промінь перетинає поверхню." xmlns="http://www.w3.org/2000/svg"><text x="118" y="22" fill="#13365a" font-size="17" text-anchor="middle" font-weight="650">Без нахилу</text><path d="M10 157L226 157V222H10Z" fill="#efdeb5" /><path d="M10 157L226 157" fill="none" stroke="#977a45" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M66 66V157" fill="none" stroke="#1767a1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" /><path d="M66 157L157 157" fill="none" stroke="#13365a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" /><path d="M35 35L157 157" fill="none" stroke="#ce7904" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(55 55) rotate(45)"/><circle cx="157" cy="157" r="4.5" fill="#ffca48" stroke="#8c5706" stroke-width="1.4"/><text x="118" y="247" fill="#007871" font-size="16" text-anchor="middle" font-weight="600">Тінь для порівняння</text></svg><svg class="" viewBox="0 0 236 260" role="img" aria-label="Спуск. Тінь довша. Темна лінія показує тінь від основи стрижня до точки, де промінь перетинає поверхню." xmlns="http://www.w3.org/2000/svg"><text x="118" y="22" fill="#13365a" font-size="17" text-anchor="middle" font-weight="650">Спуск</text><path d="M10 140.2L226 205V222H10Z" fill="#efdeb5" /><path d="M10 140.2L226 205" fill="none" stroke="#977a45" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M66 66V157" fill="none" stroke="#1767a1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" /><path d="M66 157L196 196" fill="none" stroke="#13365a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" /><path d="M35 35L196 196" fill="none" stroke="#ce7904" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(55 55) rotate(45)"/><circle cx="196" cy="196" r="4.5" fill="#ffca48" stroke="#8c5706" stroke-width="1.4"/><text x="118" y="247" fill="#007871" font-size="16" text-anchor="middle" font-weight="600">Тінь довша</text></svg></div><figcaption><b>Рис. 1.5</b> Вплив нахилу поверхні на довжину тіні. Сині стрижні однакової висоти, сонячні промені паралельні. Темна смуга показує тінь, а жовта точка — її кінець. Нахил розглядаємо в напрямку тіні.</figcaption></figure>
+<h3>Для чого потрібен місцевий горизонт</h3>
+<p>Коли тінь повертається в бік підйому, вона коротшає через нахил ґрунту. Отже, найкоротшу тінь можна помилково зафіксувати ще до полудня. Щоб усунути цей вплив, під гномоном вирівнюють майданчик. Наприклад, установлюють кам’яну плиту під прямим кутом до нитки виска.</p>
+<p id="horizon">Якщо подумки продовжити поверхню плити в усі боки, отримаємо <strong>площину місцевого горизонту</strong>. Вона проходить через точку спостереження перпендикулярно до місцевої вертикалі.</p>
+<p>Від цієї площини відлічують висоту Сонця або зорі над горизонтом. Якби відлік вели від <strong>видимого обрію</strong>, результат залежав би від того, що перед спостерігачем — відкрите поле чи гірський хребет.</p>
+<p>Для порівняння спостережень у двох містах є ще одна перешкода. За однакового положення Сонця вищий стрижень відкидає довшу тінь. Тому зручніше порівнювати кут між стрижнем і сонячним променем. Цей кут від висоти стрижня не залежить.</p>
+<p>Щоб описати цей кут на небі, подумки продовжимо вісь гномона вгору. Вона вкаже на точку просто над головою — <strong id="zenith">зеніт</strong>. Кут між напрямками на зеніт і на Сонце дорівнює куту між стрижнем і променем.</p>
+<figure class="slim" id="fig6"><div class="plate"><svg class="" viewBox="0 0 500 322" role="img" aria-label="Нитка виска перпендикулярна до місцевого горизонту. Гірський хребет здіймається вище нього." xmlns="http://www.w3.org/2000/svg"><path d="M0 219L52 168L110 187L175 206L245 212L303 169L322 154L353 169L416 94L455 122L500 101V322H0Z" fill="#b3d7da" /><path d="M0 255Q130 206 247 239Q355 274 500 178V322H0Z" fill="#6ea7a5" /><path d="M0 294Q176 242 298 284Q378 308 500 244V322H0Z" fill="#39767b" /><path d="M0 200H500" fill="none" stroke="#13365a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/><path d="M215 200v-18h18v18" fill="none" stroke="#13365a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M215 23V298" fill="none" stroke="#1767a1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/><path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10" fill="#13365a" transform="translate(215 23) scale(1.2)"/><text x="237" y="29" fill="#13365a" font-size="19" text-anchor="start" font-weight="500">зеніт</text><path d="M166 74H224" fill="none" stroke="#946830" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" /><path d="M215 74V222" fill="none" stroke="#13365a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M204 218H226L236 238L215 274L194 238Z" fill="#13365a" /><path d="M204 218H215V274L194 238Z" fill="#f3b548" /><text x="198" y="130" fill="#1767a1" font-size="19" text-anchor="end" font-weight="500">вертикаль</text><text x="17" y="187" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">місцевий горизонт</text><text x="384" y="68" fill="#13365a" font-size="18" text-anchor="middle" font-weight="500">видимий обрій</text><path d="M374 76L408 98" fill="none" stroke="#13365a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /><text x="249" y="248" fill="#13365a" font-size="18" text-anchor="start" font-weight="650">тягарець</text></svg></div><figcaption><b>Рис. 1.6</b> Місцева вертикаль і горизонт у розрізі. Квадрат позначає прямий кут між ниткою виска та площиною горизонту. Видимий обрій проходить по гребеню гір.</figcaption></figure>
+<p>Коли Сонце в зеніті, промінь іде вздовж гномона й тінь зникає під його основою. За кількасот кілометрів на північ у ту саму мить такий самий гномон відкидає тінь. Обидва стрижні встановлено за виском, обидва майданчики горизонтальні. Звідки ж береться різниця?</p>
+</section>
+<section aria-labelledby="p1.4">
+<h2 id="p1.4"><span>1.4</span>Визначення розмірів Землі методом Ератосфена</h2>
+<h3 data-period="IV ст. до н. е.">Що можна дізнатися про форму Землі зі спостережень за небом</h3>
+<p>Відстань між містами дуже мала порівняно з відстанню до Сонця. Тому сонячні промені в обох містах можна вважати паралельними. Якби земна поверхня була площиною, а обидва стрижні стояли перпендикулярно до неї, промені падали б на них під однаковим кутом. За цих умов тінь мала б зникнути в обох містах одночасно.</p>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="Aristotle"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Арістотель. Римська копія"><img src="../assets/854ebe02eee14080082b.jpg" alt="Арістотель. Римська копія"><span>Арістотель</span><small>Римська копія</small></button><div hidden>Погруддя за грецьким оригіналом. Палаццо Альтемпс, Рим. Фото Jastrow, 2006. <a href="https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg">Вікісховище ↗</a></div></div></div><p>Різницю можна пояснити, якщо припустити, що сама земна поверхня вигнута. У IV ст. до н. е. Арістотель у трактаті «Про небо» навів кілька аргументів на користь кулястості Землі. Два з них ґрунтуються на спостереженнях, доступних без спеціальних приладів.<sup><a href="#s4" id="r4">4</a></sup></p></div>
+<h3>Тінь Землі під час місячного затемнення</h3>
+<p>Під час місячного затемнення Земля опиняється між Сонцем і Місяцем. На освітленій частині місячного диска стає видно край земної тіні.</p>
+<figure class="astro" id="fig7">
+<div class="moons" role="img" aria-label="П’ять послідовних фотографій. Дугоподібний край тіні Землі поступово закриває освітлену частину Місяця.">
+<span style="background-position:14.239007891770013% 6.270226537216828%"></span><span style="background-position:26.640360766629087% 24.749190938511322%"></span><span style="background-position:36.14430665163473% 37.71844660194175%"></span><span style="background-position:43.43855693348365% 47.5%"></span><span style="background-position:56.13303269447576% 65.12135922330097%"></span>
+</div>
+<svg class="orbit" viewBox="0 0 560 199" role="img" aria-label="Земля між Сонцем і Місяцем. Світло Сонця не потрапляє в конус повної тіні позаду Землі. Місяць частково входить у тінь.">
+<defs>
+  <radialGradient id="sol"><stop stop-color="#fff6b1"/><stop offset="1" stop-color="#ffb438"/></radialGradient>
+  <linearGradient id="earthLight"><stop stop-color="#63d6c6"/><stop offset=".47" stop-color="#318db8"/><stop offset=".53" stop-color="#174670"/><stop offset="1" stop-color="#0b2e52"/></linearGradient>
+  <clipPath id="darkMoon"><path d="M273 71L527 104L273 137Z"/></clipPath>
+</defs>
+<path fill="#f1cb813d" d="M65 44L527 104 65 164Z"/>
+<path fill="#375c79" d="M273 71L527 104L273 137Z"/>
+<path d="M65 44L527 104 65 164" fill="none" stroke="#e5b858" stroke-width="1.5"/>
+<circle cx="65" cy="104" r="60" fill="url(#sol)"/>
+<circle cx="273" cy="104" r="33" fill="url(#earthLight)"/>
+<circle cx="428" cy="91" r="14" fill="#f6f0ce"/>
+<circle cx="428" cy="91" r="14" fill="#754839" clip-path="url(#darkMoon)"/>
+<path d="M428 66V47M345 124L372 152" stroke="#a1c4dc" stroke-width="1.4" fill="none"/>
+<g text-anchor="middle" fill="#fff" font-size="18" font-weight="600"><text x="65" y="28">Сонце</text><text x="273" y="53">Земля</text><text x="428" y="37">Місяць</text><text x="398" y="174">Повна тінь Землі</text></g>
+</svg>
+<figcaption><b>Рис. 1.7</b> Місячне затемнення 31 січня 2018 року. Угорі — п’ять фрагментів <a href="https://images.nasa.gov/details/jsc2018e003235">фотосерії NASA</a> зліва направо в порядку знімання. Авторка — Нора Моран. Унизу — положення тіл під час часткового затемнення. Розміри й відстані умовні, півтінь не показано.</figcaption></figure>
+<p>За одним таким спостереженням важко відрізнити кулю від плоского круглого диска. Коли світло падає перпендикулярно до площини диска, обидва тіла дають круглу тінь. Відмінність стає помітною, якщо змінити напрямок освітлення відносно тіла.</p>
+<figure id="fig8" class="astro slim">
+<div class="shadow-lab">
+<svg viewBox="0 0 360 324" role="img" aria-label="Ліворуч паралельні промені падають на диск і кулю, праворуч видно їхні тіні. При нахилі диска його тінь стає еліпсом, тінь кулі залишається круглою.">
+<defs><radialGradient id="sphereInk" cx="18%" cy="35%" r="82%"><stop stop-color="#5ac8bf"/><stop offset=".63" stop-color="#067777"/><stop offset="1" stop-color="#133c56"/></radialGradient></defs>
+<g id="shadow-frame"><text x="92" y="27" text-anchor="middle" fill="#102e50" font-size="17" font-weight="650">Вигляд збоку</text><text x="285" y="27" text-anchor="middle" fill="#102e50" font-size="17" font-weight="650">Тінь на екрані</text><path d="M60.327526841304234 69.91089508567103H177V124.08910491432897H129.67247315869577Z" stroke="none" stroke-width="0" fill="#b7cedb" stroke-linecap="round" stroke-linejoin="round" /><path d="M10,61L176,61" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,61) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,79L71.96105062052459,79" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,79) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,97L95,97" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,97) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,115L118.03894937947541,115" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,115) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,133L176,133" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,133) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M60.327526841304234,69.91089508567103L129.67247315869577,124.08910491432897" stroke="#00746f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M177,48L177,146" stroke="#102e50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M226 46h118v102H226Z" stroke="#c2d9e1" stroke-width="1" fill="#fff" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="285" cy="97" rx="44" ry="27.089104914328964" fill="#102e50" stroke="#102e50"/><text x="95" y="168" text-anchor="middle" fill="#102e50" font-size="16" font-weight="550">Диск</text><text x="285" y="168" text-anchor="middle" fill="#102e50" font-size="16" font-weight="550">Еліпс</text><path d="M95 193H177V281H95Z" stroke="none" stroke-width="0" fill="#b7cedb" stroke-linecap="round" stroke-linejoin="round" /><path d="M10,201L69.70177871865296,201" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,201) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,219L54.850280200230536,219" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,219) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,237L51,237" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,237) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,255L54.850280200230536,255" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,255) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M10,273L69.70177871865296,273" stroke="#ce7904" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32,273) rotate(0)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ce7904" stroke-width="1" fill="#ce7904" stroke-linecap="round" stroke-linejoin="round" /></g><circle cx="95" cy="237" r="44" fill="url(#sphereInk)"/><path d="M177,188L177,286" stroke="#102e50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M226 186h118v102H226Z" stroke="#c2d9e1" stroke-width="1" fill="#fff" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="285" cy="237" rx="44" ry="44" fill="#102e50" stroke="#102e50"/><text x="95" y="308" text-anchor="middle" fill="#102e50" font-size="16" font-weight="550">Куля</text><text x="285" y="308" text-anchor="middle" fill="#102e50" font-size="16" font-weight="550">Круг</text></g>
+</svg>
+<output id="tilt-value" aria-live="off">Нахил диска 52°</output>
+</div>
+<figcaption><b>Рис. 1.8</b> Паралельні промені падають зліва. Нахил диска відлічуємо від положення, у якому він перпендикулярний до променів. Кут подано в градусах (°). Праворуч — вигляд екранів спереду.</figcaption></figure>
+<p>Арістотель звернув увагу на те, що за різних затемнень край земної тіні щоразу має форму дуги. Саме таку тінь дає куля з будь-якого боку. Перевірити припущення про кривину поверхні можна й під час звичайної подорожі.</p>
+<h3>Висота зір над горизонтом</h3>
+<p>Під час подорожі з Єгипту на північ деякі північні зорі видно дедалі вище. Водночас частина зір, які в Єгипті можна було спостерігати на півдні, узагалі перестає сходити.</p>
+<p>Щоб порівняти положення зорі у двох місцях, вимірюють її <strong>висоту над горизонтом</strong> — кут між напрямком на зорю і <a href="#horizon">площиною місцевого горизонту</a>. За одиницю вимірювання кута візьмемо <strong id="degree">градус</strong> (°) — 1/360 повного оберту. На горизонті висота зорі становить 0°, а в <a href="#zenith">зеніті</a> — чверть оберту, тобто 90°.</p>
+<aside class="history-note"><strong>Чому саме 360?</strong> Щоб указати положення планети серед зір, вавилонським астрономам потрібна була рівномірна шкала. Приблизно наприкінці V ст. до н. е. вони поділили видимий річний шлях Сонця серед зір на 12 рівних ділянок — знаків зодіаку. Кожну ділянку поділили ще на 30 частин. Так на повне коло припало 12 × 30 = 360 поділок. За однією з гіпотез, взірцем слугував умовний рік із 12 місяців по 30 днів.<sup><a href="#s5" id="r5">5</a></sup></aside>
+<p id="star-reference">Двоє мандрівників по різні боки від вежі бачать її в протилежних напрямках. Зоря ж так далеко, що навіть із міст за сотні кілометрів один від одного напрямки на неї в ту саму мить практично паралельні. Це дає обом спостерігачам <strong>спільний напрямок відліку</strong>.</p>
+<p>Візьмемо два міста, одне точно на північ від іншого. В обох простежимо за зорею, яка навіть у найвищій точці свого добового шляху залишається на півночі неба. Різниця її найбільших висот покаже, на який кут повернувся місцевий горизонт.</p>
+<figure id="fig9" class="astro">
+<div class="starlab">
+<div class="skykeys"><span>Південна зоря</span><span>Північна зоря</span></div>
+<svg id="globe-frame" viewBox="0 0 620 298" role="img" aria-label="Спостерігач на поверхні Землі. Біла пряма позначає місцевий горизонт, пунктир — вертикаль. Напрямки на зорі сталі."><path d="M0 298V365.07311504622805A354 354 0 0 1 620 365.07311504622805V298Z" stroke="none" stroke-width="0" fill="#15536b" stroke-linecap="round" stroke-linejoin="round" /><path d="M51.10078962681365,294.5725805378755A354 354 0 0 1 568.8992103731864,294.5725805378755" stroke="#78e2cf" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M191.46087734304544,93.60597155960669L231.5778293339362,243.32447463441227" stroke="#b1ccdf" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M229.96916794917644,190.95642895243955L226.8633394079462,179.36531903697073L215.27222949247738,182.47114757820097" stroke="#b1ccdf" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M22.29511529702674,246.6025236494815L414.4610007703885,141.52199133785808" stroke="#f5fbff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M269.5721268270282,180.3448481032362A53 53 0 0 0 261.79311638102416,163.66270636706435L218.37805803370762,194.0622574936698Z" stroke="none" stroke-width="0" fill="#ffd06429" stroke-linecap="round" stroke-linejoin="round" /><path d="M269.5721268270282,180.3448481032362A53 53 0 0 0 261.79311638102416,163.66270636706435" stroke="#ffd064" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M160.37805803370762,194.0622574936698A58 58 0 0 0 162.35436010894165,209.07376210961598L218.37805803370762,194.0622574936698Z" stroke="none" stroke-width="0" fill="#78e2cf29" stroke-linecap="round" stroke-linejoin="round" /><path d="M160.37805803370762,194.0622574936698A58 58 0 0 0 162.35436010894165,209.07376210961598" stroke="#78e2cf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M218.37805803370762,194.0622574936698L369.1020341828821,88.52419320507732" stroke="#ffd064" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(369.1020341828821,88.52419320507732) rotate(-35)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#ffd064" stroke-width="1" fill="#ffd064" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M218.37805803370762,194.0622574936698L35.37805803370762,194.06225749366976" stroke="#78e2cf" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(35.37805803370762,194.06225749366976) rotate(-180)"><path d="M-11 -4L0 0L-11 4L-8 0Z" stroke="#78e2cf" stroke-width="1" fill="#78e2cf" stroke-linecap="round" stroke-linejoin="round" /></g><text x="302.6646822281161" y="160.75875915178474" text-anchor="middle" fill="#ffd064" font-size="19" font-weight="700">20°</text><circle cx="218.37805803370762" cy="194.0622574936698" r="7" fill="#f5fbff"/><circle cx="218.37805803370762" cy="194.0622574936698" r="3" fill="#102e50"/><text x="310" y="34" text-anchor="middle" fill="#f5fbff" font-size="22" font-weight="650">Земля в розрізі</text><text x="310" y="279" text-anchor="middle" fill="#c5ecee" font-size="18" font-weight="550">Поверхня Землі</text></svg>
+<div class="horizonkeys"><span>Горизонт</span><span>Вертикаль</span></div>
+<div class="skycontrol">
+<label for="traveller">Положення спостерігача</label>
+<div><span>На півдні</span><input type="range" min="0" max="30" step="1" value="0" id="traveller" aria-describedby="star-values"><span>На півночі</span></div>
+</div>
+<svg id="view-frame" viewBox="0 0 620 256" role="img" aria-label="У місцевій системі відліку горизонт нерухомий. На півночі перша зоря вища, а друга зникає за горизонтом."><path d="M0 180H620V256H0Z" stroke="none" stroke-width="0" fill="#15536b" stroke-linecap="round" stroke-linejoin="round" /><text x="310" y="33" text-anchor="middle" fill="#f5fbff" font-size="22" font-weight="650">Небо з місця спостереження</text><path d="M10,180L610,180" stroke="#f5fbff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M372,180A62 62 0 0 0 368.2609424887263,158.79475111380853L310,180Z" stroke="none" stroke-width="0" fill="#ffd06429" stroke-linecap="round" stroke-linejoin="round" /><path d="M372,180A62 62 0 0 0 368.2609424887263,158.79475111380853" stroke="#ffd064" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M242.3851921597652,161.88266684282354A70 70 0 0 0 240,180L310,180Z" stroke="none" stroke-width="0" fill="#78e2cf29" stroke-linecap="round" stroke-linejoin="round" /><path d="M242.3851921597652,161.88266684282354A70 70 0 0 0 240,180" stroke="#78e2cf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M310,180L454.71266360102993,127.32889792784701" stroke="#ffd064" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="454.71266360102993" cy="127.32889792784701" r="14" fill="#ffd06425"/><g transform="translate(454.71266360102993,127.32889792784701)"><path d="M0 -11Q1 -1 9 0Q1 1 0 11Q-1 1 -9 0Q-1 -1 0 -11" stroke="#ffd064" stroke-width="1" fill="#ffd064" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M310,180L147.72446118343655,136.51840042277647" stroke="#78e2cf" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="310" cy="180" r="6" fill="#f5fbff"/><circle cx="147.72446118343655" cy="136.51840042277647" r="14" fill="#78e2cf25"/><g transform="translate(147.72446118343655,136.51840042277647)"><path d="M0 -11Q1 -1 9 0Q1 1 0 11Q-1 1 -9 0Q-1 -1 0 -11" stroke="#78e2cf" stroke-width="1" fill="#78e2cf" stroke-linecap="round" stroke-linejoin="round" /></g><text x="409.465583054233" y="168.46153405564004" text-anchor="middle" fill="#ffd064" font-size="19" font-weight="700">20°</text><text x="68" y="210" text-anchor="middle" fill="#f5fbff" font-size="18" font-weight="550">Південь</text><text x="559" y="210" text-anchor="middle" fill="#f5fbff" font-size="18" font-weight="550">Північ</text><text x="310" y="240" text-anchor="middle" fill="#c5ecee" font-size="17" font-weight="550">Місцевий горизонт</text><text x="146" y="101" text-anchor="middle" fill="#78e2cf" font-size="17" font-weight="550">Вище горизонту</text></svg>
+<output id="star-values" aria-live="off" for="traveller"><span>Південна зоря <b>15°</b></span><span>Північна зоря <b>20°</b></span></output>
+</div>
+<figcaption><b>Рис. 1.9</b> Зміна висоти зір над горизонтом під час руху на північ. Кути умовні.</figcaption></figure>
+<p>Разом із горизонтом повертається й перпендикулярна до нього <a href="#vertical">місцева вертикаль</a>. У моделі кулі кожна вертикаль проходить через її центр. Тепер можна пояснити різницю між тінями у двох містах. Промінь, паралельний гномону в одному місті, утворює кут із гномоном в іншому.</p>
+<h3>Від спостережень за Сонцем до відстаней на карті</h3>
+<p>Кут між гномоном і сонячним променем можна відновити за двома вимірами. Для цього важливе <strong>відношення висоти гномона до довжини тіні</strong>. Якщо взяти вдвічі вищий стрижень, його тінь за тих самих умов також подовжиться вдвічі. Відношення цих довжин залишиться сталим.</p>
+<div class="with-art duo"><div class="faces"><div class="likeness" data-person="Strabo"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Страбон. Гравюра XVI ст."><img src="../assets/1dfb4c3cf1cea7fc315f.jpg" alt="Страбон. Гравюра XVI ст."><span>Страбон</span><small>Гравюра XVI ст.</small></button><div hidden>Пізнє уявне зображення географа. <a href="https://commons.wikimedia.org/wiki/File:Strabo.jpg">Вікісховище ↗</a></div></div><div class="likeness" data-person="Pytheas"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Піфей. Статуя XIX ст."><img src="../assets/68f65d000ff1a1facd29.jpg" alt="Піфей. Статуя XIX ст."><span>Піфей</span><small>Статуя XIX ст.</small></button><div hidden>Оґюст Оттен. Статуя на фасаді Біржі в Марселі. Фото Rvalette, 2008. Роздільність зменшено. <a href="https://commons.wikimedia.org/wiki/File:Pyth%C3%A9as.jpg">Вікісховище ↗</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></div></div><p>За свідченням Страбона, саме таке відношення зафіксував наприкінці IV ст. до н. е. Піфей у Массалії (сучасному Марселі).<sup><a href="#s6" id="r6">6</a></sup></p></div>
+<p>Для укладача карти важливо знати, скільки мір довжини на землі відповідає різниці кутів, виміряних у двох містах. На більшій кулі тому самому куту між вертикалями відповідає довший шлях поверхнею. Щоб перейти від кута до відстані, потрібно знати розмір Землі.</p>
+<h3 id="v1.4" data-milestone="1.4" tabindex="-1" data-period="III ст. до н. е.">Як виміряти Землю, знаючи відстань між двома містами</h3>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="Eratosthenes"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Ератосфен. Уявний портрет"><img src="../assets/6305212b847fed51d94a.jpg" alt="Ератосфен. Уявний портрет"><span>Ератосфен</span><small>Уявний портрет</small></button><div hidden>Пізніше зображення. Автор невідомий. <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Eratosthenes.png">Вікісховище ↗</a></div></div></div><p>У III ст. до н. е. Ератосфен розв’язав обернену задачу. Виміряти земне коло по всій його довжині було практично неможливо. Натомість можна було взяти відому відстань між двома містами й за кутом між їхніми вертикалями визначити, яку частку кола вона становить.</p></div>
+<p>Метод відомий із пізнішого опису Клеомеда. У його викладі Александрія лежить точно на північ від Сієни (нинішнього Асуана в Єгипті). За цієї умови <a href="#noon">місцевий сонячний полудень</a> в обох містах настає одночасно. Якби одне з міст лежало східніше, там Сонце досягало б найбільшої висоти раніше.<sup><a href="#s7" id="r7">7</a></sup></p>
+<p>Як порівняти напрямки двох висків, розділених сотнями кілометрів? Як і у <a href="#star-reference">спостереженнях зір</a>, потрібен спільний напрямок. Удень його дають майже паралельні сонячні промені. Якщо в одному місті промінь іде вздовж виска, кут досить виміряти в другому.</p>
+<p>Ця умова пояснює вибір дня літнього сонцестояння — найдовшого дня року в цих краях. За умовами моделі опівдні цього дня Сонце в Сієні перебуває в зеніті. В Александрії в ту саму мить гномон відкидає коротку тінь.</p>
+<figure class="pair" id="fig10"><div class="plate"><svg class="" viewBox="0 0 320 310" role="img" aria-label="Сієна. Сонячні промені паралельні стрижню, тінь під ним." xmlns="http://www.w3.org/2000/svg"><text x="160" y="27" fill="#13365a" font-size="20" text-anchor="middle" font-weight="650">Сієна</text><path d="M25 250H295V262H25Z" fill="#ebc98a" /><path d="M25 250H295" fill="none" stroke="#13365a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M63 49l0 178" fill="none" stroke="#ce7904" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(63 227) rotate(90)"/><path d="M224 49l0 178" fill="none" stroke="#ce7904" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(224 227) rotate(90)"/><path d="M137 65V250" fill="none" stroke="#1767a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M137 49l0 14" fill="none" stroke="#ce7904" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(137 63) rotate(90)"/><text x="160" y="289" fill="#13365a" font-size="17" text-anchor="middle" font-weight="500">Тінь під стрижнем</text></svg><svg class="" viewBox="0 0 320 310" role="img" aria-label="Александрія. Стрижень заввишки 185 одиниць і тінь у 23,37 одиниці утворюють кут 7,2 градуса при верхівці" xmlns="http://www.w3.org/2000/svg"><text x="160" y="27" fill="#13365a" font-size="20" text-anchor="middle" font-weight="650">Александрія</text><path d="M25 250H295V262H25Z" fill="#ebc98a" /><path d="M25 250H295" fill="none" stroke="#13365a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><path d="M63 49l22.49 178" fill="none" stroke="#ce7904" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(85.49 227) rotate(82.79893208346968)"/><path d="M224 49l22.49 178" fill="none" stroke="#ce7904" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(246.49 227) rotate(82.79893208346968)"/><path d="M137 65V250" fill="none" stroke="#1767a1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" /><path d="M134.98 49l25.39 201" fill="none" stroke="#ce7904" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(160.37 250) rotate(82.8006186896617)"/><path d="M137 250H160.37" fill="none" stroke="#13365a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" /><path d="M137 133A68 68 0 0 0 145.52 132.46" fill="none" stroke="#007871" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M143 123L184 94" fill="none" stroke="#007871" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /><text x="204" y="94" fill="#007871" font-size="19" text-anchor="middle" font-weight="500">7,2°</text><text x="160" y="289" fill="#13365a" font-size="17" text-anchor="middle" font-weight="500">Коротка тінь</text></svg></div><figcaption><b>Рис. 1.10</b> Полуденні тіні в Сієні та Александрії. Кожен майданчик показано відносно його місцевого горизонту. Кут 7,2° в Александрії зображено без збільшення.</figcaption></figure>
+<h3>Від довжини тіні до кута між вертикалями</h3>
+<p>На <a href="#fig10">рис. 1.10</a> гномон в Александрії та його тінь на <a href="#horizon">горизонтальній поверхні</a> утворюють дві сторони прямокутного трикутника. Третя сторона сполучає верхівку стрижня з кінцем тіні й показує напрямок сонячного променя.</p>
+<p>Якщо висоту стрижня й довжину тіні відкласти на кресленні в одному <a href="#scale">масштабі</a>, отримаємо подібний трикутник. Кут при його верхівці збережеться. Саме тому для визначення кута достатньо знати відношення двох довжин.</p>
+<p>За Клеомедом, цей кут становив <strong>одну п’ятдесяту повного оберту</strong>. У сучасному записі це <strong>360° ÷ 50 = 7,2°</strong>. Залишається з’ясувати, чому кут при верхівці гномона дорівнює куту в центрі Землі.</p>
+
+<p>Сонячний промінь в Александрії паралельний вертикалі Сієни. На <a href="#fig11">рис. 1.11</a> вертикаль Александрії перетинає ці дві паралельні прямі.</p>
+<figure class="slim" id="fig11"><div class="plate"><svg class="" viewBox="0 0 520 457" role="img" aria-label="Паралельні сонячні промені падають на Землю. У Сієні промінь збігається з місцевою вертикаллю, а в Александрії утворює з вертикаллю кут α." xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 42)"><text x="260" y="-19" fill="#13365a" font-size="18" text-anchor="middle" font-weight="600">Сонячні промені</text><path d="M40 415V362A260 260 0 0 1 520 223V415Z" fill="#bddfe5" /><path d="M40 362A260 260 0 0 1 520 223" fill="none" stroke="#007871" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M170 136.83A260 260 0 0 1 300 102" fill="none" stroke="#dd8e07" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" /><path d="M300 362L110 32.91" fill="none" stroke="#1767a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M110 32.91L170 136.83" fill="none" stroke="#1767a1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" /><path d="M300 362V20" fill="none" stroke="#1767a1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M300 102V20" fill="none" stroke="#1767a1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" /><g opacity="0.65"><path d="M72 -4V237.03600518549354" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(72 19) rotate(90)"/></g><g opacity="1"><path d="M110 -4V184.51760650701152" fill="none" stroke="#ce7904" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(110 19) rotate(90)"/></g><g opacity="0.65"><path d="M148 -4V98.72488223348472" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(148 19) rotate(90)"/></g><g opacity="0.65"><path d="M186 -4V128.32501203594768" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(186 19) rotate(90)"/></g><g opacity="0.65"><path d="M224 -4V113.35567571327914" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(224 19) rotate(90)"/></g><g opacity="0.65"><path d="M262 -4V104.79191303537908" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(262 19) rotate(90)"/></g><g opacity="1"><path d="M300 -4V102" fill="none" stroke="#ce7904" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(300 19) rotate(90)"/></g><g opacity="0.65"><path d="M338 -4V104.79191303537908" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(338 19) rotate(90)"/></g><g opacity="0.65"><path d="M376 -4V113.35567571327914" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(376 19) rotate(90)"/></g><g opacity="0.65"><path d="M414 -4V128.32501203594768" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(414 19) rotate(90)"/></g><g opacity="0.65"><path d="M452 -4V151.05925002503665" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(452 19) rotate(90)"/></g><g opacity="0.65"><path d="M490 -4V184.51760650701152" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M-11 -5L1 0 -11 5 -8 0Z" fill="#ce7904" transform="translate(490 19) rotate(90)"/></g><path d="M110 32.91L110 97.91A65 65 0 0 0 142.5 89.2Z" fill="#00787138" /><path d="M110 97.91A65 65 0 0 0 142.5 89.2" fill="none" stroke="#007871" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M300 362V297A65 65 0 0 0 267.5 305.71Z" fill="#00787138" /><path d="M300 297A65 65 0 0 0 267.5 305.71" fill="none" stroke="#007871" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><text x="129" y="121" fill="#007871" font-size="24" text-anchor="middle" font-weight="500">α</text><text x="277" y="285" fill="#007871" font-size="24" text-anchor="middle" font-weight="500">α</text><circle cx="300" cy="362" r="5" fill="#13365a" /><text x="315" y="370" fill="#13365a" font-size="18" text-anchor="start" font-weight="500">центр Землі</text><circle cx="170" cy="136.83" r="6" fill="#13365a" /><circle cx="300" cy="102" r="6" fill="#13365a" /><text x="193" y="158" fill="#13365a" font-size="16" text-anchor="start" font-weight="600">Александрія</text><text x="323" y="137" fill="#13365a" font-size="18" text-anchor="start" font-weight="600">Сієна</text><text x="63" y="300" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">вертикаль</text><text x="63" y="321" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">Александрії</text><path d="M156 281L227 236" fill="none" stroke="#13365a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" /><text x="325" y="235" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">вертикаль</text><text x="325" y="256" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">Сієни</text><path d="M319 226L301 204" fill="none" stroke="#13365a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" /></g></svg></div><figcaption><b>Рис. 1.11</b> Земля в розрізі. Зелені дуги позначають рівні кути α («альфа») при верхівці гномона й у центрі Землі. Для наочності обидва кути збільшено. У розрахунку α = 7,2°.</figcaption></figure>
+<p>Утворені при перетині гострі кути рівні. Один із них ми визначили за тінню гномона, а вершина другого лежить у центрі Землі. Отже, <strong>кут між вертикалями обох міст також дорівнює 7,2°</strong>.</p>
+<h3>Довжина земного кола та радіус Землі</h3>
+<p>Площина, що проходить через обидва міста й центр Землі, перетинає поверхню кулі по колу. Частина цього кола між містами — <strong>дуга</strong>. Її довжина становить таку саму частку довжини кола, як кут між вертикалями — частку повного оберту. Отже, таких дуг у колі 50.</p>
+<p>За Клеомедом, відстань між містами становила 5 000 стадіїв. <strong>Стадій</strong> — давня одиниця довжини. Позначивши довжину дуги між містами через <i>d</i>, а довжину земного кола через <i>L</i>, отримуємо <strong><i>L</i> ≈ 50<i>d</i> = 250 000 стадіїв</strong>.</p>
+<figure class="slim" id="fig12"><div class="plate"><svg class="" viewBox="0 0 480 302" role="img" aria-label="Коло поділено на 50 рівних дуг. Одна дуга завдовжки 5000 стадіїв. Усе коло має довжину 250000 стадіїв." xmlns="http://www.w3.org/2000/svg"><circle cx="141" cy="148" r="111" fill="#cfe8ed" /><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(0 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(7.2 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(14.4 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(21.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#ce7904" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(28.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(36 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(43.2 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(50.4 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(57.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(64.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(72 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(79.2 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(86.4 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(93.60000000000001 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(100.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(108 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(115.2 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(122.4 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(129.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(136.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(144 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(151.20000000000002 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(158.4 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(165.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(172.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(180 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(187.20000000000002 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(194.4 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(201.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(208.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(216 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(223.20000000000002 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(230.4 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(237.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(244.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(252 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(259.2 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(266.40000000000003 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(273.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(280.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(288 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(295.2 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(302.40000000000003 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(309.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(316.8 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(324 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(331.2 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(338.40000000000003 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(345.6 141 148)"/><path d="M141 34A114 114 0 0 1 152.92 34.63" fill="none" stroke="#007871" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" style="stroke-linecap:butt" transform="rotate(352.8 141 148)"/><path d="M141 148L195.92 48.10A114 114 0 0 1 208 55.77Z" fill="#ffce59" /><path d="M195.92 48.1L141 148L206.07 54.39" fill="none" stroke="#ce7904" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="141" cy="148" r="4" fill="#13365a" /><path d="M206 51L233 25H279" fill="none" stroke="#ce7904" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><text x="292" y="32" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">Одна дуга</text><text x="292" y="59" fill="#935511" font-size="19" text-anchor="start" font-weight="650">5 000 стадіїв</text><text x="292" y="147" fill="#13365a" font-size="17" text-anchor="start" font-weight="500">Повне коло</text><text x="292" y="179" fill="#13365a" font-size="21" text-anchor="start" font-weight="500">50 × 5 000</text><text x="292" y="213" fill="#007871" font-size="29" text-anchor="start" font-weight="700">250 000</text><text x="292" y="239" fill="#007871" font-size="20" text-anchor="start" font-weight="500">стадіїв</text><text x="141" y="286" fill="#13365a" font-size="18" text-anchor="middle" font-weight="500">50 рівних дуг</text></svg></div><figcaption><b>Рис. 1.12</b> Поділ земного кола на 50 рівних дуг. Виділена дуга відповідає відстані між Александрією та Сієною.</figcaption></figure>
+<p>Знаючи довжину земного кола, можна визначити й відстань від поверхні кулі до її центра — <strong>радіус</strong> <i>R</i>. Діаметр кола дорівнює двом радіусам, а відношення довжини кола до діаметра є сталим числом π ≈ 3,14. Отже, <i>L</i> = 2π<i>R</i>. Звідси</p>
+<div class="formula" aria-label="Радіус дорівнює довжині кола, поділеній на два пі, або приблизно 39 800 стадіїв"><i>R</i> = <span><i>L</i><span>2π</span></span> ≈ 39 800 стадіїв.</div>
+<h3>Точність методу та межі історичної реконструкції</h3>
+<p>Сієна лежить трохи східніше від Александрії, а полуденне Сонце в день літнього сонцестояння там лише наближалося до зеніту. Тому виміряний в Александрії кут дещо відрізнявся від кута між вертикалями.</p>
+<p>Важливо й те, яку відстань узято за довжину дуги. Наприклад, звивиста дорога вздовж Нілу дала б завищений результат. За незмінного кута похибка відстані в 1 % дає таку саму відносну похибку довжини кола.</p>
+<p>Окрему складність становить перерахунок результату в кілометри. Довжина стадія залежала від місця й часу, а яку саме <a href="#unit">одиницю довжини</a> використав Ератосфен, достеменно невідомо. Крім того, в інших античних свідченнях йому приписують результат у 252 000 стадіїв.<sup><a href="#s8" id="r8">8</a></sup></p>
+</section>
+<div class="end">
+<p>Тепер можна перейти від кута до відстані. Якщо довжина земного кола становить 250 000 стадіїв, то одному градусу відповідає дуга завдовжки 250 000 ÷ 360 ≈ 694 стадії.</p>
+<p>На полі біля каналу землемір мав дві надійні точки відліку — кут огорожі й зарубку на порозі комори. Які орієнтири обрати для острова, з якого не видно жодного іншого суходолу?</p>
+<p>З острова й з далекого порту видно ті самі зорі. Але поки триває ніч, вони зміщуються над горизонтом. Як знайти на небі напрямок, за яким обидва спостерігачі зможуть визначити своє положення незалежно від години спостереження?</p>
+<p class="next">У розділі 2</p><h2><a href="../rozdil-2/index.html">Два числа для точки на земній кулі →</a></h2>
+</div>
+</article>
+</main>
+<footer id="notes">
+<div>
+<h2>Джерела та ілюстрації</h2>
+<ol>
+<li id="s1">Табличка CBS 13885 у <a href="https://www.pennmuseum.org/collections/object/98408">каталозі Penn Museum</a>. Розбір планів та зображення пам’ятки у праці А. Мілларда <a href="https://press.uchicago.edu/sites/hoc/HOC_V1/HOC_VOLUME1_chapter6.pdf#page=7" lang="en">Cartography in the Ancient Near East</a>, с. 111–113, рис. 6.8. <a href="#r1">До тексту</a></li>
+<li id="s2">Університет Сент-Ендрюса, <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_numerals/" lang="en">Babylonian numerals</a>. Будова шістдесяткового запису. <a href="#r2">До тексту</a></li>
+<li id="s3">Кевін Крішчюнас, <a href="https://people.tamu.edu/~kevinkrisciunas/gnomon.html" lang="en">Gnomon experiments</a>. Добовий рух тіні та сонячний полудень. <a href="#r3">До тексту</a></li>
+<li id="s4">Арістотель, <a href="https://classics.mit.edu/Aristotle/heavens.2.ii.html">«Про небо»</a>, книга II, частина 14. Англійський переклад Дж. Стокса. <a href="#r4">До тексту</a></li>
+<li id="s5">Джон Стіл, <a href="https://archive.nyu.edu/jspui/bitstream/2451/61288/57/12.%20Steele.pdf#page=2" lang="en">Geminos and Babylonian Astronomy</a>. Поділ зодіаку у Вавилонії. Про гіпотезу зв’язку з календарем див. <a href="https://link.springer.com/article/10.1007/s00407-018-0216-0" lang="en">A Study of Babylonian Planetary Theory I</a>. <a href="#r5">До тексту</a></li>
+<li id="s6">Про вимірювання Піфея та межі точності збережених свідчень див. Александер Джонс, <a href="https://archive.nyu.edu/bitstream/2451/60903/2/Jones%202002%20Eratosthenes%20Hipparchus%20JHA.pdf#page=5" lang="en">Eratosthenes, Hipparchus, and the Obliquity of the Ecliptic</a>, с. 19. <a href="#r6">До тексту</a></li>
+<li id="s7">Пояснення методу та його припущень у <a href="https://press.uchicago.edu/books/hoc/HOC_V1/HOC_VOLUME1_chapter9.pdf#page=8" lang="en">The History of Cartography</a>, т. 1, розділ 9, та у <a href="https://mathshistory.st-andrews.ac.uk/DSB/Eratosthenes.pdf#page=2">біографії Ератосфена</a>. <a href="#r7">До тексту</a></li>
+<li id="s8">Про два значення довжини земного кола у збережених свідченнях див. <a href="https://www.journals.uchicago.edu/doi/full/10.1086/681034" lang="en">The Two Earths of Eratosthenes</a>. <a href="#r8">До тексту</a></li>
+</ol>
+<p>Історія про сусідів і землеміра — уявний приклад. Вступну панораму створено за допомогою ШІ. На рис. 1.1 подано фотографію таблички з колекції Penn Museum за публікацією А. Мілларда. На пояснювальній схемі збережено основні лінії плану й опущено клинописні написи. На рис. 1.7 використано п’ять фрагментів композиції з 13 фотографій <a href="https://images.nasa.gov/details/jsc2018e003235">NASA / Norah Moran, JSC2018E003235</a>. Геометричні схеми спрощено. На рис. 1.9 порівнюються місця вздовж лінії південь — північ в один момент часу. Вплив атмосфери на хід світла не враховано.</p>
+<a class="up" href="#top">↑ На початок розділу</a>
+</div></footer>
+<script>
+function renderAstronomy(scene, value) {
+  const deg = Math.PI / 180
+  const gold = '#ffd064', mint = '#78e2cf', white = '#f5fbff', ink = '#102e50'
+  const p = (x,y,r,a) => [x + r*Math.cos(a*deg), y - r*Math.sin(a*deg)]
+  const path = (d,stroke,w=2,fill='none',attr='') => `<path d="${d}" stroke="${stroke}" stroke-width="${w}" fill="${fill}" stroke-linecap="round" stroke-linejoin="round" ${attr}/>`
+  const line = (from,to,c,w=2,attr='') => path('M'+from+'L'+to,c,w,'none',attr)
+  const circle = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+  const label = (x,y,t,c=white,s=18,weight=550) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${s}" font-weight="${weight}">${t}</text>`
+  const tip = (x,y,a,c) => `<g transform="translate(${x},${y}) rotate(${-a})">`+path('M-11 -4L0 0L-11 4L-8 0Z',c,1,c)+'</g>'
+  const dashed = 'stroke-dasharray="5 5"'
+  const sector = (x,y,r,lo,hi,c) => {
+    if(hi-lo<1)return ''
+    const arc='M'+p(x,y,r,lo)+'A'+r+' '+r+' 0 0 0 '+p(x,y,r,hi)
+    return path(arc+'L'+[x,y]+'Z','none',0,c+'29')+path(arc,c,2)
+  }
+  const star = (x,y,c) => circle(x,y,14,c+'25')+`<g transform="translate(${x},${y})">`+path('M0 -11Q1 -1 9 0Q1 1 0 11Q-1 1 -9 0Q-1 -1 0 -11',c,1,c)+'</g>'
+  if(scene==='bodies'){
+    // Parallel rays travel along x. The disk rotates about a horizontal
+    // diameter in the screen plane. Its rim projects onto the y,z plane.
+    let g=label(92,27,'Вигляд збоку',ink,17,650)+label(285,27,'Тінь на екрані',ink,17,650)
+    for (const [y,isDisk] of [[97,true],[237,false]]){
+      const r=44, tilt=isDisk?value:0, reach=r*Math.cos(tilt*deg)
+      const shift=r*Math.sin(tilt*deg)
+      g+=path(`M${95-shift} ${y-reach}H177V${y+reach}H${95+shift}Z`,'none',0,'#b7cedb')
+      for(const i of [-2,-1,0,1,2]){
+        const h=i*18,hit=Math.abs(h)<=reach
+        const dx=isDisk?h*Math.tan(tilt*deg):-Math.sqrt(Math.max(0,r*r-h*h))
+        g+=line([10,y+h],[hit?95+dx:176,y+h],'#ce7904',1.6)+tip(32,y+h,0,'#ce7904')
+      }
+      if(isDisk)g+=line(p(95,y,r,90+tilt),p(95,y,-r,90+tilt),'#00746f',5)
+      else g+=circle(95,y,r,'url(#sphereInk)')
+      g+=line([177,y-49],[177,y+49],ink,3)
+      g+=path('M226 '+(y-51)+'h118v102H226Z','#c2d9e1',1,'#fff')
+      g+=`<ellipse cx="285" cy="${y}" rx="${r}" ry="${reach}" fill="${ink}" stroke="${ink}"/>`
+      g+=label(95,y+71,isDisk?'Диск':'Куля',ink,16)+label(285,y+71,isDisk&&value>0?'Еліпс':'Круг',ink,16)
+    }
+    return g
+  }
+  // A north-south section at a fixed instant. Earth's radius is drawn in pixels.
+  // At the southern endpoint the local north vector is tilted 15° above screen x.
+  // The two directions in space remain fixed at 35° and 180°.
+  const alpha=15-value, n=35-alpha, s=alpha
+  if(scene==='globe'){
+    const r=354, cx=310, cy=536
+    const [x,y]=p(cx,cy,r,90+alpha)
+    const q=p(x,y,184,35), u=p(x,y,183,180)
+    let g=path('M0 298V'+(cy-Math.sqrt(r*r-cx*cx))+'A354 354 0 0 1 620 '+(cy-Math.sqrt(r*r-cx*cx))+'V298Z','none',0,'#15536b')
+    g+=path('M'+p(cx,cy,r,137)+'A354 354 0 0 1 '+p(cx,cy,r,43),mint,2.5)
+    g+=line(p(x,y,104,90+alpha),p(x,y,-51,90+alpha),'#b1ccdf',1.8,dashed)
+    g+=path('M'+p(x,y,12,alpha)+'L'+p(x,y,Math.SQRT2*12,alpha+45)+'L'+p(x,y,12,90+alpha),'#b1ccdf',1.6)
+    g+=line(p(x,y,-203,alpha),p(x,y,203,alpha),white,2)
+    g+=sector(x,y,53,alpha,35,gold)+sector(x,y,58,Math.min(180,180+s),Math.max(180,180+s),mint)
+    g+=line([x,y],q,gold,3)+tip(...q,35,gold)+line([x,y],u,mint,2.8,s<0?dashed:'')+tip(...u,180,mint)
+    const [nx,ny]=p(x,y,93,(35+alpha)/2)
+    g+=label(nx,ny+6,Math.round(n)+'°',gold,19,700)+circle(x,y,7,white)+circle(x,y,3,ink)
+    g+=label(310,34,'Земля в розрізі',white,22,650)
+    g+=label(310,279,'Поверхня Землі','#c5ecee',18)
+    return g
+  }
+  const x=310, y=180
+  const north=p(x,y,154,n), south=p(x,y,168,180-s)
+  let g=path('M0 180H620V256H0Z','none',0,'#15536b')
+  g+=label(310,33,'Небо з місця спостереження',white,22,650)
+  g+=line([10,y],[610,y],white,2)+sector(x,y,62,0,n,gold)+sector(x,y,70,Math.min(180,180-s),Math.max(180,180-s),mint)
+  g+=line([x,y],north,gold,2.5)+star(...north,gold)
+  g+=line([x,y],south,mint,2.5,s<0?dashed:'')+circle(x,y,6,white)
+  if(s>=0)g+=star(...south,mint)
+  else g+=`<circle cx="${south[0]}" cy="${south[1]}" r="6" fill="none" stroke="${mint}" stroke-width="2" stroke-dasharray="3 3"/>`
+  const [nx,ny]=p(x,y,101,n/2)
+  g+=label(nx,ny+6,Math.round(n)+'°',gold,19,700)
+  g+=label(68,210,'Південь',white,18)+label(559,210,'Північ',white,18)
+  g+=label(310,240,'Місцевий горизонт','#c5ecee',17)
+  g+=label(146,101,s<0?'За горизонтом':s===0?'На горизонті':'Вище горизонту',mint,17)
+  return g
+}
+function connectAstronomy(){
+  const id = name=>document.getElementById(name)
+
+  // Travel both ways, holding each endpoint briefly for comparison.
+  function loop(target,max,duration,draw,initial=0){
+    const leg=duration+900
+    const phase=value=>duration*Math.acos(1-2*value/max)/Math.PI
+    let time=phase(initial), last=null, frame, previous
+    let visible=false, held=false, timer
+    function tick(now){
+      if(last===null)last=now
+      if(now-last>=30){
+        time=(time+now-last)%(2*leg)
+        last=now
+        const progress=Math.min(1,(time%leg)/duration)
+        const fraction=(1-Math.cos(Math.PI*progress))/2
+        const value=max*(time<leg?fraction:1-fraction)
+        if(previous!==value)draw(value)
+        previous=value
+      }
+      frame=requestAnimationFrame(tick)
+    }
+    function sync(){
+      cancelAnimationFrame(frame)
+      last=null
+      if(visible && !held && !document.hidden)frame=requestAnimationFrame(tick)
+    }
+    document.addEventListener('visibilitychange',sync)
+    new IntersectionObserver(entries=>{
+      visible=entries.at(-1).isIntersecting
+      sync()
+    }).observe(target)
+    return function seek(value,dragging){
+      clearTimeout(timer)
+      held=true
+      time=time<leg?phase(value):leg+phase(max-value)
+      previous=value
+      draw(value)
+      sync()
+      if(!dragging)timer=setTimeout(()=>{held=false;sync()},2000)
+    }
+  }
+
+  loop(document.querySelector('.shadow-lab'),72,3400,angle=>{
+    const a=Math.round(angle)
+    id('shadow-frame').innerHTML=renderAstronomy('bodies',a===0?0:angle)
+    id('tilt-value').textContent='Нахил диска '+a+'°'
+  },52)
+
+  const slider=id('traveller'), vals=id('star-values').querySelectorAll('b')
+  function updateStars(value){
+    const d=Math.round(value)
+    const position=d===15?15:value
+    id('globe-frame').innerHTML=renderAstronomy('globe',position)
+    id('view-frame').innerHTML=renderAstronomy('view',position)
+    slider.value=d
+    vals[0].textContent=(d>15?'−':'')+Math.abs(15-d)+'°'
+    vals[1].textContent=(20+d)+'°'
+    slider.setAttribute('aria-valuetext','Північна зоря на '+(20+d)+'° над горизонтом. Південна '+(d===15?'на горизонті':('на '+Math.abs(15-d)+'° '+(d>15?'під':'над')+' горизонтом')))
+  }
+  updateStars(0)
+  const seek=loop(document.querySelector('.starlab'),30,6000,updateStars)
+  let dragging=false
+  slider.addEventListener('pointerdown',event=>{
+    slider.setPointerCapture(event.pointerId)
+    dragging=true
+    seek(Number(slider.value),true)
+  })
+  slider.addEventListener('input',()=>seek(Number(slider.value),dragging))
+  slider.addEventListener('lostpointercapture',()=>{
+    dragging=false
+    seek(Number(slider.value),false)
+  })
+}
+connectAstronomy()
+const cover=document.querySelector('.hero')
+cover.style.setProperty('--sky','url("'+cover.querySelector('img').src+'")')
+
+const menu=document.getElementById('menu'), size=document.getElementById('size'), bar=document.querySelector('.progress');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('nav a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+const track=(()=>{
+ const label=document.querySelector('.period-label')
+ const periods=[...document.querySelectorAll('[data-period]')]
+ const marks=[...document.querySelectorAll('.milestone')]
+ const header=document.querySelector('header')
+ const rail=document.querySelector('.reading-track')
+ let stops=[],range=1,frame,inspected,timer
+ const read=()=>{
+  const y=Math.max(0,scrollY)
+  const fraction=Math.min(1,y/range)
+  bar.style.transform='scaleX('+fraction+')'
+  let index=0
+  while(index+1<stops.length&&stops[index+1]<=y)index++
+  const date=periods[index].dataset.period
+  if(label.textContent!==date)label.textContent=date
+  for(const link of marks){
+   const at=link.periodIndex
+   link.classList.toggle('passed',index>=at)
+   link.classList.toggle('current',index>=at&&y<stops[at]+Math.min(innerHeight*.55,450))
+  }
+ }
+ const measure=()=>{
+  frame=0
+  const h=header.getBoundingClientRect().height
+  // Use the same reading position for date changes, icons and progress.
+  const line=h+Math.max(76,Math.min((innerHeight-h)*.27,132))
+  range=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+  stops=periods.map(p=>Math.max(0,p.getBoundingClientRect().top+scrollY-line))
+  const w=rail.clientWidth,tipWidth=Math.min(265,w-24)
+  for(const link of marks){
+   link.periodIndex=periods.indexOf(document.getElementById(link.hash.slice(1)))
+   const x=Math.max(23,Math.min(w-23,w*stops[link.periodIndex]/range))
+   const tipLeft=Math.max(12,Math.min(w-12-tipWidth,x-tipWidth/2))
+   link.style.setProperty('--at',x+'px')
+   link.style.setProperty('--tip',22+tipLeft-x+'px')
+  }
+  read()
+ }
+ const layout=()=>{if(!frame)frame=requestAnimationFrame(measure)}
+ function closeTip(){
+  clearTimeout(timer)
+  timer=null
+  inspected?.classList.remove('inspect')
+  inspected=null
+ }
+ function showTip(link){
+  closeTip()
+  inspected=link
+  link.classList.add('inspect')
+ }
+ for(const link of marks){
+  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTip(link)})
+  link.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closeTip()})
+  link.addEventListener('focus',()=>showTip(link))
+  link.addEventListener('blur',()=>{if(inspected===link&&!timer)closeTip()})
+  link.addEventListener('click',e=>{
+   menu.open=false
+   if(e.detail&&matchMedia('(hover: none)').matches){
+    showTip(link)
+    timer=setTimeout(closeTip,2200)
+   }else closeTip()
+  })
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()})
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.milestone'))closeTip()})
+ addEventListener('scroll',read,{passive:true})
+ addEventListener('resize',layout)
+ addEventListener('pageshow',layout)
+ addEventListener('hashchange',layout)
+ const observer=new ResizeObserver(layout)
+ for(const node of [document.body,header,rail,document.querySelector('main'),...periods])observer.observe(node)
+ document.fonts.ready.then(layout)
+ measure()
+ return layout
+})()
+
+size.onclick=()=>{
+ const near=[...document.querySelectorAll('article>p, section>p, .with-art, aside.history-note, figure, h2,h3')].find(el=>el.getBoundingClientRect().bottom>80);
+ const y=near?.getBoundingClientRect().top;
+ const large=document.body.classList.toggle('large');
+ size.setAttribute('aria-pressed',large);
+ size.title=large?'Звичайний розмір тексту':'Збільшити текст';
+ if(near&&scrollY>document.querySelector('.hero').offsetHeight)scrollBy(0,near.getBoundingClientRect().top-y);
+ track()
+};
+</script>
+<dialog id="portrait-view" aria-labelledby="portrait-name"><form method="dialog"><strong id="portrait-name"></strong><button aria-label="Закрити">×</button></form><img alt=""><div class="portrait-credit"></div></dialog><script>(()=>{
+ const dialog=document.getElementById('portrait-view'),photo=dialog.querySelector('img')
+ for(const button of document.querySelectorAll('.likeness button')){
+  button.addEventListener('click',()=>{
+   const orig=button.querySelector('img')
+   document.getElementById('portrait-name').textContent=orig.alt
+   photo.alt=orig.alt
+   photo.src=orig.src
+   dialog.querySelector('.portrait-credit').innerHTML=button.nextElementSibling.innerHTML
+   dialog.showModal()
+  })
+ }
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return
+  const b=dialog.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ })
+})()
+</script></body>
+</html>

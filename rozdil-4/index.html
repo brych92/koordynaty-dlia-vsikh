@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfdf9">
+<title>Тріангуляція та прямокутні координати · Розділ 4 · Системи координат для тих, хто ще не зорієнтувався</title>
+<link rel="icon" href="../globe.svg">
+<style>
+@font-face{font-family:'Source Sans 3';src:url(../assets/042fe2cc0b933e328410.ttf) format("truetype");font-weight:200 900;font-display:swap}
+:root{overflow-anchor:none;--ink:#102e50;--sea:#006a6d;--page:#fcfdf9;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;--h:68px;--fs:clamp(19px,1.5vw,22px);scroll-padding-top:calc(var(--h) + 24px)}
+*{box-sizing:border-box}
+body{--measure:calc(var(--fs) * 51);margin:0;background:var(--page);color:var(--ink);font-family:var(--sans)}
+body.large{--fs:clamp(22px,1.85vw,26px)}
+::selection{background:#ffdf86;color:var(--ink)}
+a{color:var(--sea);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:#934b03}
+:focus-visible{outline:3px solid #bd6707;outline-offset:4px}
+.skip{position:fixed;left:1em;top:-5em;z-index:10;background:white;padding:.7em}
+.skip:focus{top:5px}
+header{height:var(--h);position:sticky;top:0;z-index:6;background:var(--page);box-shadow:0 1px #16345218}
+.bar,.brand,.controls,summary,.era{display:flex;align-items:center}
+.bar{height:100%;padding:0 5vw;justify-content:space-between;max-width:2000px;margin:auto}
+.brand{font:600 clamp(15px,1.4vw,21px)/1.25 var(--sans);gap:13px;text-decoration:none;color:var(--ink);letter-spacing:-.025em}
+.brand .small{display:none}
+.controls{gap:clamp(16px,2.4vw,34px)}
+summary,button{border:0;background:transparent;cursor:pointer;font:600 16px var(--sans);color:var(--ink);min-height:43px;list-style:none;padding:0}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;stroke:currentColor;stroke-width:1.6;margin-right:10px}
+summary span{white-space:pre}
+button{font:600 22px var(--sans);width:43px;border-radius:100%}
+button[aria-pressed=true]{background:var(--ink);color:white}
+summary:hover,details[open] summary,button:hover{color:var(--sea)}
+nav{position:absolute;right:5vw;top:100%;background:var(--page);padding:12px 24px 22px;width:min(420px,90vw);max-height:calc(96dvh - var(--h));overflow:auto;box-shadow:0 14px 35px #102e5026;border-radius:0 0 12px 12px}
+nav a{display:flex;gap:9px;text-decoration:none;padding:12px 0;color:var(--ink);font-size:16px;line-height:1.4}
+nav a:first-child{font-weight:650}
+nav b{min-width:2em;color:var(--sea)}
+.progress{background:#008989;height:3px;transform-origin:0 50%;transform:scaleX(0)}
+.hero{position:relative;background:#c9e6fa;overflow:hidden;isolation:isolate}
+.hero img{width:100%;height:auto;display:block}
+.cover{position:absolute;left:6.5%;top:10%;color:#0b2c52}
+.era{font:600 clamp(14px,1.22vw,28px) var(--sans);gap:1.1vw}
+.era i{height:1px;background:currentColor;width:3vw}
+h1,h2,h3{font-family:var(--sans);font-weight:650;text-wrap:balance}
+h1{font-size:5.08vw;line-height:1.04;margin:1.35vw 0 0;letter-spacing:-.035em}
+article{font:var(--fs)/1.67 var(--sans);padding:clamp(38px,4.3vw,82px) 0 0;color:#192f44}
+article>p,section>p,article h2,h3,aside,blockquote,.end,.formula{max-width:min(var(--measure),89%);margin:0 auto 1.05em}
+p{text-wrap:pretty}
+.lead{font:450 1.21em/1.55 var(--sans);letter-spacing:-.005em;color:var(--ink);margin-bottom:.8em}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+.lead::first-letter{-webkit-initial-letter:2;initial-letter:2;font-weight:550;color:var(--sea);margin-right:3px}
+}
+article h2{font-size:1.94em;line-height:1.19;letter-spacing:-.022em;color:var(--ink);margin:2.05em auto .8em}
+h2>span{display:flex;align-items:center;gap:.7em;color:var(--sea);font:600 .51em var(--sans);margin-bottom:.7em;letter-spacing:0}
+h2>span:after{content:'';width:2.8em;height:2px;background:#d89a29}
+h3{font-size:1.25em;line-height:1.35;letter-spacing:-.02em;margin:1.8em auto .65em;color:var(--ink);font-weight:600}
+section h2+h3{margin-top:1em}
+strong{color:#0a3c56}
+sup{font:600 .68em var(--sans);line-height:0}
+sup a{padding:0 .2em}
+article :target:not(h2),li:target{background:#ffe6a3}
+blockquote{font:500 1.16em/1.55 var(--sans);margin:1.45em auto;padding-left:1.15em;border-left:4px solid #e3a621;color:var(--sea)}
+aside{background:#e5f4ee;padding:1.3em 1.6em;font:1em/1.57 var(--sans);margin:2em auto;color:#134947}
+.history-note{font-size:.92em;background:none;border-left:3px solid #d89a29;padding:.1em 0 .1em 1em;margin:1.45em auto;color:#435b70}
+figure{margin:2em auto 2.15em;max-width:min(40em,94%)}
+.plate{background:#eaf5f8;display:flex;justify-content:space-evenly;align-items:center;padding:.85em .6em;font-family:var(--sans)}
+.night .plate{background:#112d50}
+.plate svg{display:block;width:100%;height:auto;flex:0 1 auto;min-width:0}
+.pair svg,.pair .original{width:49%}
+.profiles svg{width:33.333%}
+@media(max-width:680px){
+.profiles .plate{flex-direction:column;gap:.4em}
+.profiles .plate svg{width:min(95%,210px)}
+.profiles svg+svg{border-top:1px solid #bed7dd;padding-top:.4em}
+}
+#fig1 .plate{background:#fff;outline:1px solid #dae8ec;container-type:inline-size}
+.original{text-align:center;color:var(--ink);font:500 2.2cqw/1.25 var(--sans)}
+.original img{display:block;width:73%;height:auto;margin:0 auto 4.1%}
+.credit{display:block;margin-top:.4em;font-size:.95em}
+.slim{max-width:min(34em,94%)}
+.slim svg{max-width:25em}
+figcaption{font:.79em/1.52 var(--sans);max-width:min(43em,95%);margin:.8em auto 0;color:#475e70;text-wrap:pretty}
+figcaption b{color:var(--sea);font-weight:650;margin-right:.4em;white-space:nowrap}
+.formula{font:500 1.25em var(--sans);text-align:center;margin:1em auto}
+.formula span{display:inline-block;vertical-align:middle}
+.formula span span{display:block;border-top:1.5px solid;padding:0 .25em}
+.end{padding-top:1.3em;margin:2.4em auto 3.5em;border-top:2px solid #e0b34e}
+.end p{margin:0 0 1em}
+.end .next{color:var(--sea);font:600 .86em var(--sans);margin:2.3em 0 .45em}
+.end h2{margin:0;max-width:100%;font-size:1.55em}
+footer{background:#e7f3f4;padding:3.2em 0;font:calc(var(--fs)*.82)/1.62 var(--sans)}
+footer>div{margin:auto;max-width:min(var(--measure),89%)}
+footer h2{font-size:1.6em;margin:0 0 .9em}
+ol{padding-left:1.3em}
+li{margin-bottom:.75em;padding-left:.28em}
+li::marker{color:var(--sea);font-weight:650}
+.up{display:inline-block;margin-top:1em;font-weight:650}
+@media(max-width:900px){:root{--h:60px}.cover{left:5%;top:8%}.era{font-size:1.6vw}.brand{max-width:320px}.bar{padding:0 4vw}.controls{gap:16px}}
+@media(max-width:680px){
+:root{--h:55px}.brand{gap:8px;font-size:17px}.brand svg{width:31px}.brand span:first-of-type,summary span{display:none}.brand .small{display:inline}.controls{gap:10px}summary{font-size:15px}summary svg{margin-right:6px}
+.hero{padding-top:53vw;background-image:linear-gradient(#d1ecff88,#c6e5fa),var(--sky);background-size:250% auto}.hero img{width:162%;max-width:none;margin-left:-62%}
+.hero:before{content:'';position:absolute;inset:0 0 auto;height:63vw;background:linear-gradient(transparent 65%,#c6e5fa 83%,transparent);pointer-events:none}
+.cover{left:5.5%;top:7vw}.era{font-size:3.4vw;gap:2.4vw}.era i{width:7vw}h1{font-size:10.8vw;line-height:1.04;margin-top:4vw}
+.lead{font-size:1.13em}article{line-height:1.58}article h2{font-size:1.64em;margin-top:1.65em}h2>span{font-size:.56em}h3{font-size:1.2em}
+figure,.slim{max-width:100%}.plate{padding:1em .32em}.pair .plate{flex-direction:column;gap:1em}.pair svg,.pair .original{width:min(98%,390px)}
+.original{font-size:clamp(14px,4.4cqw,17.5px)}
+figcaption{max-width:89%;font-size:.82em}.end h2{font-size:1.33em}aside{padding:1em}blockquote{font-size:1.06em}.formula{font-size:1.06em}
+}
+@media print{header,.skip,.up{display:none}.hero{break-after:avoid}article{font-size:12pt}figure,blockquote,aside{break-inside:avoid}h2,h3{break-after:avoid}body{print-color-adjust:exact}footer{font-size:10pt}}
+
+.hero h1{font-size:4.64vw}
+.cover{top:9%}
+nav a.back{border-top:1px solid #c0d7d9;color:var(--sea)}
+figure.lesson{max-width:min(43em,94%);font:inherit}
+.lesson .board{background:#eaf5f8;padding:14px;display:flex;align-items:center;justify-content:center;gap:12px}
+.lesson .board.dark{background:#102d4c;color:white}
+.lesson img,.lesson svg{width:100%;height:auto;display:block;min-width:0}
+.lesson .board>*{min-width:0;flex:1}
+.lesson .board.single{max-width:min(32em,100%);margin:auto;padding:8px 12px}
+.lesson .dark.trails{padding:0;gap:0}
+.lesson svg{overflow:visible;font-family:var(--sans)}
+.lesson .range{display:flex;gap:.8em;justify-content:center;align-items:center;padding:.5em 1em .65em;background:#eaf5f8;color:var(--ink);font-size:.85em;font-weight:600;line-height:1.3;max-width:min(37.647em,100%);margin:auto}
+.range input{height:42px;accent-color:#007472;cursor:ew-resize;flex:1;min-width:64px;margin:0;width:100%}
+.range output{font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
+.lesson .map-scan img{max-width:100%;border:1px solid #c3b293}
+.map-scan{cursor:zoom-in;display:block}
+.catalog{width:min(32em,94%);margin:1.4em auto 1.8em;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left}
+.catalog th,.catalog td{padding:.55em .9em;border-bottom:1px solid #c3d8e0}
+.catalog thead{background:#eaf5f8}
+.catalog tbody th{font-weight:600}
+.catalog caption{text-align:left;color:#4b6476;font-size:.83em;padding-bottom:.65em}
+.catalog tr:last-child td,.catalog tr:last-child th{border-bottom-color:#89b7b7}
+.catalog a{font-weight:600}
+.catalog strong{font-weight:650}
+#plate-map{background:#f1e9d9}
+.prevlink{display:block;font-size:.93em;margin-top:1.5em}
+dialog{border:none;padding:0;width:min(96vw,1600px);max-width:96vw;max-height:95dvh;color:white;background:#0a243b;overscroll-behavior:contain}
+dialog::backdrop{background:#081e30da}
+dialog form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#0a243b;color:white;padding:.2em 1em}
+dialog button{font-size:26px;color:white}dialog button:hover{color:#ffcc63}
+dialog img{display:block;width:max(100%,1050px);height:auto}
+dialog .scroll{overflow:auto;max-height:calc(95dvh - 58px)}
+@media(max-width:680px){
+.hero h1{font-size:10.1vw}.hero .cover{top:7vw}.era{font-size:3.2vw}
+figure.lesson{max-width:100%}.lesson .board{flex-direction:column;gap:14px;padding:15px 2%}
+.lesson .board>*{width:100%;max-width:460px;flex:auto}
+.lesson .board.single{padding:8px 1%}
+.catalog{font-size:.92em;width:92%}.catalog th,.catalog td{padding:.55em .35em}
+.lesson .range{font-size:.83em;padding:.5em .8em;gap:.5em}
+#plate-map img{max-width:400px}
+}
+@media print{.range input,dialog{display:none}.lesson .board{break-inside:avoid}}
+#fig3 .board{display:block;width:min(32em,100%);margin:auto;padding:0;background:#eaf5f8}
+#fig3 .board svg{max-width:485px;margin:auto}
+#fig3 .map-scan{overflow:hidden;aspect-ratio:2.84;background:#f3e0bd}
+#fig3 .map-scan img{position:absolute;width:119%;max-width:none;left:-3%;top:-110%;border:0}
+#fig3 .map-scan span{font-size:14px;padding:.16em .55em;bottom:3px;right:3px}
+#fig3b .board{padding:0;gap:0}
+#fig3b .board svg{padding:.18em}
+#fig4 .board{width:min(100%,26rem)}
+.arcdata td{text-align:right}
+.arcdata th{width:57%}
+.arcdata td{font-weight:550}
+@media (max-width:680px){
+#fig3 .board>*{max-width:none}
+#fig3b .board>*{max-width:390px}
+#fig3 .map-scan span{font-size:12px}
+.arcdata{font-size:clamp(15px,4vw,18px)}
+}
+.hero h1{font-size:4.4vw}
+.cover{top:8%}
+nav a.back+a.back{border:0}
+nav{max-height:calc(100dvh - var(--h) - 22px);overflow:auto}
+.lesson .board.single,.lesson .range{width:min(32rem,100%);max-width:100%;margin:auto}
+.lesson .board.single{padding:8px}
+.lesson .board.wider{width:min(100%,39em);padding:0}
+.lesson .board.dark{background:#102d4c}
+#fig11 .io-pair{gap:0;padding:10px}
+#fig11 .io-pair>svg{padding-inline:6px}
+#fig11 #ioScope{border-left:1px solid #476684}
+@media(max-width:680px){
+ #fig11 .io-pair{padding:5px;gap:8px}
+ #fig11 #ioScope{border-left:none;border-top:1px solid #476684;padding-top:10px}
+}
+.lesson .board.photo{padding:0}
+.lesson .board.photo>*{max-width:none}
+.lesson .map-scan{position:relative;border-radius:0;cursor:zoom-in;height:auto;width:100%;padding:0}
+.map-scan span{position:absolute;right:.5em;bottom:.5em;background:#0a243be6;color:white;font-size:16px;padding:.4em .8em}
+.map-scan:hover span{background:#006a6d}
+#zoom img{width:max(100%,min(3000px,var(--width)));max-width:none}
+#zoom button{flex-shrink:0}
+#fig1 .board{padding:0;gap:0}
+#fig1 .board svg{padding:5px}
+#fig8 .board{position:relative;isolation:isolate;overflow:hidden}
+#fig8 .board svg{position:absolute;inset:0;pointer-events:none}
+.maptools{display:flex;gap:.4em;flex-wrap:wrap;justify-content:center;align-items:center;background:#eaf5f8;padding:.45em 0}
+.maptools button{width:auto;border-radius:1.5em;min-height:42px;font-size:17px;padding:5px 16px;border:1px solid #56878a}
+.maptools button[aria-pressed=true]{background:var(--sea);color:white}
+.math{width:min(var(--measure),89%);margin:1.6em auto 1.9em;background:#e8f4ef;color:#124647}
+.math summary{gap:1em;padding:1em 1.25em;font-size:1em;line-height:1.3;color:#005e5b;justify-content:space-between}
+.math summary::after{content:'＋';font-size:1.17em}
+.math[open] summary::after{content:'−'}
+.math>div{padding:.1em 1.25em .7em;font-size:.97em}
+.math p{margin:0 auto .9em}
+.math svg{width:min(100%,390px);display:block;margin:auto}
+.equation{color:#124666;text-align:center;font-size:1.08em;font-weight:550;line-height:1.55;font-variant-numeric:tabular-nums}
+.catalog.ratios{text-align:right}.ratios :first-child{text-align:left}
+.lesson svg{font-variant-numeric:tabular-nums}
+#tip{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#tip .handle{cursor:grab;touch-action:none}
+#tip.drag,#tip.drag *{cursor:grabbing}
+.lesson .range{padding:.2em 1em .7em}
+.lesson .range output{min-width:4.3em;white-space:nowrap}
+#fig9 .range output{min-width:2.2em}
+#fig9 .range{width:min(100%,32rem)}
+#fig9 .board{padding-bottom:0}
+@media(max-width:680px){
+.hero h1{font-size:9.9vw}.hero .cover{top:7vw}.era{font-size:3.45vw}.hero{padding-top:48vw}.hero:before{height:55vw}
+.lesson .board.single{padding:3px 0}
+#fig1 .board .map-scan{max-width:320px}
+#fig8 .board svg{border:0}
+#fig1 .board{background:linear-gradient(#202020 0 315px,#eaf5f8 315px)}
+#fig1 .board svg{background:#eaf5f8}
+.lesson .board:not(.photo)>*+*{border-top:1px solid #b8d5d6}
+.map-scan span,.maptools button{font-size:14px}
+.maptools button{padding:4px 12px}
+.math summary,.math>div{padding-inline:.84em}
+.ratios{font-size:clamp(14px,3.9vw,17px);width:96%}
+.ratios td,.ratios th{padding-inline:.21em}
+.equation{font-size:1em}
+}
+@media print{.maptools,.map-scan span,.lesson .range{display:none}.math>div{display:block}.math{break-inside:avoid}}
+
+</style>
+<style>.with-art{max-width:min(var(--measure),89%);margin:0 auto 1.1em;display:flow-root}
+.with-art>p,.with-art>aside{margin:0;max-width:none}
+.with-art.in-note{margin:1.45em auto;max-width:min(var(--measure),89%)}
+.faces{float:right;display:flex;align-items:start;gap:.85em;margin:.15em 0 .38em 1.5em}
+.likeness{width:6.35em;text-align:center;line-height:1.16}
+.duo .likeness{width:5.75em}
+.panorama .likeness{width:13em}
+.in-note .likeness{width:4.95em}
+.likeness button{display:block;width:100%;height:auto;min-height:0;border-radius:0;cursor:zoom-in;color:var(--ink);font:inherit;text-align:center}
+.likeness img{display:block;margin:0 auto .38em;max-width:100%;width:auto;height:6.9em;object-fit:contain;transition:box-shadow .15s}
+.in-note .likeness img{height:4.4em}
+.panorama .likeness img{height:auto}
+.likeness span,.likeness small{display:block;font:600 clamp(14px,.76em,20px)/1.15 var(--sans);text-wrap:balance}
+.likeness small{font-size:clamp(13px,.68em,17px);font-weight:400;color:#456379;margin-top:.15em}
+.likeness button:is(:hover,:focus-visible) img{box-shadow:0 0 0 2px var(--sea)}
+#portrait-view{width:fit-content;height:fit-content;max-width:94vw;max-height:94dvh;overflow:auto;padding:0;border:0;background:var(--page);color:var(--ink);margin:auto}
+#portrait-view form{display:flex;align-items:center;justify-content:space-between;gap:1em;background:#0a243b;color:white;padding:.25rem .6rem .25rem 1rem;font:600 19px/1.2 var(--sans)}
+#portrait-view form strong{color:white}
+#portrait-view button{font-size:28px;flex-shrink:0;color:white}
+#portrait-view button:hover{color:#ffcc63}
+#portrait-view img{display:block;margin:0 auto;width:auto;max-width:min(91vw,960px);max-height:65dvh;object-fit:contain}
+#portrait-view .portrait-credit{font:400 16px/1.43 var(--sans);padding:.8rem 1.1rem;width:min(94vw,24rem);min-width:100%;max-width:100%;overflow-wrap:anywhere}
+#portrait-view .portrait-credit a{color:#006a6e}
+#portrait-view::backdrop{background:#09213fbc}
+@media(max-width:760px){
+.faces{margin-left:.8em}
+.likeness{width:min(27vw,6em)}
+.with-art .likeness img{height:min(31vw,6.5em)}
+.in-note .likeness img{height:23vw}
+.with-art.duo .faces,.with-art.panorama .faces{float:none;justify-content:center;gap:1.55em;margin:.9em auto}
+.with-art.duo .likeness{width:33vw;max-width:7em}
+.panorama .likeness{width:min(88vw,20em)}
+.with-art.panorama img{height:auto}
+}
+@media print{.with-art{break-inside:avoid}}
+</style><style>.reading-period{display:flex;flex:1;align-items:center;justify-content:center;gap:15px;white-space:nowrap;color:var(--sea);font:650 clamp(17px,1.4vw,21px)/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.reading-period::before,.reading-period::after{content:"";width:36px;height:12px;background:linear-gradient(currentColor,currentColor) right center/2px 100% no-repeat,repeating-linear-gradient(to left,transparent 0 8px,currentColor 8px 9px) right center/100% 50% no-repeat;opacity:.52}
+.reading-period::after{transform:scaleX(-1)}
+:root{--dock:calc(44px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--dock)}
+body{padding-bottom:var(--dock)}
+.reading-track{position:fixed;bottom:0;left:0;right:0;height:var(--dock);background:var(--page);box-shadow:0 -1px #16345218}
+.reading-track::before,.reading-track .progress{position:absolute;left:0;top:20px;height:4px;width:100%}
+.reading-track::before{content:"";background:#c3d9d8}
+.progress{background:#007d7d}
+header nav{z-index:2;max-height:calc(100dvh - var(--h) - var(--dock) - 4px)}
+.milestone{position:absolute;top:0;left:var(--at);width:44px;height:44px;transform:translateX(-50%);cursor:pointer;display:none;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.milestone[style]{display:block}
+.event-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;box-sizing:border-box;padding:4px;border-radius:50%;border:1.5px solid #48738a;background:var(--page);box-shadow:0 0 0 2px var(--page);color:var(--ink);--detail:#b85a06;--light:#ec940e;pointer-events:none}
+.event-symbol .accent{stroke:var(--detail)}
+.event-symbol .light{fill:var(--light);stroke:none}
+.event-symbol .survey-points{fill:var(--light);stroke-width:1.35}
+.milestone.passed .event-symbol{background:#006864;border-color:#006864;color:white;--light:#ffd577;--detail:#ffcf65}
+.milestone.current .event-symbol,.milestone.inspect .event-symbol{background:#ffcb64;border-color:#9b5405;color:#0b2f4b;--light:#873f00;--detail:#873f00}
+.milestone:focus-visible{outline:none}
+.milestone:focus-visible .event-symbol{outline:2px solid var(--ink);outline-offset:3px}
+.event-tip{position:absolute;left:var(--tip);bottom:48px;width:min(265px,calc(100vw - 24px));font:550 16px/1.25 var(--sans);text-wrap:balance;padding:12px 16px 14px;box-shadow:0 6px 20px #0b365b2b;border-radius:6px;background:#103454;color:white;display:none;pointer-events:none}
+.event-tip b{display:block;color:#ffcd68;font-weight:650;margin-bottom:3px}
+.milestone.inspect{z-index:1}
+.milestone.inspect .event-tip{display:block}
+article [data-milestone]:target{background:transparent}
+article [data-milestone]:focus-visible{outline-offset:2px}
+@media print{body{padding-bottom:0}}
+@media(max-width:960px){
+.brand span:first-of-type{display:none}.brand .small{display:inline}
+.reading-period{font-size:17px}
+.event-symbol{width:30px;height:30px;padding:3px}
+}
+@media(max-width:600px){
+.reading-period{gap:7px;font-size:16px}
+.reading-period::before,.reading-period::after{width:18px}
+}
+@media(max-width:510px){
+.reading-period::before,.reading-period::after{display:none}
+}
+@media(max-width:430px){
+.bar{padding:0 10px}.controls{gap:0}
+header summary{font-size:0;justify-content:center;width:42px}
+header summary svg{margin:0;width:22px}
+}
+@media(max-width:370px){
+.bar .brand .small{display:none}
+.bar .brand{padding:0 4px}
+}
+@media(forced-colors:active){
+.milestone .event-symbol{forced-color-adjust:none;border-color:CanvasText;background:Canvas;color:CanvasText;--light:currentColor;--detail:currentColor}
+.milestone.passed .event-symbol{background:CanvasText;color:Canvas;--light:currentColor;--detail:currentColor}
+.milestone:is(.current,.inspect) .event-symbol{background:Highlight;color:HighlightText;outline:2px solid CanvasText;--light:currentColor;--detail:currentColor}
+}
+</style><!--
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body id="top">
+<a href="#story" class="skip">До тексту</a>
+<header>
+<div class="bar">
+<a class="brand" href="../index.html" aria-label="До змісту посібника">
+<svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="rotate(23 20 20)"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8.7" ry="16"/><path d="M20 1V39 M4 20H36M7 11Q20 17 33 11M7 29Q20 23 33 29"/></g><circle cx="30" cy="9" r="4.3" fill="#f8b937" stroke="#fcfdf9"/></svg>
+<span>Як людство навчилося вимірювати Землю</span><span class="small">Розділ 4</span></a>
+<div class="reading-period" role="group" aria-label="Історичний період"><span class="period-label">Початок XVII ст.</span></div>
+<div class="controls">
+<details id="menu">
+<summary aria-label="Зміст розділу"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h11"/></svg>Зміст<span>&nbsp;розділу</span></summary>
+<nav aria-label="Зміст четвертого розділу">
+<a href="#top"><b>4</b>Тріангуляція та прямокутні координати</a>
+<a href="#p4.1"><b>4.1</b>Від базису до мережі</a>
+<a href="#p4.2"><b>4.2</b>Як зорієнтувати мережу й виміряти градус меридіана</a>
+<a href="#p4.3"><b>4.3</b>Від положення до пари чисел</a>
+<a href="#p4.4"><b>4.4</b>Карта Боплана. Як упізнати південь угорі аркуша</a>
+<a href="#p4.5"><b>4.5</b>Від таблиць Райта до формули карти</a>
+<a href="#p4.6"><b>4.6</b>Де модель кулі починає давати збій</a>
+<a href="#notes"><b>§</b>Джерела та ілюстрації</a>
+<a class="back" href="../rozdil-5/index.html">Розділ 5. Від кулі до еліпсоїда →</a>
+<a class="back" href="../rozdil-3/index.html">← Розділ 3. Мореплавство і карта Меркатора</a>
+<a class="back" href="../rozdil-2/index.html">← Розділ 2. Два числа для точки на земній кулі</a>
+<a class="back" href="../rozdil-1/index.html">← Розділ 1. Перші плани й вимірювання Землі</a>
+<a class="back" href="../index.html#chapters">Усі розділи посібника</a></nav></details>
+<button type="button" id="size" aria-label="Збільшити текст" aria-pressed="false" title="Збільшити текст">Аа</button>
+</div>
+</div>
+<div class="reading-track"><div class="progress" aria-hidden="true"></div><a class="milestone" href="#v4.1" aria-label="1617 · Тріангуляція Снелліуса"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 6-12 12 4-6 12L3 16 21 8"/>
+  <g class="survey-points"><circle cx="3" cy="16" r="2.2"/><circle cx="9" cy="4" r="2.2"/><circle cx="21" cy="8" r="2.2"/><circle cx="15" cy="20" r="2.2"/></g></svg><span class="event-tip" aria-hidden="true"><b>1617</b>Тріангуляція Снелліуса</span></a><a class="milestone" href="#v4.3" aria-label="1630-ті · Ферма й Декарт поєднують геометрію з алгеброю"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v16h16M2.5 5.6 5 3l2.5 2.6M18.4 16.4 21 19l-2.6 2.6"/>
+  <path class="accent" stroke-width="2.3" d="M8 15Q16 15 18.6 4.4"/>
+  <circle cx="15.4" cy="11.3" r="1.95" fill="currentColor" stroke="none"/></svg><span class="event-tip" aria-hidden="true"><b>1630-ті</b>Ферма й Декарт поєднують геометрію з алгеброю</span></a></div>
+</header>
+
+<main>
+<div class="hero"><img width="2041" height="770" src="../assets/2ce69085cc2cfc5674b9.webp" alt="Землемір наводить кутомірний прилад на вежу за річкою. Помічник записує відлік.">
+<div class="cover"><div class="era">Розділ 4 <i></i> Початок XVII ст. — 1670-ті роки</div><h1>Тріангуляція<br>та прямокутні<br>координати</h1></div></div>
+<article id="story" data-period="Початок XVII ст.">
+<p class="lead">З пагорба біля Лейдена землеміри бачать за річкою дві церковні вежі. Одну з них вони вже позначили на плані. Щоб нанести другу, довелося б знову відміряти довгу пряму, а на цьому березі дорогу перетинають канали.</p>
+<p>Помічник розгортає план. На ньому є два пункти А і Б, відстань між якими вже виміряли, та перша вежа В. З пункту А другу вежу Г затуляє ліс. Зате її добре видно з Б і з майданчика вежі В. Чи можна взяти за основу наступної побудови відрізок БВ, якщо він перетинає річку?</p>
+<div class="with-art in-note" data-period="1605–1608 рр."><div class="faces"><div class="likeness" data-person="Simon_Stevin"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Сімон Стевін"><img src="../assets/bf212069037529c818ee.jpg" alt="Сімон Стевін"><span>Сімон Стевін</span></button><div hidden>Портрет фламандського математика. <a href="https://commons.wikimedia.org/wiki/File:Simon-stevin.jpeg">Вікісховище ↗</a></div></div></div><aside class="history-note">З <a href="../rozdil-3/index.html#p3.4">двома морськими шляхами</a> пов’язана й рання праця одного з героїв цього розділу. У латинському перекладі праці Сімона Стевіна, що виходив у 1605–1608 роках, Віллеброрд Снелліус уже називав лінію сталого курсу <strong>локсодромією</strong>. Сучасна назва коротшої дуги великого кола між двома пунктами — <strong>ортодромія</strong>.<sup><a id="r1" href="#s1">1</a></sup></aside></div>
+
+<section aria-labelledby="p4.1">
+<h2 id="p4.1"><span>4.1</span>Від базису до мережі</h2>
+<p>Для <a href="../rozdil-3/index.html#p3.3">першої вежі</a> землеміри скористалися побудовою Фрізіуса. Її вихідна сторона АБ, довжину якої особливо старанно виміряли на місцевості, називається <strong>базисом</strong>. У нашому прикладі вона дорівнює 400 м. Щоб визначити довжину БВ, знадобляться також два кути з польового журналу.</p>
+<h3>Що вимірювали на кожному кінці базису</h3>
+<p>У пункті Б треба визначити кут між напрямками на А і на В. Для цього підходив <strong>графометр</strong> — прилад із півкруглою шкалою та двома візирними лінійками. Крізь прорізи на кінцях кожної лінійки спостерігач бачив обраний орієнтир.<sup><a id="r2" href="#s2">2</a></sup></p>
+<p>Шкалу встановлювали горизонтально. Весь прилад повертали так, щоб нерухома лінійка вказувала на А. Далі, не зрушуючи шкали, наводили рухому лінійку на В. Якщо першому напрямку відповідав нуль шкали, відлік біля краю рухомої лінійки одразу давав кут АБВ. За іншого початкового відліку брали різницю двох показів.</p>
+<figure class="lesson" id="fig1"><div class="board "><button class="map-scan" aria-label="Збільшити. Графометр Міхаеля Баттерфілда, Женева"><img src="../assets/7927079c19f175ad33f6.jpg" alt="Графометр Міхаеля Баттерфілда, Женева"><span>Збільшити ↗</span></button><svg id="dial" role="img" aria-label="На пункті Б нерухомий візир спрямовано на А, рухомий повертається до В." viewBox="0 0 364 331"><text x="180" y="27" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Вигляд згори</text><polyline points="344,219 144,219 344,69" stroke="#517585" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><g opacity="0.68" ><polyline points="144,219 253,219 252.93,215.2 252.73,211.4 252.4,207.61 251.94,203.83 251.34,200.07 250.62,196.34 249.76,192.63 248.78,188.96 247.67,185.32 246.43,181.72 245.06,178.17 243.58,174.67 241.97,171.22 240.24,167.83 238.4,164.5 236.44,161.24 234.37,158.05 232.18,154.93 229.89,151.89 227.5,148.94 225,146.06 222.41,143.28 219.72,140.59 216.94,138 214.06,135.5 211.11,133.11 208.07,130.82 204.95,128.63 201.76,126.56 198.5,124.6 195.17,122.76 191.78,121.03 188.33,119.42 184.83,117.94 181.28,116.57 177.68,115.33 174.04,114.22 170.37,113.24 166.66,112.38 162.93,111.66 159.17,111.06 155.39,110.6 151.6,110.27 147.8,110.07 144,110 140.2,110.07 136.4,110.27 132.61,110.6 128.83,111.06 125.07,111.66 121.34,112.38 117.63,113.24 113.96,114.22 110.32,115.33 106.72,116.57 103.17,117.94 99.67,119.42 96.22,121.03 92.83,122.76 89.5,124.6 86.24,126.56 83.05,128.63 79.93,130.82 76.89,133.11 73.94,135.5 71.06,138 68.28,140.59 65.59,143.28 63,146.06 60.5,148.94 58.11,151.89 55.82,154.93 53.63,158.05 51.56,161.24 49.6,164.5 47.76,167.83 46.03,171.22 44.42,174.67 42.94,178.17 41.57,181.72 40.33,185.32 39.22,188.96 38.24,192.63 37.38,196.34 36.66,200.07 36.06,203.83 35.6,207.61 35.27,211.4 35.07,215.2 35,219 144,219" stroke="none" stroke-width="0" fill="#f3cf83" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><polyline points="35,219 35.18,212.78 35.71,206.57 36.6,200.41 37.83,194.31 39.42,188.29 41.34,182.37 43.6,176.57 46.18,170.91 49.09,165.4 52.3,160.07 55.82,154.93 59.62,150 63.7,145.3 68.03,140.83 72.62,136.62 77.44,132.68 82.48,129.02 87.71,125.66 93.13,122.6 98.72,119.85 104.45,117.43 110.32,115.33 116.29,113.58 122.35,112.17 128.49,111.11 134.67,110.4 140.89,110.04 147.11,110.04 153.33,110.4 159.51,111.11 165.65,112.17 171.71,113.58 177.68,115.33 183.55,117.43 189.28,119.85 194.87,122.6 200.29,125.66 205.52,129.02 210.56,132.68 215.38,136.62 219.97,140.83 224.3,145.3 228.38,150 232.18,154.93 235.7,160.07 238.91,165.4 241.82,170.91 244.4,176.57 246.66,182.37 248.58,188.29 250.17,194.31 251.4,200.41 252.29,206.57 252.82,212.78 253,219" stroke="#98510b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="54,219 54.15,213.86 54.59,208.74 55.32,203.65 56.34,198.62 57.65,193.64 59.23,188.76 61.1,183.97 63.23,179.29 65.63,174.74 68.29,170.34 71.19,166.1 74.33,162.03 77.69,158.14 81.28,154.46 85.06,150.98 89.04,147.73 93.2,144.71 97.52,141.93 102,139.4 106.61,137.13 111.35,135.13 116.19,133.4 121.12,131.96 126.13,130.79 131.19,129.92 136.3,129.33 141.43,129.04 146.57,129.04 151.7,129.33 156.81,129.92 161.87,130.79 166.88,131.96 171.81,133.4 176.65,135.13 181.39,137.13 186,139.4 190.48,141.93 194.8,144.71 198.96,147.73 202.94,150.98 206.72,154.46 210.31,158.14 213.67,162.03 216.81,166.1 219.71,170.34 222.37,174.74 224.77,179.29 226.9,183.97 228.77,188.76 230.35,193.64 231.66,198.62 232.68,203.65 233.41,208.74 233.85,213.86 234,219" stroke="#98510b" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="253,219 240,219" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="252.93,215.2 247.94,215.37" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="252.73,211.4 247.75,211.75" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="252.4,207.61 247.43,208.13" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="251.94,203.83 246.99,204.53" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="251.34,200.07 238.54,202.33" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="250.62,196.34 245.73,197.38" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="249.76,192.63 244.91,193.84" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="248.78,188.96 243.97,190.33" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="247.67,185.32 242.91,186.86" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="246.43,181.72 234.21,186.17" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="245.06,178.17 240.43,180.04" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="243.58,174.67 239.01,176.7" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="241.97,171.22 237.47,173.41" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="240.24,167.83 235.83,170.17" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="238.4,164.5 227.14,171" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="236.44,161.24 232.2,163.89" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="234.37,158.05 230.22,160.84" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="232.18,154.93 228.14,157.87" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="229.89,151.89 225.95,154.97" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="227.5,148.94 217.54,157.29" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="225,146.06 221.29,149.41" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="222.41,143.28 218.81,146.76" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="219.72,140.59 216.24,144.19" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="216.94,138 213.59,141.71" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="214.06,135.5 205.71,145.46" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="211.11,133.11 208.03,137.05" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="208.07,130.82 205.13,134.86" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="204.95,128.63 202.16,132.78" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="201.76,126.56 199.11,130.8" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="198.5,124.6 192,135.86" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="195.17,122.76 192.83,127.17" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="191.78,121.03 189.59,125.53" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="188.33,119.42 186.3,123.99" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="184.83,117.94 182.96,122.57" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="181.28,116.57 176.83,128.79" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="177.68,115.33 176.14,120.09" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="174.04,114.22 172.67,119.03" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="170.37,113.24 169.16,118.09" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="166.66,112.38 165.62,117.27" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="162.93,111.66 160.67,124.46" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="159.17,111.06 158.47,116.01" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="155.39,110.6 154.87,115.57" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="151.6,110.27 151.25,115.25" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="147.8,110.07 147.63,115.06" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="144,110 144,123" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140.2,110.07 140.37,115.06" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="136.4,110.27 136.75,115.25" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="132.61,110.6 133.13,115.57" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="128.83,111.06 129.53,116.01" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="125.07,111.66 127.33,124.46" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="121.34,112.38 122.38,117.27" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="117.63,113.24 118.84,118.09" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="113.96,114.22 115.33,119.03" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="110.32,115.33 111.86,120.09" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="106.72,116.57 111.17,128.79" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="103.17,117.94 105.04,122.57" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="99.67,119.42 101.7,123.99" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="96.22,121.03 98.41,125.53" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="92.83,122.76 95.17,127.17" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="89.5,124.6 96,135.86" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="86.24,126.56 88.89,130.8" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="83.05,128.63 85.84,132.78" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="79.93,130.82 82.87,134.86" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="76.89,133.11 79.97,137.05" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="73.94,135.5 82.29,145.46" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="71.06,138 74.41,141.71" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="68.28,140.59 71.76,144.19" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="65.59,143.28 69.19,146.76" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="63,146.06 66.71,149.41" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="60.5,148.94 70.46,157.29" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="58.11,151.89 62.05,154.97" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="55.82,154.93 59.86,157.87" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="53.63,158.05 57.78,160.84" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="51.56,161.24 55.8,163.89" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="49.6,164.5 60.86,171" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="47.76,167.83 52.17,170.17" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="46.03,171.22 50.53,173.41" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="44.42,174.67 48.99,176.7" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="42.94,178.17 47.57,180.04" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="41.57,181.72 53.79,186.17" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="40.33,185.32 45.09,186.86" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="39.22,188.96 44.03,190.33" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="38.24,192.63 43.09,193.84" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="37.38,196.34 42.27,197.38" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="36.66,200.07 49.46,202.33" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="36.06,203.83 41.01,204.53" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="35.6,207.61 40.57,208.13" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="35.27,211.4 40.25,211.75" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="35.07,215.2 40.06,215.37" stroke="#98510b" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="35,219 48,219" stroke="#98510b" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="211.54998149518622" y="184" fill="#123352" text-anchor="middle" font-size="13" font-weight="550">30°</text><text x="183" y="155.45001850481378" fill="#123352" text-anchor="middle" font-size="13" font-weight="550">60°</text><text x="144" y="145" fill="#123352" text-anchor="middle" font-size="13" font-weight="550">90°</text><text x="105.00000000000001" y="155.45001850481378" fill="#123352" text-anchor="middle" font-size="13" font-weight="550">120°</text><text x="76.45001850481378" y="184" fill="#123352" text-anchor="middle" font-size="13" font-weight="550">150°</text><polyline points="25,219 263,219" stroke="#123352" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="263,219 344,219" stroke="#123352" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="261.6,130.8 262.62,132.18 263.63,133.58 264.62,134.98 265.6,136.4 266.56,137.83 267.5,139.27 268.42,140.72 269.33,142.18 270.22,143.65 271.09,145.13 271.95,146.62 272.79,148.12 273.61,149.64 274.41,151.16 275.19,152.69 275.96,154.23 276.71,155.78 277.44,157.33 278.15,158.9 278.85,160.47 279.52,162.05 280.18,163.64 280.82,165.24 281.44,166.84 282.04,168.46 282.62,170.07 283.18,171.7 283.73,173.33 284.25,174.97 284.76,176.61 285.24,178.26 285.71,179.92 286.16,181.58 286.59,183.24 286.99,184.92 287.38,186.59 287.75,188.27 288.1,189.95 288.43,191.64 288.74,193.33 289.03,195.03 289.3,196.73 289.55,198.43 289.78,200.13 290,201.84 290.19,203.55 290.36,205.26 290.51,206.97 290.64,208.69 290.75,210.41 290.84,212.12 290.91,213.84 290.96,215.56 290.99,217.28 291,219" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="54.4,286.2 233.6,151.8" stroke="#007773" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="233.6,151.8 344,69" stroke="#007773" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="225.59999999556084" cy="157.7999999940811" r="5" fill="#fff" stroke="#007773" stroke-width="2.3"/><circle cx="62.40000000443918" cy="280.2000000059189" r="5" fill="#fff" stroke="#007773" stroke-width="2.3"/><circle cx="144" cy="219" r="6" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="344" cy="219" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="344" y="244" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">А</text><circle cx="344" cy="69" r="5" fill="#007773" stroke="#fff" stroke-width="1.5"/><text x="342" y="55" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">В</text><text x="144" y="247" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Б</text><text x="180" y="286" fill="#007773" text-anchor="middle" font-size="22" font-weight="650">Відлік  36,87°</text><text x="180" y="311" fill="#123352" text-anchor="middle" font-size="16" font-weight="550">Візир на вежу В</text></svg></div><figcaption><b>Рис. 4.1</b> Графометр XVIII ст. з Музею історії науки в Женеві. На схемі показано давніший принцип вимірювання. Точність відліку умовна.</figcaption></figure>
+<p>З пункту А так само виміряли кут між напрямками на Б і на В. У журналі кут при А дорівнює 90°, а при Б — приблизно 36,87°. На плані від обох кінців базису провели промені під цими кутами з того боку, де стоїть вежа. Визначення точки за перетином напрямків із відомих пунктів називають <strong>прямою кутовою засічкою</strong>.</p>
+<h3>Як продовжити побудову за річку</h3>
+<p>У прямокутному трикутнику АБВ сторона БВ — гіпотенуза. Прилеглий до кута при Б катет АБ становить від неї частку, яку дає <a href="../rozdil-3/index.html#angles">косинус кута</a>. Для 36,87° ця частка близька до 0,8. Якщо 400 м — це 0,8 від усієї довжини, то</p>
+<p class="formula">БВ ≈ 400 м / 0,8 = 500 м.</p>
+<p>Тепер із Б вимірюють кут між першою і другою вежами, а з В — між пунктом Б і другою вежею. Нехай обидва кути дорівнюють 45°. Відклавши їх по інший бік БВ від точки А, землеміри отримують на перетині променів точку Г.</p>
+<figure class="lesson" id="fig2"><div class="board single"><svg id="chain" role="img" aria-label="Базис АБ та два трикутники по різні боки спільної сторони БВ." viewBox="0 0 376 340"><path d="M-10 139 C82 110 127 193 186 171 S290 118 390 155" stroke="#b5dce7" stroke-width="40" fill="none"/><path d="M-10 144 C82 115 127 198 186 176 S290 123 390 160" stroke="#91c6d8" stroke-width="1.2" fill="none"/><g opacity="0.31" ><polyline points="64,266 304,86 304,266 64,266" stroke="none" stroke-width="0" fill="#a2daca" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="0.36" ><polyline points="64,266 304,86 94,56 64,266" stroke="none" stroke-width="0" fill="#ffce73" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><polyline points="304,266 304,86" stroke="#517585" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="64,266 304,266" stroke="#123352" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="184" y="291" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">400 м</text><polyline points="64,266 304,86" stroke="#1268a5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="64,266 304,86" stroke="#1268a5" stroke-width="3.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="304,266 304,86" stroke="#007773" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="288,266 288,250 304,250" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="103.2,236.6 103.54,237.06 103.88,237.53 104.21,237.99 104.53,238.47 104.85,238.94 105.17,239.42 105.47,239.91 105.78,240.39 106.07,240.88 106.36,241.38 106.65,241.87 106.93,242.37 107.2,242.88 107.47,243.39 107.73,243.9 107.99,244.41 108.24,244.93 108.48,245.44 108.72,245.97 108.95,246.49 109.17,247.02 109.39,247.55 109.61,248.08 109.81,248.61 110.01,249.15 110.21,249.69 110.39,250.23 110.58,250.78 110.75,251.32 110.92,251.87 111.08,252.42 111.24,252.97 111.39,253.53 111.53,254.08 111.66,254.64 111.79,255.2 111.92,255.76 112.03,256.32 112.14,256.88 112.25,257.44 112.34,258.01 112.43,258.58 112.52,259.14 112.59,259.71 112.66,260.28 112.73,260.85 112.79,261.42 112.84,261.99 112.88,262.56 112.92,263.14 112.95,263.71 112.97,264.28 112.99,264.85 113,265.43 113,266" stroke="#1268a5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="145" y="248" fill="#1268a5" text-anchor="middle" font-size="15" font-weight="550">36,87°</text><text x="272" y="240" fill="#007773" text-anchor="middle" font-size="15" font-weight="550">90°</text><g opacity="1" ><g opacity="1" transform="translate(184 174) rotate(-36.87)"><rect x="-32" y="-13" width="64" height="22" fill="#eaf5f8" rx="4"/><text x="0" y="4" fill="#1268a5" text-anchor="middle" font-size="16" font-weight="650">500 м</text></g></g><g opacity="1" ><polyline points="64,266 94,56 304,86" stroke="#517585" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/></g><polyline points="64,266 94,56" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="304,86 94,56" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><g opacity="1" ><polyline points="70.36,221.45 71,221.55 71.63,221.65 72.27,221.77 72.9,221.89 73.53,222.02 74.15,222.16 74.78,222.31 75.4,222.47 76.02,222.64 76.64,222.81 77.25,223 77.87,223.19 78.48,223.39 79.08,223.6 79.69,223.82 80.29,224.05 80.89,224.29 81.48,224.53 82.07,224.79 82.66,225.05 83.24,225.32 83.82,225.6 84.39,225.89 84.96,226.18 85.53,226.48 86.09,226.8 86.65,227.12 87.2,227.44 87.75,227.78 88.29,228.12 88.83,228.47 89.37,228.83 89.89,229.2 90.42,229.57 90.93,229.95 91.45,230.34 91.95,230.74 92.45,231.14 92.95,231.55 93.44,231.96 93.92,232.39 94.4,232.82 94.87,233.26 95.33,233.7 95.79,234.15 96.24,234.61 96.69,235.07 97.13,235.54 97.56,236.02 97.98,236.5 98.4,236.99 98.81,237.48 99.21,237.98 99.61,238.49 100,239" stroke="#bc5b07" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="104" y="209" fill="#98510b" text-anchor="middle" font-size="16" font-weight="550">45°</text></g><g opacity="1" ><polyline points="268,113 267.62,112.48 267.24,111.96 266.88,111.43 266.52,110.9 266.17,110.36 265.82,109.82 265.49,109.27 265.16,108.72 264.84,108.16 264.52,107.6 264.22,107.04 263.92,106.47 263.64,105.89 263.36,105.31 263.08,104.73 262.82,104.14 262.57,103.55 262.32,102.96 262.08,102.36 261.85,101.76 261.63,101.16 261.42,100.55 261.22,99.94 261.02,99.33 260.83,98.72 260.66,98.1 260.49,97.48 260.33,96.86 260.18,96.23 260.04,95.61 259.9,94.98 259.78,94.35 259.67,93.71 259.56,93.08 259.46,92.44 259.38,91.81 259.3,91.17 259.23,90.53 259.17,89.89 259.12,89.25 259.08,88.61 259.04,87.97 259.02,87.33 259.01,86.68 259,86.04 259,85.4 259.02,84.76 259.04,84.11 259.07,83.47 259.11,82.83 259.16,82.19 259.22,81.55 259.29,80.91 259.37,80.27 259.45,79.64" stroke="#bc5b07" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="238" y="106" fill="#98510b" text-anchor="middle" font-size="16" font-weight="550">45°</text></g><g opacity="1" transform="translate(304 86)"><polyline points="-7,-1 -7,-19 7,-19 7,-1 -7,-1" stroke="none" stroke-width="0" fill="#ffe9bc" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="-7,-2 -7,-19 7,-19 7,-2" stroke="#123352" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="-10,-19 0,-37 10,-19 -10,-19" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><rect x="-2" y="-16" width="4" height="7" fill="#123352" rx="2"/></g><g opacity="1" transform="translate(94 56)"><polyline points="-7,-1 -7,-19 7,-19 7,-1 -7,-1" stroke="none" stroke-width="0" fill="#ffe9bc" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="-7,-2 -7,-19 7,-19 7,-2" stroke="#123352" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="-10,-19 0,-37 10,-19 -10,-19" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><rect x="-2" y="-16" width="4" height="7" fill="#123352" rx="2"/></g><circle cx="64" cy="266" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="48" y="280" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Б</text><circle cx="304" cy="266" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="320" y="280" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">А</text><circle cx="304" cy="86" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="322" y="91" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">В</text><circle cx="94" cy="56" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="76" y="60" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Г</text><text x="189" y="322" fill="#98510b" text-anchor="middle" font-size="17" font-weight="650">Визначено вежу Г</text></svg></div><figcaption><b>Рис. 4.2</b> БВ перетинає річку. Його довжину визначено з трикутника АБВ. Для побудови точки Г на місцевості виміряли лише два нові кути.</figcaption></figure>
+<p>Відрізок БВ завдовжки 500 м став відомою стороною другого трикутника. До наступного можна так само перейти через ВГ або БГ. Побудова мережі трикутників, у якій за виміряним базисом і кутами обчислюють довжини інших сторін, називається <strong>тріангуляцією</strong>.</p>
+<details class="math" id="m4.1"><summary>Як знайти сторону, якщо немає прямого кута</summary><div>
+<p>У будь-якому плоскому трикутнику АБВ опустимо з Б перпендикуляр на пряму АВ. Його довжину h можна обчислити у двох прямокутних трикутниках. В одному гіпотенуза АБ, у другому — БВ.</p>
+<svg role="img" aria-label="Висота h у трикутнику АБВ" viewBox="0 0 360 210"><polyline points="33,174 139,39 328,174 33,174" stroke="#1268a5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="139,39 139,174" stroke="#007773" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="139,159 154,159 154,174" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="139" y="26" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Б</text><text x="30" y="196" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">А</text><text x="329" y="196" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">В</text><text x="153" y="117" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">h</text><polyline points="52.15,149.62 52.54,149.94 52.94,150.26 53.33,150.59 53.71,150.93 54.08,151.27 54.46,151.62 54.82,151.98 55.18,152.34 55.53,152.71 55.88,153.08 56.22,153.46 56.56,153.85 56.89,154.24 57.21,154.63 57.52,155.04 57.83,155.44 58.13,155.85 58.43,156.27 58.72,156.69 59,157.12 59.27,157.55 59.54,157.98 59.8,158.42 60.05,158.86 60.3,159.31 60.54,159.76 60.77,160.22 60.99,160.67 61.21,161.14 61.41,161.6 61.61,162.07 61.81,162.54 61.99,163.02 62.17,163.5 62.34,163.98 62.5,164.46 62.65,164.95 62.79,165.44 62.93,165.93 63.06,166.43 63.18,166.92 63.29,167.42 63.4,167.92 63.49,168.42 63.58,168.92 63.66,169.43 63.73,169.93 63.79,170.44 63.85,170.94 63.9,171.45 63.93,171.96 63.96,172.47 63.98,172.98 64,173.49 64,174" stroke="#bc5b07" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="291,174 291,173.58 291.01,173.17 291.02,172.75 291.04,172.33 291.06,171.91 291.08,171.5 291.12,171.08 291.15,170.67 291.19,170.25 291.24,169.84 291.28,169.42 291.34,169.01 291.4,168.59 291.46,168.18 291.53,167.77 291.6,167.36 291.68,166.95 291.76,166.54 291.85,166.13 291.94,165.72 292.03,165.32 292.13,164.91 292.24,164.51 292.35,164.11 292.46,163.71 292.58,163.31 292.7,162.91 292.83,162.51 292.96,162.11 293.1,161.72 293.24,161.33 293.38,160.93 293.53,160.55 293.69,160.16 293.85,159.77 294.01,159.39 294.17,159 294.35,158.62 294.52,158.25 294.7,157.87 294.89,157.49 295.07,157.12 295.27,156.75 295.46,156.38 295.66,156.02 295.87,155.65 296.08,155.29 296.29,154.93 296.51,154.58 296.73,154.22 296.95,153.87 297.18,153.52 297.42,153.18 297.65,152.83 297.89,152.49" stroke="#bc5b07" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></svg>
+<p>Тому h = АБ · sin А і водночас h = БВ · sin В. Прирівнявши ці вирази, отримаємо <strong>БВ = АБ · sin А / sin В</strong>. Кут В знаходимо, віднімаючи від 180° два виміряні кути А і Б.</p>
+<p>Так само можна провести іншу висоту. Усі три відношення сторони до синуса протилежного кута рівні. Це <strong>теорема синусів</strong>. Для великих трикутників на земній поверхні в розділі 7 уточнимо, коли можна користуватися плоскою моделлю.</p>
+</div></details>
+<div class="with-art in-note" data-period="1610 р."><div class="faces"><div class="likeness" data-person="Galileo_Galilei"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Галілео Галілей"><img src="../assets/22cd1f3a4158d89ce285.jpg" alt="Галілео Галілей"><span>Галілео Галілей</span></button><div hidden>Юстус Сустерманс. Королівські музеї Гринвіча, BHC2700. <a href="https://commons.wikimedia.org/wiki/File:Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff">Вікісховище ↗</a></div></div></div><aside class="history-note">У 1610 році Галілео Галілей відкрив чотири супутники Юпітера. Їхні затемнення згодом дали змогу <a href="#p4.6">перевіряти довготу міст</a>.<sup><a id="r3" href="#s3">3</a></sup></aside></div>
+<h3>Навіщо Снелліус вимірював відстані між вежами</h3>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="alt_Snell"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Віллеброрд Снелліус"><img src="../assets/0f8efca647d131443297.jpg" alt="Віллеброрд Снелліус"><span>Віллеброрд Снелліус</span></button><div hidden>Репродукція з галереї історії математики MacTutor. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Snell/pictdisplay/">Університет Сент-Ендрюса ↗</a></div></div></div><p><a href="../rozdil-1/index.html#p1.4">Ератосфен</a> оцінив розміри Землі за кутом і відстанню між двома містами. Віллеброрд Снелліус поставив перед собою подібне завдання. Він хотів визначити довжину дуги меридіана, що відповідає різниці широт в один градус. Помноживши цю довжину на 360, він міг обчислити довжину земного кола.</p></div>
+<p>Крайніми пунктами Снелліус обрав Алкмар на півночі й Берген-оп-Зом на півдні. З одного міста не видно іншого. Зате з високої вежі часто видно відразу кілька сусідніх міст. На такі вежі можна наводити прилад, а на їхніх майданчиках — вимірювати кути між іншими вежами.</p>
+<div class="with-art in-note" data-period="1614 р."><div class="faces"><div class="likeness" data-person="John_Napier"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Джон Непер. Портрет 1616 р."><img src="../assets/5986decdbf3c05bbd192.jpg" alt="Джон Непер. Портрет 1616 р."><span>Джон Непер</span><small>Портрет 1616 р.</small></button><div hidden>Портрет Джона Непера з Мерчистона. <a href="https://commons.wikimedia.org/wiki/File:John_Napier_of_Merchiston%2C_1616.jpg">Вікісховище ↗</a></div></div></div><aside class="history-note">Для кожного трикутника доводилося множити й ділити числа з багатьма знаками. У 1614 році Джон Непер опублікував таблиці логарифмів, які давали змогу замінити ці операції додаванням і відніманням.<sup><a id="r4" href="#s4">4</a></sup></aside></div>
+<p id="v4.1" data-milestone="4.1" tabindex="-1" data-period="1617 р.">У праці «Батавський Ератосфен» 1617 року Снелліус показав, як від короткого відрізка в полі перейшов до відстані між двома містами на протилежних кінцях мережі. Розглянемо дві схеми з цієї книги.<sup><a id="r5" href="#s5">5</a></sup></p>
+<h3>Перший крок. Від поля до двох веж</h3>
+<p>На полі поблизу Лейдена Снелліус відміряв короткий відрізок <i>tc</i>. З його кінців він визначив положення ще двох точок у полі, <i>a</i> та <i>e</i>. Відстань <i>ae</i> він обчислив за кутами й перевірив прямим вимірюванням. З цих двох точок уже можна було засікти вежу ратуші Лейдена й церковну вежу сусіднього села Зутервауде.</p>
+<figure class="lesson" id="fig3"><div class="board local-scan"><button class="map-scan" aria-label="Збільшити. Польова побудова Снелліуса, сторінка 157"><img src="../assets/3ee1948e92109d488a5a.jpg" alt="Польова побудова Снелліуса, сторінка 157"><span>Збільшити ↗</span></button><svg id="localNet" role="img" aria-label="Від короткого базису tc через відрізок ae до відстані im між вежами." viewBox="0 0 378 248"><g opacity="0.85" ><polyline points="28,110 206,42 350,110 206,179 28,110" stroke="#82b4c1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="206,42 206,179" stroke="#82b4c1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/></g><g opacity="1" ><polyline points="162,110 206,42 242,110 206,179 162,110" stroke="none" stroke-width="0" fill="#b9e0e1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="162,110 206,42 242,110 206,179 162,110" stroke="#007773" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="206,42 206,179" stroke="#007773" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="206,179 28,110 206,42 350,110 206,179" stroke="#1268a5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="28,110 350,110" stroke="#1268a5" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="0.76" ><polyline points="162,110 242,110" stroke="#bc5b07" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><circle cx="28" cy="110" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="18" y="100" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">i</text><circle cx="350" cy="110" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="362" y="100" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">m</text><circle cx="206" cy="42" r="5" fill="#007773" stroke="#fff" stroke-width="1.5"/><text x="206" y="30" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">e</text><circle cx="206" cy="179" r="5" fill="#007773" stroke="#fff" stroke-width="1.5"/><text x="206" y="199" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">a</text><circle cx="162" cy="110" r="5" fill="#bc5b07" stroke="#fff" stroke-width="1.5"/><text x="150" y="101" fill="#bc5b07" text-anchor="middle" font-size="18" font-weight="650">t</text><circle cx="242" cy="110" r="5" fill="#bc5b07" stroke="#fff" stroke-width="1.5"/><text x="253" y="101" fill="#bc5b07" text-anchor="middle" font-size="18" font-weight="650">c</text><text x="16" y="157" fill="#123352" text-anchor="start" font-size="15" font-weight="550">Лейден</text><text x="363" y="171" fill="#123352" text-anchor="end" font-size="15" font-weight="550">Зутервауде</text><text x="189" y="229" fill="#1268a5" text-anchor="middle" font-size="17" font-weight="650">im  ·  відстань між вежами</text></svg></div><figcaption><b>Рис. 4.3а</b> Вежі Лейдена (i) та Зутервауде (m). Оригінал зі с. 157 і схема зі збільшеною центральною частиною. Літери t та c позначають кінці короткого базису.</figcaption></figure>
+<p>Отже, шість позначок на цьому рисунку — чотири точки в полі й дві вежі. Результат усієї побудови тут один — відстань <i>im</i> між вежами. У наступних трикутниках вона виконувала ту саму роль, що й <a href="#fig2">сторона БВ над річкою</a>.</p>
+<h3>Другий крок. Від двох веж до мережі міст</h3>
+<p>Через проміжні пункти Снелліус обчислив відстань від Лейдена до Гааги. На наступному рисунку він позначив ці міста літерами <i>E</i> та <i>A</i>. За відомою стороною <i>EA</i> і кутами до Гауди (<i>S</i>) знайшов відстань <i>ES</i>. Маючи сторону <i>ES</i>, він міг визначити положення Роттердама й Дордрехта за кутами в наступних трикутниках.</p>
+<figure class="lesson" id="fig3b"><div class="board region-scan"><button class="map-scan" aria-label="Збільшити. Мережа міст із праці Снелліуса, сторінка 168"><img src="../assets/2db7ef59c77de1f097b4.jpg" alt="Мережа міст із праці Снелліуса, сторінка 168"><span>Збільшити ↗</span></button><svg id="region" role="img" aria-label="Схема мережі з виділеними трикутниками та лінією між Алкмаром і Берген-оп-Зомом." viewBox="0 0 350 460"><g opacity="0.56" ><polyline points="140,207 100,231 185.71,253 140,207" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 139,287 140,207" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 175,326 140,207" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 279,228 140,207" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 169,125 229,118 140,207" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="169,125 229,118 194,34 169,125" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 229,118 194,34 140,207" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 175,326 279,228 140,207" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 279,228 295,319 175,326" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 118,370 139,287 175,326" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 118,370 202,398 175,326" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="118,370 202,398 100,430 118,370" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 202,398 100,430 175,326" stroke="#82b4c1" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="140,207 100,231 185.71,253 140,207" stroke="none" stroke-width="0" fill="#f6e1ac" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 100,231 185.71,253 140,207" stroke="#98510b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="140,207 185.71,253 139,287 140,207" stroke="none" stroke-width="0" fill="#b9e0e1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 139,287 140,207" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 175,326 140,207" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="140,207 185.71,253 279,228 140,207" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 169,125 229,118 140,207" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="169,125 229,118 194,34 169,125" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 229,118 194,34 140,207" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 175,326 279,228 140,207" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 279,228 295,319 175,326" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 118,370 139,287 175,326" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 118,370 202,398 175,326" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="118,370 202,398 100,430 118,370" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 202,398 100,430 175,326" stroke="#1268a5" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><polyline points="140,207 100,231" stroke="#bc5b07" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><g opacity="1" ><polyline points="140,207 185.71,253" stroke="#007773" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="194,34 100,430" stroke="#bc5b07" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/></g><circle cx="194" cy="34" r="5.8" fill="#bc5b07" stroke="#fff" stroke-width="1.6"/><circle cx="140" cy="207" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="185.713" cy="253" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="100" cy="430" r="5.8" fill="#bc5b07" stroke="#fff" stroke-width="1.6"/><circle cx="100" cy="231" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="139" cy="287" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="175" cy="326" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="279" cy="228" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="229" cy="118" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="169" cy="125" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="118" cy="370" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="202" cy="398" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="295" cy="319" r="4.5" fill="#123352" stroke="#fff" stroke-width="1.6"/><text x="251" y="34" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Y  Алкмар</text><text x="84" y="202" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Лейден  E</text><text x="53" y="238" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Гаага  A</text><text x="224" y="280" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">S  Гауда</text><text x="73" y="290" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Роттердам</text><text x="231" y="345" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Дордрехт</text><text x="192" y="436" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Q  Берген-оп-Зом</text><text x="286" y="116" font-weight="600" font-size="14" text-anchor="middle" fill="#517585" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Амстердам</text><text x="312" y="220" font-weight="600" font-size="14" text-anchor="middle" fill="#517585" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Утрехт</text><text x="232" y="404" font-weight="600" font-size="14" text-anchor="middle" fill="#517585" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Бреда</text></svg></div><figcaption><b>Рис. 4.3б</b> Мережа міст на с. 168 і її спрощена реконструкція. Кольорові лінії відтворюють частину трикутників за обчисленнями в книзі. Штрихова лінія YQ сполучає крайні пункти.</figcaption></figure>
+<p>Продовжуючи обчислення на північ і на південь, Снелліус дістав відстань між Алкмаром (<i>Y</i>) і Берген-оп-Зомом (<i>Q</i>). Але його цікавила довжина градуса <em>меридіана</em>. Якщо одне місто лежить ще й західніше від другого, відрізок <i>YQ</i> довший за відстань між їхніми паралелями.</p>
+<p>За кутами між вежами можна накреслити мережу, але як дізнатися, де на цьому кресленні північ?</p>
+</section>
+
+<section aria-labelledby="p4.2">
+<h2 id="p4.2"><span>4.2</span>Як зорієнтувати мережу й виміряти градус меридіана</h2>
+<p>Уявімо, що ми перенесли трикутники на прозорий аркуш і прикололи його до карти в точці, де позначено Лейден. Повертаючи аркуш навколо шпильки, ми зберігаємо кожну виміряну відстань і кожен кут між напрямками на вежі. Водночас Алкмар і Берген-оп-Зом то опиняються один над одним, то розходяться вбік. Щоб визначити справжнє положення міст відносно меридіана, потрібен ще один кут.</p>
+<p>Снелліус визначив, що напрямок із Лейдена на Гауду відхиляється від місцевого напрямку на південь приблизно на <strong>44°49′ на схід</strong>. Отже, на плані можна провести через Лейден <a href="../rozdil-1/index.html#p1.3">лінію північ — південь</a>, відкласти цей кут від напрямку на південь у бік сходу й повернути мережу так, щоб Гауда лягла на отриманий промінь.<sup><a id="r5b" href="#s5">5</a></sup></p>
+<figure class="lesson" id="fig4"><div class="board single"><svg id="align" role="img" aria-label="Мережа обертається навколо Лейдена до суміщення напрямку на Гауду з відомим променем. Відрізок Yψ проходить уздовж меридіана." viewBox="0 0 362 481"><g opacity="0.16000000000000003" transform="translate(144 185) rotate(0) scale(.84) translate(-140 -207)"><polyline points="140,207 100,231 185.71,253 140,207" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 139,287 140,207" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 175,326 140,207" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 185.71,253 279,228 140,207" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 169,125 229,118 140,207" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="169,125 229,118 194,34 169,125" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 229,118 194,34 140,207" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="140,207 175,326 279,228 140,207" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 279,228 295,319 175,326" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 118,370 139,287 175,326" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 118,370 202,398 175,326" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="118,370 202,398 100,430 118,370" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="175,326 202,398 100,430 175,326" stroke="#82b4c1" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="194" cy="34" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="140" cy="207" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="185.713" cy="253" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="100" cy="430" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="100" cy="231" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="139" cy="287" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="175" cy="326" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="279" cy="228" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="229" cy="118" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="169" cy="125" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="118" cy="370" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="202" cy="398" r="4" fill="#517585" stroke="none" stroke-width="1.6"/><circle cx="295" cy="319" r="4" fill="#517585" stroke="none" stroke-width="1.6"/></g><g opacity="0" ><polyline points="144,426 144,17" stroke="#123352" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="144,17 148.3,28.2 139.7,28.2 144,17" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="123" y="24" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Пн</text><text x="121" y="426" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Пд</text><polyline points="144,185 253.26,294.95" stroke="#bc5b07" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="205.32,246.71 204.44,247.58 203.54,248.43 202.64,249.27 201.72,250.1 200.78,250.91 199.84,251.71 198.89,252.5 197.92,253.27 196.95,254.03 195.96,254.78 194.96,255.51 193.95,256.23 192.93,256.93 191.91,257.62 190.87,258.3 189.82,258.96 188.76,259.6 187.7,260.23 186.62,260.84 185.54,261.44 184.45,262.02 183.35,262.59 182.24,263.14 181.13,263.68 180.01,264.2 178.88,264.7 177.74,265.19 176.59,265.66 175.44,266.12 174.29,266.56 173.12,266.98 171.96,267.39 170.78,267.78 169.6,268.15 168.42,268.5 167.23,268.84 166.03,269.16 164.83,269.47 163.63,269.76 162.42,270.03 161.21,270.28 159.99,270.52 158.78,270.74 157.56,270.94 156.33,271.12 155.11,271.29 153.88,271.44 152.65,271.57 151.42,271.68 150.18,271.78 148.95,271.86 147.71,271.92 146.47,271.96 145.24,271.99 144,272" stroke="#bc5b07" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="264" y="318" font-weight="600" font-size="18" text-anchor="middle" fill="#98510b" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">44°49′</text><polyline points="202,262 232,306" stroke="#bc5b07" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><polyline points="189.36,39.68 110.4,372.32" stroke="#1268a5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="189.36" cy="39.68000000000001" r="5.5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><circle cx="110.4" cy="372.32" r="5.5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><g opacity="0.13" ><polyline points="144,185 182.4,223.64" stroke="#007773" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="144" cy="185" r="6" fill="#123352" stroke="#fff" stroke-width="1.6"/><circle cx="182.39892" cy="223.64" r="5.5" fill="#007773" stroke="#fff" stroke-width="1.6"/><text x="90" y="182" font-weight="600" font-size="16" text-anchor="middle" fill="#123352" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Лейден</text><text x="227.39892" y="224.64" font-weight="600" font-size="16" text-anchor="middle" fill="#007773" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Гауда</text></g><g opacity="1" ><polyline points="110.4,372.32 189.36,372.32" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="189.36,39.68 189.36,372.32" stroke="#007773" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="176.36,372.32 176.36,359.32 189.36,359.32" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="189.36" cy="372.32" r="5" fill="#007773" stroke="#fff" stroke-width="1.6"/><text x="205.36" y="378.32" font-weight="600" font-size="21" text-anchor="middle" fill="#007773" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">ψ</text><text x="269" y="147" font-weight="600" font-size="17" text-anchor="middle" fill="#007773" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Уздовж</text><text x="269" y="169" font-weight="600" font-size="17" text-anchor="middle" fill="#007773" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">меридіана</text><polyline points="197,155 219,155" stroke="#007773" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="67" y="267" font-weight="600" font-size="17" text-anchor="middle" fill="#1268a5" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Між</text><text x="67" y="289" font-weight="600" font-size="17" text-anchor="middle" fill="#1268a5" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">містами</text><polyline points="110,276 125,276" stroke="#1268a5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><text x="247.36" y="42.68000000000001" font-weight="600" font-size="16" text-anchor="middle" fill="#1268a5" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Y  Алкмар</text><text x="110.4" y="397.32" font-weight="600" font-size="16" text-anchor="middle" fill="#1268a5" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">Q  Берген-оп-Зом</text><text x="182" y="463" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">Відстань між паралелями</text></svg></div><figcaption><b>Рис. 4.4</b> Орієнтування мережі за спостереженням у Лейдені. Синій відрізок YQ сполучає міста, зелений Yψ показує відстань між їхніми паралелями. Схему спрощено.</figcaption></figure>
+<p>У цьому положенні Берген-оп-Зом лежить на захід від меридіана Алкмара. Проведемо через Берген-оп-Зом лінію на схід до перетину з цим меридіаном. На <a href="#fig3b">оригіналі</a> Снелліус позначив перетин грецькою літерою ψ («псі»). Саме відрізок <strong>Yψ</strong> дає протяжність із півночі на південь.</p>
+<h3>Скільки припадає на один градус</h3>
+<p>У прямокутному трикутнику YQψ відома гіпотенуза YQ. Після орієнтування мережі відомий і кут між нею та меридіаном. Помноживши довжину гіпотенузи на <a href="#fig2">косинус цього кута</a>, дістаємо довжину катета Yψ. У книзі Снелліус наводить для нього близько 34 018 рейнських жердин. Так називалася місцева міра довжини.</p>
+<p>Проте <a href="../rozdil-2/index.html#p2.1">широти за небом</a> він визначав трохи в інших місцях. В Алкмарі спостерігав на 55 жердин південніше від вежі, а в Берген-оп-Зомі — приблизно на 33 жердини північніше. Обидва зміщення скорочували відстань між місцями спостережень.</p>
+<p class="equation">34 018 − 55 − 33 = 33 930 жердин.</p>
+<table class="catalog arcdata"><caption>Вимірювання Снелліуса на крайніх пунктах мережі</caption><tbody>
+<tr><th>Широта Алкмара</th><td>52°40′30″</td></tr>
+<tr><th>Широта Берген-оп-Зома</th><td>51°29′00″</td></tr>
+<tr><th>Різниця широт</th><td>1°11′30″ = 71,5′</td></tr>
+<tr><th>Уздовж меридіана між місцями спостережень</th><td>33 930 рейнських жердин</td></tr>
+</tbody></table>
+<p>В одному градусі <a href="../rozdil-2/index.html#p2.2">60 кутових мінут</a>. Якщо на 71,5′ припадає 33 930 жердин, то на 60′ маємо</p>
+<p class="equation">33 930 · 60 / 71,5 ≈ 28 473 жердини.</p>
+<p>Для перевірки Снелліус окремо розглянув коротшу дугу між Лейденом і Алкмаром. Вона дала 28 510 жердин на градус. Зіставивши обидві оцінки, він прийняв округлене значення <strong>28 500 жердин на градус</strong>.<sup><a id="r5c" href="#s5">5</a></sup></p>
+<h3 data-period="1624 р.">Як передати орієнтацію плану</h3>
+<p>Для вимірювання Землі Снелліусу був потрібен саме меридіан. Від <a href="../rozdil-3/index.html#p3.1">півночі відлічували й морський курс</a>, до якого він повернувся у праці <i lang="la">Tiphys Batavus</i> 1624 року.<sup><a id="r6" href="#s6">6</a></sup></p>
+<p>Для місцевого плану можна обрати будь-який відомий напрямок. Повернімося до <a href="#fig2">двох веж за річкою</a>. Якщо на новому аркуші вказати місце Б та напрямок Б→А, землемір зможе відкласти 400 м у масштабі плану й відновити решту побудови. Треба також знати, з якого боку від базису стоять вежі, щоб не отримати <a href="../rozdil-1/index.html#p1.2">дзеркальне відображення</a>.</p>
+<p>Нехай у нашому прикладі напрямок Б→А збігається зі сходом. Чи можна записати положення кожної вежі так, щоб інша група нанесла її на свій план, не будуючи заново всі попередні трикутники?</p>
+</section>
+<section aria-labelledby="p4.3" id="v4.3" data-milestone="4.3" tabindex="-1" data-period="1630-ті рр.">
+<h2 id="p4.3"><span>4.3</span>Від положення до пари чисел</h2>
+<p>На плані шлях від Б до вежі В можна подати двома відрізками. Перший веде від Б на 400 м на схід до А, другий — від А на північ до В. Знаючи довжини обох відрізків, можна позначити вежу на іншому аркуші. Треба лише розрізняти схід і захід, північ і південь.</p>
+<div class="with-art duo"><div class="faces"><div class="likeness" data-person="Pierre_de_Fermat"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. П’єр Ферма"><img src="../assets/8ea806a209a5ed411aa9.jpg" alt="П’єр Ферма"><span>П’єр Ферма</span></button><div hidden>Портрет французького математика. <a href="https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat.jpg">Вікісховище ↗</a></div></div><div class="likeness" data-person="René_Descartes"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Рене Декарт"><img src="../assets/a8e89b7e8bab29ec6b34.jpg" alt="Рене Декарт"><span>Рене Декарт</span></button><div hidden>Копія портрета, пов’язаного з ім’ям Франса Галса. <a href="https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg">Вікісховище ↗</a></div></div></div><p>У 1630-х роках П’єр Ферма й Рене Декарт незалежно один від одного показали, як описувати геометричні лінії рівняннями. У 1637 році Декарт опублікував «Геометрію». Щоб пов’язати положення точки з числами, математики вибирали вихідну лінію й відкладали відрізки в заданих напрямках. Звична нині схема з двома взаємно перпендикулярними осями склалася згодом.<sup><a id="r7" href="#s7">7</a></sup></p></div>
+<h3>Що записати в журнал</h3>
+<p>Проведемо через Б дві перпендикулярні прямі — <strong>осі координат</strong>. Точка їхнього перетину, Б, буде <strong>початком координат</strong>. Від неї вздовж осі x відкладатимемо метри на схід зі знаком плюс, на захід — зі знаком мінус. Уздовж осі y додатним вважатимемо напрямок на північ. Пару чисел записуватимемо в порядку (x, y). Так ми задали на плані <strong>прямокутну систему координат</strong>.</p>
+<p>Для Б маємо (0, 0), для А — (400, 0). Вежа В стоїть точно на північ від А, тому її перша координата також 400 м. Другу можна знайти без нового вимірювання на місцевості.</p>
+<p>Відрізок зі стрілкою від Б до В у сучасній математиці називають <strong>вектором</strong>. Його довжину, 500 м, ми вже <a href="#fig2">обчислили за базисом</a>. Кут між додатним напрямком осі x та стрілкою дорівнює приблизно 36,87°. З <a href="../rozdil-3/index.html#angles">таблиці тригонометричних функцій</a> для цього кута потрібні дві частки.</p>
+<table class="catalog ratios"><caption>Складові відрізка БВ завдовжки 500 м</caption><thead><tr><th>Напрямок</th><th>Частка довжини</th><th>Відстань</th></tr></thead><tbody>
+<tr><th>На схід</th><td>cos 36,87° ≈ 0,8</td><td>500 · 0,8 = 400 м</td></tr>
+<tr><th>На північ</th><td>sin 36,87° ≈ 0,6</td><td>500 · 0,6 = 300 м</td></tr></tbody></table>
+<p>Отже, запис для В — <strong>(400, 300)</strong>. Якби в іншому місті перше число відклали на північ, а друге на схід, вежа опинилася б на 100 м західніше і на 100 м північніше від свого місця.</p>
+<figure class="lesson" id="fig5"><div class="board single"><svg role="img" aria-label="Відлік від сходу 36,87°, від півночі 53,13°. Хибний запис показано пунктиром." viewBox="0 0 378 310"><polyline points="59,268 59,15" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="59,15 63.3,26.2 54.7,26.2 59,15" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="59,268 365,268" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="365,268 353.8,272.3 353.8,263.7 365,268" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="31" y="25" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Пн</text><text x="351" y="291" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Сх</text><polyline points="59,268 245,20" stroke="#bc5b07" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><polyline points="245,20 245,82 307,82" stroke="#bc5b07" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><polyline points="307,268 307,82 59,82" stroke="#007773" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="295,268 295,256 307,256" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="102.2,235.6 102.58,236.11 102.95,236.62 103.31,237.14 103.67,237.66 104.02,238.18 104.37,238.71 104.71,239.24 105.04,239.78 105.37,240.32 105.69,240.86 106,241.41 106.31,241.96 106.61,242.52 106.91,243.08 107.19,243.64 107.48,244.21 107.75,244.77 108.02,245.35 108.28,245.92 108.54,246.5 108.78,247.08 109.02,247.66 109.26,248.25 109.49,248.84 109.71,249.43 109.92,250.03 110.13,250.62 110.33,251.22 110.52,251.83 110.71,252.43 110.89,253.04 111.06,253.64 111.22,254.25 111.38,254.87 111.53,255.48 111.67,256.09 111.81,256.71 111.94,257.33 112.06,257.95 112.17,258.57 112.28,259.19 112.38,259.82 112.47,260.44 112.55,261.07 112.63,261.7 112.7,262.32 112.76,262.95 112.82,263.58 112.87,264.21 112.91,264.84 112.94,265.47 112.97,266.1 112.99,266.74 113,267.37 113,268" stroke="#1268a5" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="59,203 60.1,203.01 61.19,203.04 62.29,203.08 63.38,203.15 64.47,203.23 65.56,203.33 66.65,203.45 67.74,203.59 68.83,203.75 69.91,203.92 70.99,204.11 72.06,204.33 73.13,204.56 74.2,204.8 75.26,205.07 76.32,205.35 77.38,205.65 78.42,205.97 79.47,206.31 80.5,206.66 81.54,207.03 82.56,207.42 83.58,207.83 84.59,208.25 85.59,208.69 86.59,209.15 87.58,209.62 88.56,210.11 89.53,210.62 90.49,211.14 91.45,211.68 92.39,212.23 93.33,212.8 94.25,213.39 95.17,213.99 96.07,214.61 96.97,215.24 97.85,215.89 98.73,216.55 99.59,217.23 100.44,217.92 101.28,218.63 102.1,219.35 102.92,220.08 103.72,220.83 104.51,221.59 105.28,222.36 106.05,223.15 106.8,223.95 107.53,224.76 108.25,225.58 108.96,226.42 109.66,227.27 110.34,228.13 111,229" stroke="#007773" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="59,268 307,82" stroke="#1268a5" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="307,82 300.62,92.16 295.46,85.28 307,82" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="160" y="246" fill="#1268a5" text-anchor="middle" font-size="17" font-weight="550">36,87°</text><text x="94" y="177" fill="#007773" text-anchor="middle" font-size="17" font-weight="550">53,13°</text><text x="182" y="292" fill="#123352" text-anchor="middle" font-size="17" font-weight="550">400 м</text><text x="341" y="181" fill="#007773" text-anchor="middle" font-size="16" font-weight="550">300 м</text><circle cx="307" cy="82" r="5" fill="#1268a5" stroke="#fff" stroke-width="1.5"/><text x="323" y="85" fill="#1268a5" text-anchor="middle" font-size="18" font-weight="650">В</text><circle cx="307" cy="268" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="309" y="293" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">А</text><circle cx="59" cy="268" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="45" y="288" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Б</text><circle cx="245" cy="20" r="5" fill="#bc5b07" stroke="none" stroke-width="1.6"/><text x="229" y="26" fill="#98510b" text-anchor="end" font-size="16" font-weight="550">(300, 400)</text><text x="312" y="59" fill="#1268a5" text-anchor="middle" font-size="16" font-weight="550">(400, 300)</text></svg></div><figcaption><b>Рис. 4.5</b> Синя стрілка веде до В. Пунктиром показано напрямок, який отримаємо, якщо переплутати порядок координат.</figcaption></figure>
+<p>Той самий напрямок Б→В мореплавець описав би кутом від півночі за годинниковою стрілкою. У прямому куті між північчю та сходом після віднімання 36,87° залишається <strong>53,13°</strong>. Якщо відлічити від півночі ті самі 36,87°, дістанемо саме помилкове положення на рисунку.</p>
+<h3>Що робити, коли початок відліку в іншому місці</h3>
+<p>Щоб перенести кілька окремих мереж на спільний план, відстані для всіх пунктів треба відлічувати від одного початку. Наприклад, у загальній системі пункт Б уже має координати (200, 100). Осі спрямовані так само. Тоді 400 і 300 м показують, на скільки треба <em>змінити</em> координати Б, щоб отримати координати В.</p>
+<p>Такі зміни називають <strong>приростами координат</strong>. Позначка Δ («дельта») означає різницю між кінцевим і початковим значеннями.</p>
+<p class="equation">Δx = x<sub>В</sub> − x<sub>Б</sub> = 400 м<br>Δy = y<sub>В</sub> − y<sub>Б</sub> = 300 м</p>
+<p>Додавши прирости до координат Б, отримаємо для В (200 + 400, 100 + 300) = <strong>(600, 400)</strong>. Після перенесення початку змінилися записи обох пунктів. Різниці між ними залишилися попередніми.</p>
+<figure class="lesson" id="fig6"><div class="board single"><svg id="frame" role="img" aria-label="Координати Б і В та їхні різниці під час перенесення початку й повороту осей." viewBox="0 0 380 368"><polyline points="67.39,235.8 350,235.8" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="350,235.8 338.8,240.1 338.8,231.5 350,235.8" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="67.39,235.8 67.39,31" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="67.39,31 71.69,42.2 63.09,42.2 67.39,31" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="358" y="249.802734375" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">x</text><text x="58.394531250000014" y="27" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">y</text><circle cx="67.39453125" cy="235.802734375" r="4" fill="#123352" stroke="none" stroke-width="1.6"/><text x="60.39453125" y="255.802734375" fill="#123352" text-anchor="middle" font-size="17" font-weight="550">0</text><polyline points="143,198 301,198 301,79.5" stroke="#007773" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/><polyline points="143,198 301,79.5" stroke="#1268a5" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="301,79.5 294.62,89.66 289.46,82.78 301,79.5" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="143" cy="198" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="121" y="195" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Б</text><circle cx="301" cy="79.5" r="5" fill="#123352" stroke="#fff" stroke-width="1.5"/><text x="296" y="64.5" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">В</text><g opacity="1" transform="translate(201 132) rotate(-36.87)"><text x="0" y="0" fill="#1268a5" text-anchor="middle" font-size="18" font-weight="650">500 м</text></g><text x="99" y="296" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Б (191, 96)</text><text x="276" y="296" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">В (591, 396)</text><text x="99" y="324" fill="#007773" text-anchor="middle" font-size="17" font-weight="650">Δx = 400 м</text><text x="276" y="324" fill="#007773" text-anchor="middle" font-size="17" font-weight="650">Δy = 300 м</text><text x="190" y="352" fill="#517585" text-anchor="middle" font-size="16" font-weight="550">Повернення початку в Б</text></svg></div><figcaption><b>Рис. 4.6</b> Та сама сторона БВ у трьох положеннях системи координат. Значення в метрах округлено до цілих.</figcaption></figure>
+<p>Повернемо початок у Б. Що буде, якщо тепер повернути обидві осі навколо Б, залишивши вежу на місці? Коли додатна вісь x збігається з напрямком Б→В, увесь відрізок укладається вздовж неї. Маємо Δx = 500 м і Δy = 0. Прирости змінилися, а відстань d між точками та сама. За теоремою Піфагора</p>
+<p class="equation">d = √(Δx² + Δy²) = √(400² + 300²) м = 500 м.</p>
+<h3>Як відновити напрямок за двома числами</h3>
+<p>Якщо з журналу відомі тільки координати, спершу віднімемо від координат вежі координати Б. Для приростів (+400, +300) м відношення 300/500 = 0,6 дає за таблицею гострий кут 36,87°. Але вежа за 400 м на захід і за 300 м на північ дасть таке саме відношення. З якого боку її шукати, вказує знак Δx.</p>
+<figure class="lesson" id="fig7"><div class="board single"><svg id="tip" role="img" aria-label="Кінець вектора можна переміщувати по колу радіуса 500 м. Напрямок також змінюється повзунком." viewBox="0 0 380 372"><polyline points="74.8,46 74.8,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,62.8 335,62.8" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="103.6,46 103.6,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,91.6 335,91.6" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="132.4,46 132.4,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,120.4 335,120.4" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="161.2,46 161.2,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,149.2 335,149.2" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="190,46 190,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,178 335,178" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="218.8,46 218.8,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,206.8 335,206.8" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="247.6,46 247.6,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,235.6 335,235.6" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="276.4,46 276.4,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,264.4 335,264.4" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="305.2,46 305.2,310" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="45,293.2 335,293.2" stroke="#d7eaed" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="22,178 358,178" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="358,178 346.8,182.3 346.8,173.7 358,178" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="190,329 190,15" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="190,15 194.3,26.2 185.7,26.2 190,15" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="366" y="198" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">x</text><text x="212" y="22" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">y</text><circle cx="190" cy="178" r="143.8" fill="none" stroke="#82b4c1" stroke-width="1.25"/><polyline points="190,178 305.2,178 305.2,91.6" stroke="#007773" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polyline points="229,178 229,177.54 228.99,177.09 228.98,176.63 228.96,176.18 228.93,175.72 228.9,175.26 228.87,174.81 228.83,174.35 228.78,173.9 228.73,173.45 228.68,172.99 228.62,172.54 228.55,172.09 228.48,171.64 228.4,171.19 228.32,170.74 228.23,170.29 228.14,169.85 228.04,169.4 227.94,168.96 227.83,168.51 227.72,168.07 227.6,167.63 227.47,167.19 227.34,166.75 227.21,166.32 227.07,165.88 226.93,165.45 226.78,165.02 226.62,164.59 226.46,164.16 226.3,163.74 226.13,163.31 225.95,162.89 225.78,162.47 225.59,162.05 225.4,161.64 225.21,161.23 225.01,160.82 224.81,160.41 224.6,160 224.39,159.6 224.17,159.2 223.95,158.8 223.72,158.4 223.49,158.01 223.25,157.62 223.01,157.23 222.76,156.85 222.51,156.46 222.26,156.09 222,155.71 221.74,155.34 221.47,154.97 221.2,154.6" stroke="#bc5b07" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="190,178 305.2,91.6" stroke="#1268a5" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="305.2,91.6 298.82,101.76 293.66,94.88 305.2,91.6" stroke="none" stroke-width="0" fill="#1268a5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="190" cy="178" r="4.5" fill="#123352" stroke="none" stroke-width="1.6"/><text x="173" y="201" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Б</text><g opacity="1" class="handle"><circle cx="305.19984565338524" cy="91.5997942048966" r="20" fill="#087d8633" stroke="none" stroke-width="1.6"/><circle cx="305.19984565338524" cy="91.5997942048966" r="8" fill="#007773" stroke="#fff" stroke-width="2"/></g><text x="99" y="358" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">Δx = +400 м</text><text x="276" y="358" fill="#007773" text-anchor="middle" font-size="18" font-weight="650">Δy = +300 м</text></svg></div><div class="range"><label for="angle">Кут від осі x</label><input type="range" id="angle" min="0" max="360" step="0.01" value="36.87"><output for="angle">36,87°</output></div><figcaption><b>Рис. 4.7</b> Кінець стрілки можна пересувати по колу радіуса 500 м. Кут відлічується від додатної осі x проти годинникової стрілки.</figcaption></figure>
+<p>Дві осі ділять площину на чотири частини — <strong>чверті</strong>. Для відліку від додатної осі x проти годинникової стрілки у першій чверті отримаємо 36,87°, а у другій — 180° − 36,87° = 143,13°. Так за журналом можна відновити і відстань, і напрямок до вежі.</p>
+<p>Тепер можна завершити й запис для <a href="#fig2">другої вежі Г</a>. Від сходу до БВ маємо 36,87°, а від БВ до БГ — ще 45°. Отже, напрямок на Г становить 81,87° від сходу. Трикутник БГВ з двома кутами по 45° має рівні катети й гіпотенузу 500 м. За теоремою Піфагора кожен катет завдовжки 500/√2 ≈ 353,6 м.</p>
+<p>Помноживши довжину БГ на косинус і синус 81,87°, дістанемо приблизно 50 м на схід і 350 м на північ. У системі з початком у Б до журналу можна внести обидві вежі — <strong>В (400, 300)</strong> і <strong>Г (50, 350)</strong>. Тепер інша група зможе відтворити їх на плані без польових замальовок.</p>
+<p>Досі ми проводили вісь північ — південь так, що північ була вгорі. Як установити напрямки на старій карті, якщо її укладач розташував аркуш інакше?</p>
+</section>
+
+<section aria-labelledby="p4.4" data-period="1648 р.">
+<h2 id="p4.4"><span>4.4</span>Карта Боплана. Як упізнати південь угорі аркуша</h2>
+<p>На генеральній карті України Ґійома Левассера де Боплана, виданій 1648 року, Чорне море займає верхню частину аркуша. Від лиману простежимо на карті Дніпро вгору за течією. Київ опиниться нижче від моря, хоча лежить північніше.<sup><a id="r8" href="#s8">8</a></sup></p>
+<figure class="lesson" id="fig8"><div class="board photo"><button class="map-scan" aria-label="Збільшити. Генеральна карта України Боплана, 1648 рік"><img src="../assets/bd6b00682f0fbcbde496.jpg" alt="Генеральна карта України Боплана, 1648 рік"><span>Збільшити ↗</span></button><svg id="labels" role="img" aria-label="Київ, Чорне море та дві поділки бічної рамки." viewBox="0 0 600 466.55"><polyline points="305.4,313.06 301.4,351.06" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="305.4,313.06 301.4,351.06" stroke="#123352" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="305.4" cy="313.05505000000005" r="7" fill="none" stroke="#fff" stroke-width="5"/><circle cx="305.4" cy="313.05505000000005" r="7" fill="none" stroke="#007773" stroke-width="3"/><rect x="266.29999999999995" y="335.05505000000005" width="70.2" height="32" fill="#123352" rx="5"/><text x="301.4" y="358.05505000000005" fill="#fff" text-anchor="middle" font-size="21" font-weight="650">Київ</text><polyline points="304.8,38.26 300.8,76.26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="304.8,38.26 300.8,76.26" stroke="#123352" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="304.8" cy="38.2571" r="7" fill="none" stroke="#fff" stroke-width="5"/><circle cx="304.8" cy="38.2571" r="7" fill="none" stroke="#007773" stroke-width="3"/><rect x="231.8" y="60.25710000000001" width="138" height="32" fill="#123352" rx="5"/><text x="300.8" y="83.25710000000001" fill="#fff" text-anchor="middle" font-size="21" font-weight="650">Чорне море</text><polyline points="15.6,235.61 75.6,235.61" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="15.6,235.61 75.6,235.61" stroke="#123352" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="15.6" cy="235.60775" r="7" fill="none" stroke="#fff" stroke-width="5"/><circle cx="15.6" cy="235.60775" r="7" fill="none" stroke="#007773" stroke-width="3"/><rect x="46.14999999999999" y="219.60775" width="58.900000000000006" height="32" fill="#123352" rx="5"/><text x="75.6" y="242.60775" fill="#fff" text-anchor="middle" font-size="21" font-weight="650">49°</text><polyline points="15.6,300.92 75.6,300.92" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="15.6,300.92 75.6,300.92" stroke="#123352" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="15.6" cy="300.92475" r="7" fill="none" stroke="#fff" stroke-width="5"/><circle cx="15.6" cy="300.92475" r="7" fill="none" stroke="#007773" stroke-width="3"/><rect x="46.14999999999999" y="284.92475" width="58.900000000000006" height="32" fill="#123352" rx="5"/><text x="75.6" y="307.92475" fill="#fff" text-anchor="middle" font-size="21" font-weight="650">50°</text></svg></div><div class="maptools"><button id="rotate" aria-pressed="false">Північ угорі</button><button id="marks" aria-pressed="true">Позначки</button></div><figcaption><b>Рис. 4.8</b> Генеральна карта України Ґійома Левассера де Боплана, 1648 рік. Угорі оригіналу написано <i>Meridies</i> (південь), унизу — <i>Septentrio</i> (північ). Бібліотека Конгресу США.</figcaption></figure>
+<p>Перевірити це можна й без знайомих міст. На лівій рамці аркуша позначки <a href="../rozdil-2/index.html#p2.1">північної широти</a> зростають від 49° до 50° згори вниз. Отже, північ на оригіналі внизу. Після повороту аркуша на пів оберту Київ опиниться над Чорним морем, а значення його широти залишиться тим самим.</p>
+<p>Коли повертаємо аркуш, разом із ним повертаються і точки, і сітка. У <a href="#fig6">прикладі з вежею</a> осі оберталися відносно нерухомих точок. Якщо ж змінити тільки порядок запису координат на (y, x), ті самі відстані треба записати як (300, 400) замість (400, 300).</p>
+<p>Рамка карти дає ще одну підказку. На ній видно, скільки місця відведено кожному градусу широти. На <a href="../rozdil-3/index.html#fig17">карті Меркатора</a> що далі від екватора, то більший цей проміжок. Як обчислити положення одразу потрібної паралелі?</p>
+</section>
+
+<section aria-labelledby="p4.5">
+<h2 id="p4.5"><span>4.5</span>Від таблиць Райта до формули карти</h2>
+<p>Для паралелі 60° пн. ш. <a href="../rozdil-3/index.html#p3.5">спосіб Едварда Райта</a> потребує скласти висоти всіх смуг від екватора до 60°. Крок за широтою може бути й 10°, і 1°. Усередині кожної смуги розтяг зростає, тож одне значення для всієї смуги дає лише наближення.</p>
+<p>Візьмемо для кожної смуги розтяг на її середині. За кроку 10° перша смуга тягнеться від 0° до 10°. На широті 5° її початкову висоту треба помножити на 1/cos 5° ≈ 1,004. Для останньої смуги, від 50° до 60°, множник уже 1/cos 55° ≈ 1,743.</p>
+<p>Щоб порівняти побудови, приймемо радіус зменшеної земної кулі R за одиницю довжини. На цій кулі повне коло має довжину 2πR. На 10° припадає 10/360 цієї довжини, тобто приблизно 0,17453R. Помноживши цю висоту на відповідний множник для кожної з шести смуг і склавши результати, дістанемо 1,31265R.</p>
+<figure class="lesson" id="fig9"><div class="board single"><svg id="strips" role="img" aria-label="Від екватора до 60° північної широти. Висоти смуг на карті збільшуються відповідно до широти." viewBox="0 0 374 390"><rect x="54" y="259.88594176330434" width="80" height="32.11405823669566" fill="#ceebea" rx="0"/><rect x="239" y="259.76327127798254" width="80" height="32.23672872201744" fill="#ceebea" rx="0"/><polyline points="134,292 239,292" stroke="#82b4c1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><rect x="54" y="227.7718835266087" width="80" height="32.11405823669566" fill="#9fd4d3" rx="0"/><rect x="239" y="226.5163517292293" width="80" height="33.24691954875325" fill="#9fd4d3" rx="0"/><polyline points="134,259.89 239,259.76" stroke="#82b4c1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><rect x="54" y="195.657825289913" width="80" height="32.11405823669566" fill="#ceebea" rx="0"/><rect x="239" y="191.0824089825838" width="80" height="35.43394274664553" fill="#ceebea" rx="0"/><polyline points="134,227.77 239,226.52" stroke="#82b4c1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><rect x="54" y="163.54376705321735" width="80" height="32.11405823669566" fill="#9fd4d3" rx="0"/><rect x="239" y="151.87838274522016" width="80" height="39.2040262373636" fill="#9fd4d3" rx="0"/><polyline points="134,195.66 239,191.08" stroke="#82b4c1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><rect x="54" y="131.4297088165217" width="80" height="32.11405823669566" fill="#ceebea" rx="0"/><rect x="239" y="106.46224604404577" width="80" height="45.4161367011744" fill="#ceebea" rx="0"/><polyline points="134,163.54 239,151.88" stroke="#82b4c1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><rect x="54" y="99.31565057982601" width="80" height="32.11405823669566" fill="#9fd4d3" rx="0"/><rect x="239" y="50.47309411688937" width="80" height="55.989151927156385" fill="#9fd4d3" rx="0"/><polyline points="134,131.43 239,106.46" stroke="#82b4c1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><text x="46" y="297" fill="#123352" text-anchor="end" font-size="15" font-weight="550">0°</text><text x="46" y="264.88594176330434" fill="#123352" text-anchor="end" font-size="15" font-weight="550">10°</text><text x="46" y="232.7718835266087" fill="#123352" text-anchor="end" font-size="15" font-weight="550">20°</text><text x="46" y="200.657825289913" fill="#123352" text-anchor="end" font-size="15" font-weight="550">30°</text><text x="46" y="168.54376705321735" fill="#123352" text-anchor="end" font-size="15" font-weight="550">40°</text><text x="46" y="136.42970881652167" fill="#123352" text-anchor="end" font-size="15" font-weight="550">50°</text><text x="46" y="104.31565057982601" fill="#123352" text-anchor="end" font-size="15" font-weight="550">60°</text><text x="94" y="26" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">На кулі</text><text x="279" y="26" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">На карті</text><polyline points="54,99.32 134,99.32 239,50.47 319,50.47" stroke="#007773" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="54,292 319,292" stroke="#123352" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="230,49.68 330,49.68" stroke="#bc5b07" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/><text x="94" y="317" fill="#123352" text-anchor="middle" font-size="17" font-weight="550">1,047198 R</text><text x="279" y="317" fill="#007773" text-anchor="middle" font-size="17" font-weight="650">1,312646 R</text><text x="187" y="348" fill="#98510b" text-anchor="middle" font-size="17" font-weight="550">За формулою  1,316958 R</text><text x="187" y="374" fill="#123352" text-anchor="middle" font-size="16" font-weight="550">Різниця  0,004312 R</text></svg></div><div class="range"><label for="step">Крок за широтою</label><input type="range" id="step" min="0" max="4" step="1" value="4"><output for="step">10°</output></div><figcaption><b>Рис. 4.9</b> Ліворуч — довжини дуг меридіана, праворуч — висоти відповідних смуг на карті Меркатора. Штрихова лінія позначає результат за формулою.</figcaption></figure>
+<p>За кроку 1° треба додати 60 доданків. Результат становить 1,31691R. Що вужчі смуги, то менше змінюється множник у межах кожної й то ближче сума до певного значення.</p>
+<div class="with-art" data-period="1668 р."><div class="faces"><div class="likeness" data-person="James_Gregory_(mathematician)"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Джеймс Грегорі"><img src="../assets/473cb2da711a59c92a94.jpg" alt="Джеймс Грегорі"><span>Джеймс Грегорі</span></button><div hidden>Портрет із замку Файві, який приписують Джону Скуґалу. <a href="https://commons.wikimedia.org/wiki/File:James_Gregory_by_John_Scougal.jpg">Вікісховище ↗</a></div></div></div><p>У 1668 році шотландський математик Джеймс Грегорі обґрунтував, що цю границю можна обчислити через логарифм. Для 60° отримаємо приблизно <strong>1,31696R</strong>. Тепер, щоб знайти положення будь-якої паралелі, достатньо підставити в одну формулу її широту.<sup><a id="r9" href="#s9">9</a></sup></p></div>
+<details class="math" id="m4.5"><summary>Формула сферичного Меркатора в сучасному записі</summary><div>
+<p>Потрібна відстань y від екватора на карті. Для короткого запису виміряємо кут відношенням довжини дуги до радіуса. Кут, за якого дуга дорівнює радіусу, пізніше назвали <strong>радіаном</strong>. Повне коло містить 2π радіанів, тому 60° = π/3 радіана.</p>
+<p>Нехай φ — широта, а Δφ — малий крок за широтою в радіанах. На кулі висота смуги вздовж меридіана дорівнює R · Δφ. Радіус паралелі становить R cos φ. Щоб розтягнути її до довжини екватора, треба помножити довжину на 1/cos φ. Для збереження кутів у стільки ж разів збільшуємо висоту смуги.</p>
+<p class="equation">Δy ≈ R · Δφ / cos φ</p>
+<p>Границю суми таких приростів за дедалі дрібнішого поділу називають <strong>інтегралом</strong>. Якщо відлік y починається на екваторі, а x — на вибраному меридіані з довготою λ₀, результат для точки з довготою λ і широтою φ має вигляд</p>
+<p class="equation">x = R · (λ − λ₀)<br>y = R · ln[tan(π/4 + φ/2)].</p>
+<p>Усі кути тут у радіанах. Тангенс tan — відношення синуса до косинуса. Запис ln означає натуральний логарифм. Це показник степеня, до якого треба піднести число e ≈ 2,71828, щоб отримати число в дужках. Залежність x простіша, бо на цій карті всі меридіани рівновіддалені за однакового кроку довготи.</p>
+<p>На екваторі tan(π/4) = 1 і ln 1 = 0. Для 60° маємо y/R = ln(2 + √3) ≈ 1,31696. Коли широта наближається до 90°, кут у тангенсі наближається до π/2, а його косинус — до нуля. Тангенс і його логарифм необмежено зростають. Тому на карті Меркатора немає місця для самого полюса.</p>
+</div></details>
+<p>Для однієї широти ця формула завжди дає те саме положення паралелі. А от чи однакова на самій Землі відстань між сусідніми паралелями з різницею широт в один градус? Для кулі відповідь відома. Перевірити її можна лише вимірюваннями.</p>
+</section>
+<section aria-labelledby="p4.6">
+<h2 id="p4.6"><span>4.6</span>Де модель кулі починає давати збій</h2>
+<p>На протяжному ланцюзі трикутників невелика помилка кута може помітно змістити далеке місто на карті. Щоб перевірити положення кінцевих пунктів незалежно від проміжних веж, астрономи визначали їхні широти й довготи за небом. Для кожної координати потрібне своє спостереження.</p>
+<h3>Довгота за одним затемненням</h3>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="Giovanni_Domenico_Cassini"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Джованні Доменіко Кассіні"><img src="../assets/9c0edb8e041e9ddddc33.jpg" alt="Джованні Доменіко Кассіні"><span>Джованні Доменіко Кассіні</span></button><div hidden>Портрет XVII ст. Музей Палаццо Поджі, Болонья. <a href="https://commons.wikimedia.org/wiki/File:Giovanni_Domenico_Cassini%2C_Museo_di_Palazzo_Poggi.jpg">Вікісховище ↗</a></div></div></div><p>У кожному місті можна встановити місцевий час <a href="../rozdil-1/index.html#p1.3">за Сонцем</a> і далі вести його за годинником. Щоб порівняти ці відліки, обом спостерігачам треба зафіксувати одну й ту саму мить. У 1668 році Джованні Доменіко Кассіні опублікував таблиці руху супутників Юпітера. Вони допомагали передбачити, коли чекати потрібного явища.<sup><a id="r10" href="#s10">10</a></sup></p></div>
+<figure class="lesson" id="fig10"><div class="board single photo wider"><button class="map-scan" aria-label="Збільшити. Два телескопи Галілея, Музей Галілея у Флоренції"><img src="../assets/cc3a1d9b8b5de88ef137.jpg" alt="Два телескопи Галілея, Музей Галілея у Флоренції"><span>Збільшити ↗</span></button></div><figcaption><b>Рис. 4.10</b> Телескопи Галілея початку XVII ст. Музей Галілея, Флоренція.</figcaption></figure>
+<p>Спостерігачі заздалегідь домовляються стежити за одним супутником. У телескоп біля Юпітера видно світлу цятку. Коли супутник входить у тінь планети, сонячне світло перестає його освітлювати. Обидва спостерігачі занотовують момент зникнення цятки, кожен за своїм місцевим часом.</p>
+<figure class="lesson" id="fig11"><div class="board dark io-pair"><svg id="eclipse" role="img" aria-label="Супутник входить у тінь Юпітера. Записи тієї самої події у двох містах відрізняються на вісім хвилин." viewBox="0 0 372 334"><text x="186" y="25" fill="#fff" text-anchor="middle" font-size="17" font-weight="650">Затемнення Іо · вигляд згори</text><polyline points="146,103 372,103 372,203 146,203 146,103" stroke="none" stroke-width="0" fill="#071b31" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="151,103 370,103" stroke="#6a8aa6" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><text x="333" y="180" fill="#accaeb" text-anchor="middle" font-size="15" font-weight="550">Тінь</text><polyline points="252.77,46.23 254.96,48.46 257.11,50.74 259.2,53.07 261.25,55.44 263.25,57.84 265.19,60.29 267.09,62.79 268.93,65.31 270.72,67.88 272.46,70.48 274.14,73.12 275.77,75.79 277.34,78.5 278.86,81.24 280.32,84.01 281.72,86.81 283.06,89.63 284.34,92.49 285.57,95.37 286.73,98.27 287.84,101.2 288.88,104.15 289.86,107.12 290.78,110.11 291.64,113.12 292.43,116.15 293.17,119.19 293.84,122.25 294.44,125.32 294.98,128.4 295.46,131.5 295.87,134.6 296.22,137.71 296.51,140.82 296.73,143.95 296.88,147.07 296.97,150.2 297,153.33 296.96,156.46 296.86,159.59 296.69,162.71 296.45,165.83 296.16,168.95 295.79,172.06 295.37,175.16 294.87,178.25 294.32,181.33 293.7,184.39" stroke="#6484a3" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/><polyline points="10,108 87,108" stroke="#ffd06c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="87,108 75.8,112.3 75.8,103.7 87,108" stroke="none" stroke-width="0" fill="#ffd06c" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="10,136 87,136" stroke="#ffd06c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="87,136 75.8,140.3 75.8,131.7 87,136" stroke="none" stroke-width="0" fill="#ffd06c" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="10,164 87,164" stroke="#ffd06c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="87,164 75.8,168.3 75.8,159.7 87,164" stroke="none" stroke-width="0" fill="#ffd06c" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="10,192 87,192" stroke="#ffd06c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="87,192 75.8,196.3 75.8,187.7 87,192" stroke="none" stroke-width="0" fill="#ffd06c" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><defs><clipPath id="planet"><circle cx="146" cy="153" r="50"/></clipPath></defs><circle cx="146" cy="153" r="50" fill="#f4d9a3" stroke="none" stroke-width="1.6"/><g opacity="1" clip-path="url(#planet)"><polyline points="90,121 202,121" stroke="#ba7652" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="90,137 202,137" stroke="#ba7652" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="90,163 202,163" stroke="#ba7652" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="90,185 202,185" stroke="#ba7652" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><rect x="146" y="100" width="55" height="106" fill="#162b46d9" rx="2"/></g><g opacity="1" ><circle cx="259.1322551064578" cy="52.989536274811" r="11" fill="#ffdb7833" stroke="none" stroke-width="1.6"/><circle cx="259.1322551064578" cy="52.989536274811" r="5.5" fill="#ffe59a" stroke="none" stroke-width="1.6"/></g><text x="69" y="231" fill="#ffdc8e" text-anchor="middle" font-size="15" font-weight="550">Світло Сонця</text><text x="266" y="231" fill="#85e4d9" text-anchor="middle" font-size="16" font-weight="650">Супутник Іо</text><polyline points="16,249 356,249" stroke="#56789a" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="92" y="279" fill="#fff" text-anchor="middle" font-size="16" font-weight="550">Перше місто</text><text x="92" y="311" fill="#ffda82" text-anchor="middle" font-size="19" font-weight="650">—</text><text x="276" y="279" fill="#fff" text-anchor="middle" font-size="16" font-weight="550">Друге місто</text><text x="276" y="311" fill="#ffda82" text-anchor="middle" font-size="19" font-weight="650">—</text></svg><svg id="ioScope" role="img" aria-label="Телескопічна зйомка Девіда Колба. Праворуч від Юпітера супутник Іо згасає, ще не досягнувши краю планети. У колі цю ділянку збільшено вчетверо." viewBox="0 0 372 334"><text x="186" y="25" fill="#fff" text-anchor="middle" font-size="17" font-weight="650">У телескопі · 2 серпня 2009 р.</text>
+ <defs>
+  <clipPath id="ioField"><rect y="42" width="372" height="286"/></clipPath>
+  <clipPath id="ioInset"><circle cx="313" cy="258" r="35"/></clipPath>
+  <image id="ioStrip" width="600" height="2640" href="../assets/52103b67eab588e87fb5.webp"/>
+ </defs>
+ <g clip-path="url(#ioField)">
+  <g transform="translate(-60 24) scale(.72)"><use href="#ioStrip" class="ioFrame"/></g>
+ </g>
+ <g clip-path="url(#ioInset)">
+  <g transform="translate(313 258) scale(2.88) translate(-512 -198)"><use href="#ioStrip" class="ioFrame"/></g>
+ </g>
+ <circle cx="313" cy="258" r="35" stroke="#678597" stroke-width="1.2" fill="none"/>
+ <path d="M313 183V222" stroke="#678597" stroke-width="1.2" stroke-dasharray="3 4"/>
+ <path d="M308 143l4 6 4-6" fill="none" stroke="#85e4d9" stroke-width="1.8"/>
+ <text x="312" y="136" fill="#85e4d9" text-anchor="middle" font-size="16" font-weight="650">Іо</text><text x="313" y="314" fill="#c6daea" text-anchor="middle" font-size="15" font-weight="550">×4</text></svg></div><figcaption><b>Рис. 4.11</b> Світла цятка праворуч від Юпітера — Іо. Вона зникає, поки між нею і краєм планети ще видно проміжок. Темна цятка на диску — тінь іншого супутника, Європи. Зйомка Девіда Колба, 2 серпня 2009 року. Час у містах наведено для прикладу.</figcaption></figure>
+<p>У навчальному прикладі в першому журналі записано 21 год 12 хв, у другому — 21 год 20 хв. Другий пункт має пізніший місцевий час, отже, лежить на схід. За <a href="../rozdil-2/index.html#p2.2">правилом відліку довготи</a> за годину Земля повертається на 15°. Восьми хвилинам відповідають 15° · 8/60 = <strong>2° довготи</strong>.</p>
+<p>Так астрономи могли перевірити, наскільки одне місто лежить східніше від іншого. Для вимірювання розмірів Землі їх цікавила інша складова тієї самої відстані. Скільки потрібно пройти на північ, щоб широта зросла на градус?</p>
+<h3 data-period="1669–1670 рр.">Широта й довжина градуса меридіана</h3>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="Jean_Picard"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Жан Пікар. Імовірний портрет"><img src="../assets/e726465ef5b19765418a.jpg" alt="Жан Пікар. Імовірний портрет"><span>Жан Пікар</span><small>Імовірний портрет</small></button><div hidden>Фрагмент групового портрета членів Паризької академії наук. Особу зображеного визначено непевно. <a href="https://commons.wikimedia.org/wiki/File:Jean_Picard_portrait.jpg">Вікісховище ↗</a></div></div></div><p>У 1669–1670 роках Жанові Пікару для цього знадобився ланцюг трикутників між околицями Парижа й Ам’єна. Кути він вимірював приладами з оптичними трубами, що давали змогу точніше навести візир на віддалений знак.<sup><a id="r11" href="#s11">11</a></sup></p></div>
+<p>Якщо просто скласти довжини сторін уздовж ланцюга, до результату увійдуть усі відхилення на захід і схід. Для короткої ділянки на плані достатньо визначити <a href="#fig6">приріст уздовж осі північ — південь</a> для кожного переходу. Рух на північ дає додатний внесок, на південь — від’ємний.</p>
+<figure class="lesson" id="fig12"><div class="board single"><svg id="north" role="img" aria-label="Ланцюг із чотирьох переходів дає сумарний приріст 111 км на північ." viewBox="0 0 362 354"><polyline points="47,292 47,30" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="47,30 51.3,41.2 42.7,41.2 47,30" stroke="none" stroke-width="0" fill="#123352" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><text x="47" y="20" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Пн</text><polyline points="118,292 205,192 119,122 205,132 142,70" stroke="#1268a5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="47,292 118,292" stroke="#82b4c1" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><circle cx="118" cy="292" r="4.5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><g opacity="1" ><polyline points="118,192 205,192" stroke="#007773" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="118,292 118,192" stroke="#007773" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="118,192 122.3,203.2 113.7,203.2 118,192" stroke="none" stroke-width="0" fill="#007773" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><text x="82" y="246" fill="#007773" text-anchor="middle" font-size="16" font-weight="550">+50 км</text></g><polyline points="47,192 205,192" stroke="#82b4c1" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><circle cx="205" cy="192" r="4.5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><g opacity="1" ><polyline points="205,122 119,122" stroke="#007773" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="205,192 205,122" stroke="#007773" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="205,122 209.3,133.2 200.7,133.2 205,122" stroke="none" stroke-width="0" fill="#007773" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><text x="256" y="161" fill="#007773" text-anchor="middle" font-size="16" font-weight="550">+35 км</text></g><polyline points="47,122 119,122" stroke="#82b4c1" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><circle cx="119" cy="122" r="4.5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><g opacity="1" ><polyline points="119,132 205,132" stroke="#bc5b07" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="119,122 119,132" stroke="#bc5b07" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="119,132 114.7,120.8 123.3,120.8 119,132" stroke="none" stroke-width="0" fill="#bc5b07" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><polyline points="109,105 118,120" stroke="#bc5b07" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><text x="106" y="100" fill="#bc5b07" text-anchor="middle" font-size="16" font-weight="550">−5 км</text></g><polyline points="47,132 205,132" stroke="#82b4c1" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><circle cx="205" cy="132" r="4.5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><g opacity="1" ><polyline points="205,70 142,70" stroke="#007773" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="205,132 205,70" stroke="#007773" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="205,70 209.3,81.2 200.7,81.2 205,70" stroke="none" stroke-width="0" fill="#007773" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></g><g opacity="1" ><text x="256" y="105" fill="#007773" text-anchor="middle" font-size="16" font-weight="550">+31 км</text></g><polyline points="47,70 142,70" stroke="#82b4c1" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><circle cx="142" cy="70" r="4.5" fill="#1268a5" stroke="#fff" stroke-width="1.6"/><text x="81" y="297" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">48°</text><text x="81" y="75" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">49°</text><text x="188" y="338" fill="#007773" text-anchor="middle" font-size="19" font-weight="650">На північ  111 км</text></svg></div><figcaption><b>Рис. 4.12</b> Навчальна схема в плоскому наближенні. Синя ламана сполучає пункти, стрілки показують північні та південну складові переходів.</figcaption></figure>
+<p>У прикладі ланцюг дав 50 + 35 − 5 + 31 = 111 км на північ. Якщо на кінцях за <a href="../rozdil-2/index.html#p2.1">висотою світил</a> отримали 48° і 49°, то цим 111 км відповідає 1° широти. Для іншої різниці широт діє <a href="#p4.2">та сама пропорція</a>.</p>
+<p>Для великої мережі доводилося враховувати, що напрямки на північ у різних пунктах збігаються лише наближено. Пікар отримав у середньому <strong>57 060 туазів на градус</strong>, близько 111 км. <strong id="toise">Туаз</strong> — французька міра довжини. Паризький туаз дорівнював шести французьким футам, або приблизно 1,95 м.<sup><a id="r11b" href="#s11">11</a></sup></p>
+<h3 data-period="1672 р.">Чому годинник відстав у Каєнні</h3>
+<p>Для визначення широти Пікарові потрібні були кути. Для <a href="#fig11">довготи за затемненням</a> треба було ще й знати місцевий час у мить, коли супутник зникав з поля зору. Чи можна довіряти годиннику, якщо перенести його з однієї обсерваторії до іншої?</p>
+<div class="with-art panorama"><div class="faces"><div class="likeness" data-person="Jean_Richer"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Жан Ріше в Каєнні. Гравюра XVII ст."><img src="../assets/d32191c5f3c06f1b14cb.jpg" alt="Жан Ріше в Каєнні. Гравюра XVII ст."><span>Жан Ріше в Каєнні</span><small>Гравюра XVII ст.</small></button><div hidden>Сцена астрономічних спостережень за гравюрою Себастьєна Леклерка. <a href="https://commons.wikimedia.org/wiki/File:CD009-Richer_Guyane.jpg">Вікісховище ↗</a></div></div></div><p>У 1672 році Жан Ріше в Каєнні, поблизу екватора, помітив відставання маятникового годинника, відрегульованого в Парижі. Щоб відновити попередній темп коливань, маятник довелося вкоротити.<sup><a id="r12" href="#s12">12</a></sup></p></div>
+<figure class="lesson" id="fig13"><div class="board single"><svg id="pendulum" role="img" aria-label="За однакової довжини маятник у слабшому полі тяжіння відстає." viewBox="0 0 376 278"><text x="95" y="31" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Париж</text><text x="95" y="54" fill="#517585" text-anchor="middle" font-size="15" font-weight="550">Сильніше тяжіння</text><polyline points="63,73 127,73" stroke="#123352" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="95,73 95,224" stroke="#82b4c1" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="156.28,204.41 154.19,205.37 152.08,206.29 149.96,207.18 147.82,208.04 145.67,208.86 143.51,209.64 141.34,210.4 139.15,211.11 136.95,211.8 134.75,212.45 132.53,213.06 130.3,213.64 128.07,214.18 125.82,214.69 123.57,215.16 121.31,215.59 119.05,215.99 116.77,216.36 114.5,216.68 112.21,216.97 109.93,217.23 107.64,217.45 105.34,217.63 103.05,217.78 100.75,217.89 98.45,217.96 96.15,218 93.85,218 91.55,217.96 89.25,217.89 86.95,217.78 84.66,217.63 82.36,217.45 80.07,217.23 77.79,216.97 75.5,216.68 73.23,216.36 70.95,215.99 68.69,215.59 66.43,215.16 64.18,214.69 61.93,214.18 59.7,213.64 57.47,213.06 55.25,212.45 53.05,211.8 50.85,211.11 48.66,210.4 46.49,209.64 44.33,208.86 42.18,208.04 40.04,207.18 37.92,206.29 35.81,205.37 33.72,204.41" stroke="#82b4c1" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="95,73 44.87,209.06" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="95" cy="73" r="4" fill="#123352" stroke="none" stroke-width="1.6"/><circle cx="44.87138025540068" cy="209.059257246618" r="11" fill="#007773" stroke="#fff" stroke-width="1.4"/><text x="281" y="31" fill="#123352" text-anchor="middle" font-size="18" font-weight="650">Каєнна</text><text x="281" y="54" fill="#517585" text-anchor="middle" font-size="15" font-weight="550">Слабше тяжіння</text><polyline points="249,73 313,73" stroke="#123352" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="281,73 281,224" stroke="#82b4c1" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><polyline points="342.28,204.41 340.19,205.37 338.08,206.29 335.96,207.18 333.82,208.04 331.67,208.86 329.51,209.64 327.34,210.4 325.15,211.11 322.95,211.8 320.75,212.45 318.53,213.06 316.3,213.64 314.07,214.18 311.82,214.69 309.57,215.16 307.31,215.59 305.05,215.99 302.77,216.36 300.5,216.68 298.21,216.97 295.93,217.23 293.64,217.45 291.34,217.63 289.05,217.78 286.75,217.89 284.45,217.96 282.15,218 279.85,218 277.55,217.96 275.25,217.89 272.95,217.78 270.66,217.63 268.36,217.45 266.07,217.23 263.79,216.97 261.5,216.68 259.23,216.36 256.95,215.99 254.69,215.59 252.43,215.16 250.18,214.69 247.93,214.18 245.7,213.64 243.47,213.06 241.25,212.45 239.05,211.8 236.85,211.11 234.66,210.4 232.49,209.64 230.33,208.86 228.18,208.04 226.04,207.18 223.92,206.29 221.81,205.37 219.72,204.41" stroke="#82b4c1" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><polyline points="281,73 281,218" stroke="#123352" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/><circle cx="281" cy="73" r="4" fill="#123352" stroke="none" stroke-width="1.6"/><circle cx="281.00000000000006" cy="218" r="11" fill="#bc5b07" stroke="#fff" stroke-width="1.4"/><text x="188" y="260" fill="#123352" text-anchor="middle" font-size="16" font-weight="650">Однакова довжина маятників</text></svg></div><figcaption><b>Рис. 4.13</b> Обидва маятники відпущено одночасно з однакового положення. Різницю в темпі коливань значно перебільшено.</figcaption></figure>
+<p>Відхилений маятник повертається до найнижчої точки під дією тяжіння. За однакової довжини нитки й однакового малого відхилення слабше тяжіння повільніше розганяє тягарець. Кожне коливання триває трохи довше. Годинник рахує коливання, тому невелика різниця накопичується.</p>
+<p>Отже, в різних місцях Землі відрізнялася величина, від якої залежав хід того самого приладу. Саме відставання годинника ще не визначало форми планети. Для цього треба було зіставити результати вимірювання дуг меридіана.</p>
+</section>
+<div class="end">
+<p>Якби Земля була кулею, кожному градусу меридіана відповідала б однакова довжина. І Снелліус, і Пікар вимірювали дуги в середніх широтах. Яким виявиться результат, якщо повторити вимірювання поблизу екватора й далеко на півночі?</p>
+<p class="next">У розділі 5</p><h2><a href="../rozdil-5/index.html">Від кулі до еліпсоїда →</a></h2>
+<a class="prevlink" href="../rozdil-3/index.html">← Розділ 3. Мореплавство і карта Меркатора</a>
+</div></article></main>
+<footer id="notes"><div><h2>Джерела та ілюстрації</h2>
+<ol><li id="s1"><a href="https://www.vliz.be/imisdocs/publications/129491.pdf#page=44">Історія терміна «локсодромія»</a> у праці про Сімона Стевіна. <a href="https://www.unibw.de/geoinformatik/publikationen-und-vortraege/pdf-dateien-buchwerke/heft-87.pdf#page=21">Дослідження локсодромій</a>, с. 21. <a href="#r1">До тексту</a></li>
+<li id="s2"><a href="https://www.rmg.co.uk/collections/objects/rmgc-object-43630">Будова графометра й опис 1597 року</a>, Королівські музеї Гринвіча. Рис. 4.1 — <a href="https://commons.wikimedia.org/wiki/File:Graphometer-MHS_144-P7220122-gradient.jpg">графометр MHS 144</a>, Музей історії науки в Женеві. Фото Rama, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/fr/">CC BY-SA 3.0 FR</a>, зменшено роздільність. <a href="#r2">До тексту</a></li>
+<li id="s3">NASA, <a href="https://science.nasa.gov/jupiter/jupiter-moons/io/facts/">спостереження Галілея</a>. Рис. 4.10 — <a href="https://commons.wikimedia.org/wiki/File:Galileo_galilei,_telescopi_del_1609-10_ca..JPG">телескопи з Музею Галілея</a>, Флоренція. Фото Sailko, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="#r3">До тексту</a></li>
+<li id="s4">Університет Сент-Ендрюса, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Napier/">Джон Непер</a>. <a href="#r4">До тексту</a></li>
+<li id="s5">Віллеброрд Снелліус, <a href="https://doi.org/10.3931/e-rara-2205"><i>Eratosthenes Batavus</i></a>, Лейден, 1617. Цифрова копія ETH-Bibliothek Zürich, Rar 4426, e-rara, суспільне надбання. Рис. 4.3а й 4.3б — <a href="https://www.e-rara.ch/zut/content/zoom/737207">с. 157</a> і <a href="https://www.e-rara.ch/zut/content/zoom/737218">с. 168</a>. <a href="https://adcs.home.xs4all.nl/snellius/erat.bat-v.html#157">Польові вимірювання</a>, <a href="https://adcs.home.xs4all.nl/snellius/erat.bat-v.html#169">трикутники мережі</a>, <a href="https://adcs.home.xs4all.nl/snellius/erat.bat-v.html#196">орієнтування та розрахунок довжини градуса</a>, с. 196–198. На рис. 4.4 відтворено геометричний принцип. Поворот аркуша — навчальна ілюстрація. Кут округлено до мінути. <a href="#r5">До тексту</a></li>
+<li id="s6"><a href="https://galileo.library.rice.edu/Catalog/NewFiles/snel.html">Снелліус та його праці</a>, Університет Райса. Про публікацію <i>Tiphys Batavus</i> див. також <a href="#s1">джерело 1</a>. <a href="#r6">До тексту</a></li>
+<li id="s7">Університет Сент-Ендрюса, <a href="https://mathshistory.st-andrews.ac.uk/DSB/Fermat.pdf#page=2">П’єр Ферма</a>, <a href="https://mathshistory.st-andrews.ac.uk/Extras/Descartes_La_Geometrie/">«Геометрія» Декарта</a> й <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/v/">історія слова «вектор»</a>. <a href="#r7">До тексту</a></li>
+<li id="s8">Рис. 4.8 — Ґійом Левассер де Боплан, <a href="https://www.loc.gov/item/80692351/"><i>Delineatio generalis Camporum Desertorum vulgo Ukraina</i></a>. Ґданськ, 1648. Бібліотека Конгресу США, відділ географії й карт, g7100.ct000383. Позначки накладено на цифрову копію. У збільшеному вигляді показано чистий скан. <a href="#r8">До тексту</a></li>
+<li id="s9">Університет Британської Колумбії, <a href="https://personal.math.ubc.ca/~israel/m103/mercator/mercator.html">історія обчислення проєкції Меркатора</a>. <a href="https://proj.org/en/stable/operations/projections/merc.html">Формули сферичного Меркатора</a>, PROJ. <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/r/">Історія назви радіана</a>. <a href="#r9">До тексту</a></li>
+<li id="s10">Університет Сент-Ендрюса, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cassini/">Кассіні та супутники Юпітера</a>, <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Longitude1/">визначення довготи на суші й у морі</a>. Для числового прикладу обидва місцеві часи віднесено до однієї доби й однакового способу відліку. Рис. 4.11 — <a href="https://www.sunflower-astronomy.com/Animations.html#jupiter_0802009">David Kolb, Sunflower Astronomy. Jupiter, August 2, 2009</a>. Шість кадрів із <a href="https://www.sunflower-astronomy.com/Animations/Jupiter_08022009.mp4">телескопічної зйомки</a> (Meade LXD55 SCT, 8 дюймів). © David Kolb. У посібнику збільшено фрагмент і змінено темп відтворення для зіставлення зі схемою. <a href="https://occultations.org.nz/jovian/jovphen.htm">Затемнення та покриття супутників Юпітера</a>. <a href="#r10">До тексту</a></li>
+<li id="s11"><a href="https://mathshistory.st-andrews.ac.uk/DSB/Picard_Jean.pdf">Жан Пікар і вимірювання меридіана</a>. <a href="https://promenade.imcce.fr/fr/pages2/286.html">Історія Паризької обсерваторії</a>. <a href="https://dvlf.uchicago.edu/mot/toise">Паризький туаз</a> у словнику Чиказького університету. <a href="#r11">До тексту</a></li>
+<li id="s12">Університет Сент-Ендрюса, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Richer/">Жан Ріше й спостереження секундного маятника</a>. <a href="#r12">До тексту</a></li></ol>
+<p>Землеміри біля Лейдена та пункти А, Б, В і Г — навчальна реконструкція. Числа на схемах, журнальні записи та обидва кроки поділу на смуги підібрано для пояснення методів. Усі розрахунки подано в сучасному записі. Панораму на початку розділу створено за допомогою ШІ. Схеми та анімації розроблено для посібника.</p>
+<a class="up" href="#top">↑ На початок розділу</a></div></footer>
+<dialog id="zoom" aria-labelledby="scan-title"><form method="dialog"><span id="scan-title"></span><button aria-label="Закрити">×</button></form><div class="scroll"><img alt=""></div></dialog>
+
+<script>
+{
+const ink='#123352',teal='#007773',blue='#1268a5',gold='#bc5b07',light='#82b4c1',white='#fff',pale='#b9e0e1'
+const rad=Math.PI/180,cos=d=>Math.cos(d*rad),sin=d=>Math.sin(d*rad)
+const pos=([x,y],r,d)=>[x+r*cos(d),y+r*sin(d)]
+const points=pts=>pts.map(p=>p.map(z=>+z.toFixed(2)).join(',')).join(' ')
+const path=(pts,c=ink,w=2,dash='',fill='none')=>'<polyline points="'+points(pts)+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+(dash||'none')+'"/>'
+const poly=(pts,c)=>path([...pts,pts[0]],'none',0,'',c)
+const dot=([x,y],r=4,c=ink,b='none',w=1.6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'"/>'
+const text=(x,y,s,c=ink,z=17,a='middle',w=550)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="'+z+'" font-weight="'+w+'">'+s+'</text>'
+const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
+const arc=(o,r,a,b,c=ink,w=2)=>path(seq(55,t=>pos(o,r,a+(b-a)*t)),c,w)
+const arrow=(a,b,c=ink,w=2.3)=>{let angle=Math.atan2(b[1]-a[1],b[0]-a[0])/rad;return path([a,b],c,w)+poly([b,pos(b,12,angle+159),pos(b,12,angle+201)],c)}
+const svg=(x,y,label,s)=>'<svg role="img" aria-label="'+label+'" viewBox="0 0 '+x+' '+y+'">'+s+'</svg>'
+const fmt=(x,n=0)=>(+x.toFixed(n)||0).toFixed(n).replace('.',',').replace('-','−')
+const mix=(a,b,t)=>a+(b-a)*t,lerp=([x,y],[X,Y],t)=>[mix(x,X,t),mix(y,Y,t)]
+const clip=t=>Math.max(0,Math.min(1,t)),ease=t=>clip(t)**2*(3-2*clip(t)),phase=(t,start,end)=>ease((t-start)/(end-start))
+const group=(s,opacity=1,attr='')=>'<g opacity="'+opacity+'" '+attr+'>'+s+'</g>'
+const at=(x,y,s)=>group(s,1,'transform="translate('+x+' '+y+')"')
+const round=(x,y,w,h,c,r=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+const title=(x,y,t,c=ink,z=18)=>text(x,y,t,c,z,'middle',650)
+const paint=(o,t,dx,dy,c=ink)=>dot(o,5,c,white,1.5)+title(o[0]+dx,o[1]+dy,t,c)
+const amber='#98510b',steel='#517585',mist='#d7eaed',sand='#f3cf83'
+function dial(t){
+ const b=[144,219],v=[344,69],a=[344,219],d=-36.86989765*t
+ let s=title(180,27,'Вигляд згори')+path([a,b,v],steel,1.6,'5 4')
+ s+=group(poly([b,...seq(90,u=>pos(b,109,-180*u))],sand),.68)+arc(b,109,-180,0,amber,2)+arc(b,90,-180,0,amber,1)
+ for(let i=0;i<=180;i+=2)s+=path([pos(b,109,-i),pos(b,i%10?104:96,-i)],amber,i%10?.8:1.45)
+ for(let i=30;i<180;i+=30){let p=pos(b,78,-i);s+=text(p[0],p[1]+4,i+'°',ink,13)}
+ s+=path([[25,219],[263,219]],ink,5)+path([[263,219],a],ink,2)
+ s+=arc(b,147,d,0,gold,3)+path([pos(b,112,d+180),pos(b,112,d)],teal,7)+path([pos(b,112,d),pos(b,200/cos(d),d)],teal,2.6)
+ for(let sign of [1,-1])s+=dot(pos(b,102*sign,d),5,white,teal,2.3)
+ s+=dot(b,6,ink,white)+paint(a,'А',0,25)+paint(v,'В',-2,-14,teal)+title(144,247,'Б')
+ return s+title(180,286,'Відлік  '+fmt(-d,2)+'°',teal,22)+text(180,311,t<.001?'Візир на пункт А':t>.999?'Візир на вежу В':'Поворот візира',ink,16)
+}
+function tower(p){
+ return at(...p,poly([[-7,-1],[-7,-19],[7,-19],[7,-1]],'#ffe9bc')+path([[-7,-2],[-7,-19],[7,-19],[7,-2]],ink,1.6)+poly([[-10,-19],[0,-37],[10,-19]],ink)+round(-2,-16,4,7,ink))
+}
+function chain(t){
+ const b=[64,266],a=[304,266],v=[304,86],g=[94,56]
+ const u=phase(t,.04,.22),c=phase(t,.27,.42),l=phase(t,.51,.69),h=phase(t,.63,.81)
+ let s='<path d="M-10 139 C82 110 127 193 186 171 S290 118 390 155" stroke="#b5dce7" stroke-width="40" fill="none"/><path d="M-10 144 C82 115 127 198 186 176 S290 123 390 160" stroke="#91c6d8" stroke-width="1.2" fill="none"/>'
+ s+=group(poly([b,v,a],'#a2daca'),.31)+group(poly([b,v,g],'#ffce73'),h*.36)
+ s+=path([a,v],steel,1.6,'5 4')+path([b,a],ink,3)+title(184,291,'400 м')+path([b,v],blue,1.5,'4 4')
+ s+=path([b,lerp(b,v,u)],blue,3.7)+path([a,lerp(a,v,u)],teal,2.7)
+ s+=path([[288,266],[288,250],[304,250]],teal,2)+arc(b,49,-36.87,0,blue)+text(145,248,'36,87°',blue,15)+text(272,240,'90°',teal,15)
+ s+=group(group(round(-32,-13,64,22,'#eaf5f8',4)+title(0,4,'500 м',blue,16),1,'transform="translate(184 174) rotate(-36.87)"'),c)
+ s+=group(path([b,g,v],steel,1.4,'5 5'),c)
+ s+=path([b,lerp(b,g,l)],gold,3)+path([v,lerp(v,g,h)],gold,3)
+ s+=group(arc(b,45,-81.87,-36.87,gold)+text(104,209,'45°',amber,16),l)+group(arc(v,45,143.13,188.13,gold)+text(238,106,'45°',amber,16),h)
+ return s+tower(v)+tower(g)+paint(b,'Б',-16,14)+paint(a,'А',16,14)+paint(v,'В',18,5)+paint(g,'Г',-18,4)+title(189,322,t<.26?'Від базису АБ до вежі В':t<.5?'БВ — спільна сторона':t<.82?'Напрямки з Б і В':'Визначено вежу Г',t<.5?blue:amber,17)
+}
+function localNet(t){
+ const i=[28,110],m=[350,110],a=[206,179],e=[206,42],left=[162,110],right=[242,110]
+ const f=phase(t,.11,.35),h=phase(t,.39,.53),j=phase(t,.54,.72),k=phase(t,.73,.87)
+ const s=group(path([i,e,m,a,i],light,1.5,'5 4')+path([e,a],light,1.5,'4 4'),.85)+
+ group(poly([left,e,right,a],pale)+path([left,e,right,a,left],teal,2.1),f)+
+ group(path([e,a],teal,3.1),h)+group(path([a,i,e,m,a],blue,2.2),j)+
+ group(path([i,m],blue,3.2),k)+group(path([left,right],gold,4),1-.24*k)+
+ paint(i,'i',-10,-10)+paint(m,'m',12,-10)+paint(e,'e',0,-12,teal)+paint(a,'a',0,20,teal)+
+ paint(left,'t',-12,-9,gold)+paint(right,'c',11,-9,gold)+text(16,157,'Лейден',ink,15,'start')+text(363,171,'Зутервауде',ink,15,'end')
+ return s+title(189,229,t<.18?'tc  ·  виміряли в полі':t<.56?'ae  ·  обчислили й перевірили':'im  ·  відстань між вежами',t<.18?amber:t<.56?teal:blue,17)
+}
+const towns={Y:[194,34],E:[140,207],S:[185.713,253],Q:[100,430],A:[100,231],F:[139,287],R:[175,326],U:[279,228],O:[229,118],I:[169,125],T:[118,370],V:[202,398],L:[295,319]}
+const faces=['EAS','ESF','ESR','ESU','EIO','IOY','EOY','ERU','RUL','RTF','RTV','TVQ','RVQ']
+const edges=(items,clr,width)=>items.map(s=>path([...s,s[0]].map(c=>towns[c]),clr,width)).join('')
+const tag=(x,y,s,c=ink,z=16)=>'<text x="'+x+'" y="'+y+'" font-weight="600" font-size="'+z+'" text-anchor="middle" fill="'+c+'" stroke="#eaf5f8" stroke-width="4" paint-order="stroke">'+s+'</text>'
+function region(t){
+ const {Y,E,S,Q,A}=towns
+ let s=group(edges(faces,light,1.1),.56)
+ const first=phase(t,.08,.21),second=phase(t,.24,.36),rest=phase(t,.4,.68)
+ s+=group(poly([E,A,S],'#f6e1ac')+edges(['EAS'],amber,2.4),first)
+ s+=group(poly([E,S,towns.F],pale)+edges(['ESF','ESR'],teal,2),second)
+ s+=group(edges(faces.slice(3),blue,1.65),rest)
+ s+=path([E,A],gold,3.4)+group(path([E,S],teal,3.6),first)+group(path([Y,Q],gold,3.4,'7 5'),phase(t,.72,.82))
+ for(const [key,p] of Object.entries(towns))s+=dot(p,key==='Y'||key==='Q'?5.8:4.5,key==='Y'||key==='Q'?gold:ink,white)
+ return s+tag(251,34,'Y  Алкмар')+tag(84,202,'Лейден  E')+tag(53,238,'Гаага  A')+tag(224,280,'S  Гауда')+tag(73,290,'Роттердам')+tag(231,345,'Дордрехт')+tag(192,436,'Q  Берген-оп-Зом')+
+ tag(286,116,'Амстердам',steel,14)+tag(312,220,'Утрехт',steel,14)+tag(232,404,'Бреда',steel,14)
+}
+function align(t){
+ const a=-32*(1-phase(t,.14,.55)),r=phase(t,.62,.79),o=[144,185],scale=.84
+ const xy=p=>[o[0]+scale*((p[0]-140)*cos(a)-(p[1]-207)*sin(a)),o[1]+scale*((p[0]-140)*sin(a)+(p[1]-207)*cos(a))]
+ const y=xy(towns.Y),q=xy(towns.Q),s=xy(towns.S),psi=[y[0],q[1]]
+ let z=group(edges(faces,light,1.65)+Object.values(towns).map(p=>dot(p,4,steel)).join(''),.9-.74*r,'transform="translate(144 185) rotate('+a+') scale(.84) translate(-140 -207)"')
+ z+=group(arrow([144,426],[144,17],ink,1.8)+tag(123,24,'Пн')+tag(121,426,'Пд')+
+ path([o,pos(o,155,45.18)],gold,2.5,'5 4')+arc(o,87,45.18,90,gold,2.5)+tag(264,318,'44°49′',amber,18)+path([[202,262],[232,306]],gold,1.35),1-r)
+ z+=path([y,q],blue,2.8)+dot(y,5.5,blue,white)+dot(q,5.5,blue,white)
+ z+=group(path([o,s],teal,3.6)+dot(o,6,ink,white)+dot(s,5.5,teal,white)+tag(90,182,'Лейден')+tag(s[0]+45,s[1]+1,'Гауда',teal),1-.87*r)
+ z+=group(path([q,psi],teal,2,'5 4')+path([y,psi],teal,3.5)+path([[psi[0]-13,psi[1]],[psi[0]-13,psi[1]-13],[psi[0],psi[1]-13]],teal)+dot(psi,5,teal,white)+tag(psi[0]+16,psi[1]+6,'ψ',teal,21)+tag(269,147,'Уздовж',teal,17)+tag(269,169,'меридіана',teal,17)+path([[197,155],[219,155]],teal,1.5)+tag(67,267,'Між',blue,17)+tag(67,289,'містами',blue,17)+path([[110,276],[125,276]],blue,1.6),r)
+ return z+tag(Math.max(203,y[0]+58),y[1]+3,'Y  Алкмар',blue)+tag(q[0],q[1]+25,'Q  Берген-оп-Зом',blue)+title(182,463,t<.14?'Лейден закріплено':t<.55?'Орієнтуємо мережу':t<.69?'Напрямок на Гауду збігся':'Відстань між паралелями',teal,18)
+}
+function anglePlan(){
+ let b=[59,268],v=[307,82],bad=[245,20],a=[307,268]
+ return arrow(b,[59,15])+arrow(b,[365,268])+title(31,25,'Пн')+title(351,291,'Сх')+
+ path([b,bad],gold,2,'5 5')+path([bad,[245,82],v],gold,1.5,'3 3')+path([a,v,[59,82]],teal,1.6,'5 4')+
+ path([[295,268],[295,256],[307,256]],teal,2)+
+ arc(b,54,-36.87,0,blue,2.8)+arc(b,65,-90,-36.87,teal,2.8)+arrow(b,v,blue,3.5)+
+ text(160,246,'36,87°',blue,17)+text(94,177,'53,13°',teal,17)+text(182,292,'400 м')+text(341,181,'300 м',teal,16)+
+ paint(v,'В',16,3,blue)+paint(a,'А',2,25)+paint(b,'Б',-14,20)+dot(bad,5,gold)+text(229,26,'(300, 400)',amber,16,'end')+text(312,59,'(400, 300)',blue,16)
+}
+function frame(t){
+ const b=[143,198],p=[301,79.5],d=36.86989765*phase(t,.61,.84),u=phase(t,.05,.21)-phase(t,.38,.54)
+ const o=pos(pos(b,-79*u,-d),-39.5*u,-90-d),dx=500*cos(36.86989765-d),dy=500*sin(36.86989765-d)
+ const bx=200*u,by=100*u,foot=pos(b,dx*.395,-d)
+ let s=''
+ const xs=pos(o,Math.min((350-o[0])/cos(d),(o[1]-26)/sin(d)),-d),ys=pos(o,Math.min((o[0]-21)/sin(d),(o[1]-31)/cos(d)),-90-d)
+ s+=arrow(o,xs)+arrow(o,ys)+title(xs[0]+8,xs[1]+14,'x')+title(ys[0]-9,ys[1]-4,'y')+dot(o,4)+text(o[0]-7,o[1]+20,'0')
+ s+=path([b,foot,p],teal,2.7,'6 4')+arrow(b,p,blue,3.8)+paint(b,'Б',-22,-3)+paint(p,'В',-5,-15)+group(title(0,0,'500 м',blue),1,'transform="translate(201 132) rotate(-36.87)"')
+ s+=title(99,296,'Б ('+fmt(bx)+', '+fmt(by)+')',ink,18)+title(276,296,'В ('+fmt(bx+dx)+', '+fmt(by+dy)+')',ink,18)+title(99,324,'Δx = '+fmt(dx)+' м',teal,17)+title(276,324,'Δy = '+fmt(dy)+' м',teal,17)
+ return s+text(190,352,d<.01?(u<.01?'Початок у пункті Б':t>.38?'Повернення початку в Б':'Перенесення початку'):'Поворот осей на '+fmt(d,2)+'°',steel,16)
+}
+function tip(d){
+ const o=[190,178],v=pos(o,144,-d),a=[v[0],178],u=500*cos(d),w=500*sin(d)
+ let s=''
+ for(let i=-4;i<=4;i++)s+=path([[190+i*28.8,46],[190+i*28.8,310]],mist,1)+path([[45,178+i*28.8],[335,178+i*28.8]],mist,1)
+ s+=arrow([22,178],[358,178])+arrow([190,329],[190,15])+title(366,198,'x')+title(212,22,'y')+dot(o,143.8,'none',light,1.25)
+ s+=path([o,a,v],teal,2.5,'5 4')+arc(o,39,0,-d,gold,2.8)+arrow(o,v,blue,3.8)+dot(o,4.5)+title(173,201,'Б')
+ s+=group(dot(v,20,'#087d8633')+dot(v,8,teal,white,2),1,'class="handle"')
+ return s+title(99,358,'Δx = '+(u>.5?'+':'')+fmt(u)+' м',teal,18)+title(276,358,'Δy = '+(w>.5?'+':'')+fmt(w)+' м',teal,18)
+}
+function mapLabels(angle){
+ const pts=[[.509,.671,'Київ',-4,38],[.508,.082,'Чорне море',-4,38],[.026,.505,'49°',60,0],[.026,.645,'50°',60,0]]
+ let s=''
+ for(let [x,y,word,dx,dy] of pts){
+  let r=angle?1:0;x=600*(r?1-x:x);y=466.55*(r?1-y:y)
+  if(r)dx*=-1
+  if(r&&word==='Чорне море')dy=-34
+  let w=word.length*11.3+25
+  s+=path([[x,y],[x+dx,y+dy]],white,5)+path([[x,y],[x+dx,y+dy]],ink,2)
+  s+=dot([x,y],7,'none',white,5)+dot([x,y],7,'none',teal,3)+round(x+dx-w/2,y+dy-16,w,32,ink,5)+title(x+dx,y+dy+7,word,white,21)
+ }
+ return s
+}
+const steps=[10,5,2.5,2,1]
+function strips(i){
+ let step=steps[i],n=60/step,sum=0,s='',base=292,k=184,exact=Math.log(2+Math.sqrt(3))
+ for(let j=0;j<n;j++){
+  let h=step*rad/cos((j+.5)*step)
+  const color=j%2?'#9fd4d3':'#ceebea'
+  s+=round(54,base-k*step*rad*(j+1),80,k*step*rad,color,0)+round(239,base-k*(sum+h),80,k*h,color,0)
+  if(j%Math.max(1,10/step)===0)s+=path([[134,base-k*j*step*rad],[239,base-k*sum]],light,1.2,'4 4')
+  sum+=h
+ }
+ for(let j=0;j<=60;j+=10)s+=text(46,base-k*j*rad+5,j+'°',ink,15,'end')
+ s+=title(94,26,'На кулі')+title(279,26,'На карті')+path([[54,base-k*60*rad],[134,base-k*60*rad],[239,base-k*sum],[319,base-k*sum]],teal,2)
+ s+=path([[54,base],[319,base]],ink,1.7)+path([[230,base-k*exact],[330,base-k*exact]],gold,2,'5 3')
+ s+=text(94,317,'1,047198 R',ink,17)+title(279,317,fmt(sum,6)+' R',teal,17)
+ s+=text(187,348,'За формулою  1,316958 R',amber,17)+text(187,374,'Різниця  '+fmt(exact-sum,6)+' R',ink,16)
+ return s
+}
+// One time parameter for the diagram and the eyepiece. The orbit in
+// the diagram is compressed. The entry point is the edge of the shadow.
+function ioState(t){
+ const edge=-Math.asin(50/151)/rad
+ const angle=edge+41*(t-.54),station=pos([146,153],151,angle)
+ const u=Math.max(-1,Math.min(1,(station[1]-103)/7))
+ // Illuminated area of a circular disk crossing a straight shadow edge.
+ const light=(Math.acos(u)-u*Math.sqrt(1-u*u))/Math.PI
+ return {station,light}
+}
+function eclipse(t){
+ const {station,light}=ioState(t),gone=scopeFrame(t)>=3
+ let s=title(186,25,'Затемнення Іо · вигляд згори',white,17)
+ s+=poly([[146,103],[372,103],[372,203],[146,203]],'#071b31')+path([[151,103],[370,103]],'#6a8aa6',1.4,'4 5')
+ s+=text(333,180,'Тінь','#accaeb',15)+path(seq(48,f=>pos([146,153],151,-45+57*f)),'#6484a3',1.4,'3 5')
+ for(let i=0;i<4;i++)s+=arrow([10,108+i*28],[87,108+i*28],'#ffd06c',1.7)
+ s+='<defs><clipPath id="planet"><circle cx="146" cy="153" r="50"/></clipPath></defs>'+dot([146,153],50,'#f4d9a3')+group([[-32,7],[-16,11],[10,14],[32,6]].map(([a,w])=>path([[90,153+a],[202,153+a]],'#ba7652',w)).join('')+round(146,100,55,106,'#162b46d9'),1,'clip-path="url(#planet)"')
+ s+=group(dot(station,11,'#ffdb7833')+dot(station,5.5,'#ffe59a'),light)
+ s+=text(69,231,'Світло Сонця','#ffdc8e',15)+title(266,231,gone?'Іо зник':light<.99?'Іо згасає':'Супутник Іо','#85e4d9',16)
+ s+=path([[16,249],[356,249]],'#56789a',1.2)
+ for(let i of [0,1])s+=text(92+184*i,279,i?'Друге місто':'Перше місто',white,16)+title(92+184*i,311,!gone?'—':i?'21 год 20 хв':'21 год 12 хв','#ffda82',19)
+ return s
+}
+// Actual camera frames, in chronological order. Both views use the same clock.
+function scopeFrame(t){
+ return [0.27,0.53,0.605,0.75,0.88].filter(c=>t>=c).length
+}
+function ioScope(){
+ return title(186,25,'У телескопі · 2 серпня 2009 р.',white,17)+`
+ <defs>
+  <clipPath id="ioField"><rect y="42" width="372" height="286"/></clipPath>
+  <clipPath id="ioInset"><circle cx="313" cy="258" r="35"/></clipPath>
+  <image id="ioStrip" width="600" height="2640" href="data:image/webp;base64,@ioStrip"/>
+ </defs>
+ <g clip-path="url(#ioField)">
+  <g transform="translate(-60 24) scale(.72)"><use href="#ioStrip" class="ioFrame"/></g>
+ </g>
+ <g clip-path="url(#ioInset)">
+  <g transform="translate(313 258) scale(2.88) translate(-512 -198)"><use href="#ioStrip" class="ioFrame"/></g>
+ </g>
+ <circle cx="313" cy="258" r="35" stroke="#678597" stroke-width="1.2" fill="none"/>
+ <path d="M313 183V222" stroke="#678597" stroke-width="1.2" stroke-dasharray="3 4"/>
+ <path d="M308 143l4 6 4-6" fill="none" stroke="#85e4d9" stroke-width="1.8"/>
+ `+title(312,136,'Іо','#85e4d9',16)+text(313,314,'×4','#c6daea',15)
+}
+function north(t){
+ const pts=[[118,292],[205,192],[119,122],[205,132],[142,70]]
+ let s=arrow([47,292],[47,30])+title(47,20,'Пн')+path(pts,blue,3)
+ const rises=['+50','+35','−5','+31']
+ let total=0
+ for(let i=0;i<pts.length;i++){
+ const a=pts[i],b=pts[i+1]
+ s+=path([[47,a[1]],a],light,1.25,'4 4')+dot(a,4.5,blue,white)
+ if(!b)continue
+ const f=phase(t,i*.19,i*.19+.16),foot=[a[0],b[1]],col=i===2?gold:teal
+ s+=group(path([foot,b],col,1.6,'4 4')+arrow(a,foot,col,3),f)
+ let yy=i===2?100:(a[1]+b[1])/2+4,xx=i===2?106:i===3?256:i===1?256:82
+ if(i===2)s+=group(path([[109,105],[118,120]],gold,1.5),f)
+ s+=group(text(xx,yy,rises[i]+' км',col,16),f)
+ total+=[50,35,-5,31][i]*f
+ }
+ return s+title(81,297,'48°')+title(81,75,'49°')+title(188,338,'На північ  '+fmt(total)+' км',teal,19)
+}
+function pendulum(t){
+ let s=''
+ for(let i=0;i<2;i++){
+ let x=95+i*186,o=[x,73],a=90+25*Math.cos(t*Math.PI*2*(i?5:6)),end=pos(o,145,a)
+ s+=title(x,31,i?'Каєнна':'Париж')+text(x,54,i?'Слабше тяжіння':'Сильніше тяжіння',steel,15)+path([[x-32,73],[x+32,73]],ink,4)+path([o,[x,224]],light,1.3,'4 4')+arc(o,145,65,115,light,1.3)+path([o,end],ink,2.3)+dot(o,4)+dot(end,11,i?gold:teal,white,1.4)
+ }
+ return s+title(188,260,'Однакова довжина маятників',ink,16)
+}
+
+const get=id=>document.getElementById(id)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const tasks=new Map()
+let current=0
+const watch=new IntersectionObserver(entries=>{
+ for(const e of entries) tasks.get(e.target).visible=e.isIntersecting
+ schedule()
+})
+function schedule(){
+ if(!current&&!document.hidden&&!reduced.matches&&[...tasks.values()].some(t=>t.visible))current=requestAnimationFrame(tick)
+}
+let last=0
+function tick(now){
+ current=0
+ if(now-last>30){
+  const dt=Math.min(60,now-last)
+  last=now
+  for(const task of tasks.values()){
+   if(!task.visible||task.held||now<task.wait||reduced.matches)continue
+   task.t=(task.t+dt/task.ms)%1
+   task.draw(task.t)
+  }
+ }
+ schedule()
+}
+function run(id,ms,draw){
+ const node=get(id),task={t:0,ms,visible:false,held:false,wait:0,draw}
+ tasks.set(node,task)
+ watch.observe(node)
+ return task
+}
+let lastFrame=0
+run('fig11',7100,t=>{
+ get('eclipse').innerHTML=eclipse(t)
+ const frame=scopeFrame(t)
+ if(frame===lastFrame)return
+ for(const copy of get('ioScope').querySelectorAll('.ioFrame'))copy.setAttribute('y',-440*frame)
+ lastFrame=frame
+})
+for(const [id,ms,fn] of [['dial',6800,t=>dial(phase(t,.18,.6))],['chain',11000,chain],['localNet',9700,localNet],['region',10300,region],['align',12700,align],['frame',13600,frame],['north',8700,north],['pendulum',10600,pendulum]]){
+ run(id,ms,t=>get(id).innerHTML=fn(t))
+}
+function setValue(input,val,s){
+ input.value=val;input.nextElementSibling.textContent=s;input.setAttribute('aria-valuetext',s)
+}
+function manual(task,input,render){
+ const delay=()=>{task.held=false;task.wait=performance.now()+6500}
+ input.addEventListener('pointerdown',e=>{task.held=true;input.setPointerCapture(e.pointerId)})
+ for(const event of ['lostpointercapture','pointercancel','pointerup','blur'])input.addEventListener(event,delay)
+ input.addEventListener('input',()=>{render(+input.value);task.wait=performance.now()+6500})
+ return delay
+}
+const point=get('tip'),angle=get('angle')
+function turn(d){
+ point.innerHTML=tip(d)
+ setValue(angle,d,fmt(d,2)+'°')
+}
+const vector=run('tip',12500,t=>turn(36.87+106.26*(phase(t,.16,.45)-phase(t,.66,.95))))
+let from=0,startAt=0
+const turnAuto=vector.draw
+vector.draw=t=>{
+ if(startAt){
+  const u=phase(performance.now(),startAt,startAt+1650)
+  turn(from+(36.87-from)*u)
+  vector.t=0
+  if(u===1)startAt=0
+ }else turnAuto(t)
+}
+function dragAngle(d){from=d;startAt=performance.now()+6500;turn(d)}
+const release=manual(vector,angle,dragAngle)
+angle.addEventListener('keydown',e=>{
+ const sign={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key]
+ if(!sign||e.shiftKey)return
+ e.preventDefault();dragAngle(Math.max(0,Math.min(360,+angle.value+sign)));release()
+})
+let pointer=null
+function aim(e){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(point.getScreenCTM().inverse())
+ if(Math.hypot(p.x-190,p.y-178)>8)dragAngle((Math.atan2(178-p.y,p.x-190)/rad+360)%360)
+}
+point.addEventListener('pointerdown',e=>{
+ if(pointer!==null||e.button!==0)return
+ pointer=e.pointerId;point.setPointerCapture(pointer);vector.held=true;point.classList.add('drag');aim(e)
+})
+point.addEventListener('pointermove',e=>{if(pointer===e.pointerId)aim(e)})
+point.addEventListener('lostpointercapture',e=>{
+ if(pointer!==e.pointerId)return
+ pointer=null;point.classList.remove('drag');release();startAt=vector.wait
+})
+const step=get('step')
+let prev=-1
+function bars(i){
+ if(prev===i)return
+ get('strips').innerHTML=strips(4-i)
+ setValue(step,i,String(steps[4-i]).replace('.',',')+'°');prev=i
+}
+const bands=run('strips',16000,t=>bars([4,3,2,1,0,0,1,2,3,4][Math.floor(t*10)]))
+manual(bands,step,i=>{bands.t=(4-i)/10;bars(i)})
+for(const event of ['visibilitychange','pageshow'])document.addEventListener(event,schedule)
+reduced.addEventListener('change',schedule)
+let rotated=false,marks=true
+const map=document.querySelector('#fig8 img')
+get('rotate').onclick=()=>{
+ rotated=!rotated;get('rotate').setAttribute('aria-pressed',rotated)
+ map.style.transform=rotated?'rotate(180deg)':'none'
+ get('labels').innerHTML=mapLabels(rotated)
+}
+get('marks').onclick=()=>{
+ marks=!marks;get('marks').setAttribute('aria-pressed',marks)
+ get('labels').style.display=marks?'':'none'
+}
+const zoom=get('zoom'),img=zoom.querySelector('img'),box=zoom.querySelector('.scroll')
+for(const b of document.querySelectorAll('.map-scan'))b.onclick=e=>{
+ const src=b.querySelector('img'),rect=src.getBoundingClientRect()
+ get('scan-title').textContent=img.alt=src.alt
+ img.style.setProperty('--width',src.naturalWidth+'px')
+ img.style.transform=src.style.transform;img.src=src.src
+ zoom.showModal()
+ const x=e.detail?(e.clientX-rect.left)/rect.width:.5,y=e.detail?(e.clientY-rect.top)/rect.height:.5
+ img.decode().then(()=>{
+ if(!zoom.open)return
+ box.scrollLeft=img.width*(b.closest('#fig3')?(x+.03)/1.19:x)-box.clientWidth/2;box.scrollTop=img.height*(b.closest('#fig3') ? .242+.22*y:y)-box.clientHeight/2
+ }).catch(()=>{})
+}
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+
+}
+const cover=document.querySelector('.hero')
+cover.style.setProperty('--sky','url("'+cover.querySelector('img').src+'")')
+
+const menu=document.getElementById('menu'), size=document.getElementById('size'), bar=document.querySelector('.progress');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('nav a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+const track=(()=>{
+ const label=document.querySelector('.period-label')
+ const periods=[...document.querySelectorAll('[data-period]')]
+ const marks=[...document.querySelectorAll('.milestone')]
+ const header=document.querySelector('header')
+ const rail=document.querySelector('.reading-track')
+ let stops=[],range=1,frame,inspected,timer
+ const read=()=>{
+  const y=Math.max(0,scrollY)
+  const fraction=Math.min(1,y/range)
+  bar.style.transform='scaleX('+fraction+')'
+  let index=0
+  while(index+1<stops.length&&stops[index+1]<=y)index++
+  const date=periods[index].dataset.period
+  if(label.textContent!==date)label.textContent=date
+  for(const link of marks){
+   const at=link.periodIndex
+   link.classList.toggle('passed',index>=at)
+   link.classList.toggle('current',index>=at&&y<stops[at]+Math.min(innerHeight*.55,450))
+  }
+ }
+ const measure=()=>{
+  frame=0
+  const h=header.getBoundingClientRect().height
+  // Use the same reading position for date changes, icons and progress.
+  const line=h+Math.max(76,Math.min((innerHeight-h)*.27,132))
+  range=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+  stops=periods.map(p=>Math.max(0,p.getBoundingClientRect().top+scrollY-line))
+  const w=rail.clientWidth,tipWidth=Math.min(265,w-24)
+  for(const link of marks){
+   link.periodIndex=periods.indexOf(document.getElementById(link.hash.slice(1)))
+   const x=Math.max(23,Math.min(w-23,w*stops[link.periodIndex]/range))
+   const tipLeft=Math.max(12,Math.min(w-12-tipWidth,x-tipWidth/2))
+   link.style.setProperty('--at',x+'px')
+   link.style.setProperty('--tip',22+tipLeft-x+'px')
+  }
+  read()
+ }
+ const layout=()=>{if(!frame)frame=requestAnimationFrame(measure)}
+ function closeTip(){
+  clearTimeout(timer)
+  timer=null
+  inspected?.classList.remove('inspect')
+  inspected=null
+ }
+ function showTip(link){
+  closeTip()
+  inspected=link
+  link.classList.add('inspect')
+ }
+ for(const link of marks){
+  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTip(link)})
+  link.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closeTip()})
+  link.addEventListener('focus',()=>showTip(link))
+  link.addEventListener('blur',()=>{if(inspected===link&&!timer)closeTip()})
+  link.addEventListener('click',e=>{
+   menu.open=false
+   if(e.detail&&matchMedia('(hover: none)').matches){
+    showTip(link)
+    timer=setTimeout(closeTip,2200)
+   }else closeTip()
+  })
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()})
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.milestone'))closeTip()})
+ addEventListener('scroll',read,{passive:true})
+ addEventListener('resize',layout)
+ addEventListener('pageshow',layout)
+ addEventListener('hashchange',layout)
+ const observer=new ResizeObserver(layout)
+ for(const node of [document.body,header,rail,document.querySelector('main'),...periods])observer.observe(node)
+ document.fonts.ready.then(layout)
+ measure()
+ return layout
+})()
+
+size.onclick=()=>{
+ const near=[...document.querySelectorAll('article>p, section>p, .with-art, aside.history-note, figure, h2,h3')].find(el=>el.getBoundingClientRect().bottom>80);
+ const y=near?.getBoundingClientRect().top;
+ const large=document.body.classList.toggle('large');
+ size.setAttribute('aria-pressed',large);
+ size.title=large?'Звичайний розмір тексту':'Збільшити текст';
+ if(near&&scrollY>document.querySelector('.hero').offsetHeight)scrollBy(0,near.getBoundingClientRect().top-y);
+ track()
+};
+</script>
+<dialog id="portrait-view" aria-labelledby="portrait-name"><form method="dialog"><strong id="portrait-name"></strong><button aria-label="Закрити">×</button></form><img alt=""><div class="portrait-credit"></div></dialog><script>(()=>{
+ const dialog=document.getElementById('portrait-view'),photo=dialog.querySelector('img')
+ for(const button of document.querySelectorAll('.likeness button')){
+  button.addEventListener('click',()=>{
+   const orig=button.querySelector('img')
+   document.getElementById('portrait-name').textContent=orig.alt
+   photo.alt=orig.alt
+   photo.src=orig.src
+   dialog.querySelector('.portrait-credit').innerHTML=button.nextElementSibling.innerHTML
+   dialog.showModal()
+  })
+ }
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return
+  const b=dialog.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ })
+})()
+</script></body>
+</html>

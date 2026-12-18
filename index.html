@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Системи координат для тих, хто ще не зорієнтувався</title>
+<meta name="description" content="Ілюстрований посібник про системи координат, трансформації та картографічні проєкції. Як людство навчилося вимірювати Землю.">
+<meta name="theme-color" content="#fcfdf9">
+<link rel="icon" href="globe.svg">
+<style>
+assets/042fe2cc0b933e328410.ttf-face{font-family:Source;src:url('assets/042fe2cc0b933e328410.ttf') format('truetype');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:Source,system-ui,sans-serif;color:#102e50;background:#fcfdf9}
+header{position:relative;isolation:isolate;background:#c6e6fc}
+header img{display:block;width:100%;height:auto}
+hgroup{position:absolute;top:10%;left:6%;margin:0}
+hgroup p{margin:0 0 1.3vw;display:flex;align-items:center;gap:.68em;font-size:1.45vw;font-weight:600;letter-spacing:-.02em}
+hgroup svg{width:1.8em;height:1.8em}
+h1{margin:0;font-size:4.35vw;font-weight:690;line-height:1.01;letter-spacing:-.042em}
+h1 span{display:block;font-weight:520}
+main{width:min(92%,66rem);margin:clamp(28px,4vw,64px) auto 5rem}
+h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.15;margin:0 0 .6em}
+ol{padding:0;list-style:none;margin:0;border-bottom:1px solid #c4d7da}
+a{color:inherit;text-decoration:none;display:grid;grid-template-columns:2.4em 1fr auto 1em;align-items:center;gap:1em;padding:1em .25em;font-size:clamp(18px,1.75vw,24px);border-top:1px solid #c4d7da}
+a:hover,a:focus-visible{background:#eaf5f8;color:#006a6d}
+a:focus-visible{outline:3px solid #006a6d}
+strong{font-weight:620;line-height:1.2;letter-spacing:-.019em}
+small{font-size:max(15px,.74em);color:#3f5c74}
+.number{font-weight:650;color:#007473;font-variant-numeric:tabular-nums}
+a svg{color:#006a6d;width:1em}
+@media(max-width:760px){
+hgroup{position:static;padding:7vw 5vw 0;background:linear-gradient(#f5fbfb,#c4e5f9)}
+hgroup p{font-size:clamp(13px,3.8vw,20px);margin-bottom:4vw}
+h1{font-size:8.3vw;line-height:1.04}
+header img{height:49vw;object-fit:cover;object-position:80% center;mask-image:linear-gradient(transparent,#000 17%)}
+main{width:90%}
+a{grid-template-columns:1.45em 1fr 1em;gap:.3em .65em;padding:1em 0}
+small{grid-area:2/2}
+a svg{grid-area:1/3/3/4}
+}
+</style>
+</head>
+<body>
+<header>
+<hgroup>
+<p><svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="rotate(23 20 20)"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8.7" ry="16"/><path d="M20 1V39 M4 20H36M7 11Q20 17 33 11M7 29Q20 23 33 29"/></g><circle cx="30" cy="9" r="4.3" fill="#f8b937" stroke="#fcfdf9"/></svg> Як людство навчилося вимірювати Землю</p>
+<h1>Системи координат<span>для тих, хто ще не<br>зорієнтувався</span></h1>
+</hgroup>
+<img src="assets/909c439526a53c6e7aba.webp" alt="" width="2021" height="778" fetchpriority="high">
+</header>
+<main id="chapters"><nav aria-labelledby="contents">
+<h2 id="contents">Зміст</h2>
+<ol><li><a href="rozdil-1/index.html"><span class="number">01</span><strong>Перші плани й вимірювання Землі</strong><small>Давнина — III ст. до н. е.</small><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11H20M12 3l8 8-8 8"/></svg></a></li>
+<li><a href="rozdil-2/index.html"><span class="number">02</span><strong>Два числа для точки на земній кулі</strong><small>III ст. до н. е. — II ст. н. е.</small><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11H20M12 3l8 8-8 8"/></svg></a></li>
+<li><a href="rozdil-3/index.html"><span class="number">03</span><strong>Мореплавство і карта Меркатора</strong><small>III–XVI ст.</small><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11H20M12 3l8 8-8 8"/></svg></a></li>
+<li><a href="rozdil-4/index.html"><span class="number">04</span><strong>Тріангуляція та прямокутні координати</strong><small>Початок XVII ст. — 1670-ті роки</small><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11H20M12 3l8 8-8 8"/></svg></a></li>
+<li><a href="rozdil-5/index.html"><span class="number">05</span><strong>Від кулі до еліпсоїда</strong><small>Кінець XVII ст. — 1760-ті роки</small><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11H20M12 3l8 8-8 8"/></svg></a></li></ol>
+</nav></main>
+</body>
+</html>
