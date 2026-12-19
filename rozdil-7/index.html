@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfdf9">
+<title>Як підвищити точність вимірювання Землі · Розділ 7 · Системи координат для тих, хто ще не зорієнтувався</title>
+<link rel="icon" href="../globe.svg">
+<style>
+@font-face{font-family:'Source Sans 3';src:url(../assets/042fe2cc0b933e328410.ttf) format("truetype");font-weight:200 900;font-display:swap}
+:root{overflow-anchor:none;--ink:#102e50;--sea:#006a6d;--page:#fcfdf9;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;--h:68px;--fs:clamp(19px,1.5vw,22px);scroll-padding-top:calc(var(--h) + 24px)}
+*{box-sizing:border-box}
+body{--measure:calc(var(--fs) * 51);margin:0;background:var(--page);color:var(--ink);font-family:var(--sans)}
+body.large{--fs:clamp(22px,1.85vw,26px)}
+::selection{background:#ffdf86;color:var(--ink)}
+a{color:var(--sea);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:#934b03}
+:focus-visible{outline:3px solid #bd6707;outline-offset:4px}
+.skip{position:fixed;left:1em;top:-5em;z-index:10;background:white;padding:.7em}
+.skip:focus{top:5px}
+header{height:var(--h);position:sticky;top:0;z-index:6;background:var(--page);box-shadow:0 1px #16345218}
+.bar,.brand,.controls,summary,.era{display:flex;align-items:center}
+.bar{height:100%;padding:0 5vw;justify-content:space-between;max-width:2000px;margin:auto}
+.brand{font:600 clamp(15px,1.4vw,21px)/1.25 var(--sans);gap:13px;text-decoration:none;color:var(--ink);letter-spacing:-.025em}
+.brand .small{display:none}
+.controls{gap:clamp(16px,2.4vw,34px)}
+summary,button{border:0;background:transparent;cursor:pointer;font:600 16px var(--sans);color:var(--ink);min-height:43px;list-style:none;padding:0}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;stroke:currentColor;stroke-width:1.6;margin-right:10px}
+summary span{white-space:pre}
+button{font:600 22px var(--sans);width:43px;border-radius:100%}
+button[aria-pressed=true]{background:var(--ink);color:white}
+summary:hover,details[open] summary,button:hover{color:var(--sea)}
+nav{position:absolute;right:5vw;top:100%;background:var(--page);padding:12px 24px 22px;width:min(420px,90vw);max-height:calc(96dvh - var(--h));overflow:auto;box-shadow:0 14px 35px #102e5026;border-radius:0 0 12px 12px}
+nav a{display:flex;gap:9px;text-decoration:none;padding:12px 0;color:var(--ink);font-size:16px;line-height:1.4}
+nav a:first-child{font-weight:650}
+nav b{min-width:2em;color:var(--sea)}
+.progress{background:#008989;height:3px;transform-origin:0 50%;transform:scaleX(0)}
+.hero{position:relative;background:#c9e6fa;overflow:hidden;isolation:isolate}
+.hero img{width:100%;height:auto;display:block}
+.cover{position:absolute;left:6.5%;top:10%;color:#0b2c52}
+.era{font:600 clamp(14px,1.22vw,28px) var(--sans);gap:1.1vw}
+.era i{height:1px;background:currentColor;width:3vw}
+h1,h2,h3{font-family:var(--sans);font-weight:650;text-wrap:balance}
+h1{font-size:5.08vw;line-height:1.04;margin:1.35vw 0 0;letter-spacing:-.035em}
+article{font:var(--fs)/1.67 var(--sans);padding:clamp(38px,4.3vw,82px) 0 0;color:#192f44}
+article>p,section>p,article h2,h3,aside,blockquote,.end,.formula{max-width:min(var(--measure),89%);margin:0 auto 1.05em}
+p{text-wrap:pretty}
+.lead{font:450 1.21em/1.55 var(--sans);letter-spacing:-.005em;color:var(--ink);margin-bottom:.8em}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+.lead::first-letter{-webkit-initial-letter:2;initial-letter:2;font-weight:550;color:var(--sea);margin-right:3px}
+}
+article h2{font-size:1.94em;line-height:1.19;letter-spacing:-.022em;color:var(--ink);margin:2.05em auto .8em}
+h2>span{display:flex;align-items:center;gap:.7em;color:var(--sea);font:600 .51em var(--sans);margin-bottom:.7em;letter-spacing:0}
+h2>span:after{content:'';width:2.8em;height:2px;background:#d89a29}
+h3{font-size:1.25em;line-height:1.35;letter-spacing:-.02em;margin:1.8em auto .65em;color:var(--ink);font-weight:600}
+section h2+h3{margin-top:1em}
+strong{color:#0a3c56}
+sup{font:600 .68em var(--sans);line-height:0}
+sup a{padding:0 .2em}
+article :target:not(h2),li:target{background:#ffe6a3}
+blockquote{font:500 1.16em/1.55 var(--sans);margin:1.45em auto;padding-left:1.15em;border-left:4px solid #e3a621;color:var(--sea)}
+aside{background:#e5f4ee;padding:1.3em 1.6em;font:1em/1.57 var(--sans);margin:2em auto;color:#134947}
+.history-note{font-size:.92em;background:none;border-left:3px solid #d89a29;padding:.1em 0 .1em 1em;margin:1.45em auto;color:#435b70}
+figure{margin:2em auto 2.15em;max-width:min(40em,94%)}
+.plate{background:#eaf5f8;display:flex;justify-content:space-evenly;align-items:center;padding:.85em .6em;font-family:var(--sans)}
+.night .plate{background:#112d50}
+.plate svg{display:block;width:100%;height:auto;flex:0 1 auto;min-width:0}
+.pair svg,.pair .original{width:49%}
+.profiles svg{width:33.333%}
+@media(max-width:680px){
+.profiles .plate{flex-direction:column;gap:.4em}
+.profiles .plate svg{width:min(95%,210px)}
+.profiles svg+svg{border-top:1px solid #bed7dd;padding-top:.4em}
+}
+#fig1 .plate{background:#fff;outline:1px solid #dae8ec;container-type:inline-size}
+.original{text-align:center;color:var(--ink);font:500 2.2cqw/1.25 var(--sans)}
+.original img{display:block;width:73%;height:auto;margin:0 auto 4.1%}
+.credit{display:block;margin-top:.4em;font-size:.95em}
+.slim{max-width:min(34em,94%)}
+.slim svg{max-width:25em}
+figcaption{font:.79em/1.52 var(--sans);max-width:min(43em,95%);margin:.8em auto 0;color:#475e70;text-wrap:pretty}
+figcaption b{color:var(--sea);font-weight:650;margin-right:.4em;white-space:nowrap}
+.formula{font:500 1.25em var(--sans);text-align:center;margin:1em auto}
+.formula span{display:inline-block;vertical-align:middle}
+.formula span span{display:block;border-top:1.5px solid;padding:0 .25em}
+.topic-transition{background:#e7f2ed;border-radius:.14em;padding:.07em .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.end{margin:2.4em auto 3.5em}
+.end p{margin:0 0 1em}
+.next-chapter{background:#e5f1f0;border-top:3px solid #267e7b;padding:clamp(1rem,2vw,1.65em) clamp(1rem,2.4vw,1.8em);border-radius:0 0 4px 4px}
+.end .next{color:var(--sea);font:650 .78em var(--sans);margin:1.1em 0 .45em;padding-top:.9em;border-top:1px solid #b5d2d0;letter-spacing:.015em}
+.end h2{margin:0;max-width:100%;font-size:1.55em}
+.end .next-chapter h2 a{text-decoration-thickness:1px;text-underline-offset:.18em}
+.end .prevlink{margin-top:1.15em}
+@media print{.topic-transition,.next-chapter{print-color-adjust:exact;-webkit-print-color-adjust:exact}.next-chapter{break-inside:avoid}}
+footer{background:#e7f3f4;padding:3.2em 0;font:calc(var(--fs)*.82)/1.62 var(--sans)}
+footer>div{margin:auto;max-width:min(var(--measure),89%)}
+footer h2{font-size:1.6em;margin:0 0 .9em}
+ol{padding-left:1.3em}
+li{margin-bottom:.75em;padding-left:.28em}
+li::marker{color:var(--sea);font-weight:650}
+.up{display:inline-block;margin-top:1em;font-weight:650}
+@media(max-width:900px){:root{--h:60px}.cover{left:5%;top:8%}.era{font-size:1.6vw}.brand{max-width:320px}.bar{padding:0 4vw}.controls{gap:16px}}
+@media(max-width:680px){
+:root{--h:55px}.brand{gap:8px;font-size:17px}.brand svg{width:31px}.brand span:first-of-type,summary span{display:none}.brand .small{display:inline}.controls{gap:10px}summary{font-size:15px}summary svg{margin-right:6px}
+.hero{padding-top:53vw;background-image:linear-gradient(#d1ecff88,#c6e5fa),var(--sky);background-size:250% auto}.hero img{width:162%;max-width:none;margin-left:-62%}
+.hero:before{content:'';position:absolute;inset:0 0 auto;height:63vw;background:linear-gradient(transparent 65%,#c6e5fa 83%,transparent);pointer-events:none}
+.cover{left:5.5%;top:7vw}.era{font-size:3.4vw;gap:2.4vw}.era i{width:7vw}h1{font-size:10.8vw;line-height:1.04;margin-top:4vw}
+.lead{font-size:1.13em}article{line-height:1.58}article h2{font-size:1.64em;margin-top:1.65em}h2>span{font-size:.56em}h3{font-size:1.2em}
+figure,.slim{max-width:100%}.plate{padding:1em .32em}.pair .plate{flex-direction:column;gap:1em}.pair svg,.pair .original{width:min(98%,390px)}
+.original{font-size:clamp(14px,4.4cqw,17.5px)}
+figcaption{max-width:89%;font-size:.82em}.end h2{font-size:1.33em}aside{padding:1em}blockquote{font-size:1.06em}.formula{font-size:1.06em}
+}
+@media print{header,.skip,.up{display:none}.hero{break-after:avoid}article{font-size:12pt}figure,blockquote,aside{break-inside:avoid}h2,h3{break-after:avoid}body{print-color-adjust:exact}footer{font-size:10pt}}
+
+.hero h1{font-size:4.64vw}
+.cover{top:9%}
+nav a.back{border-top:1px solid #c0d7d9;color:var(--sea)}
+figure.lesson{max-width:min(43em,94%);font:inherit}
+.lesson .board{background:#eaf5f8;padding:14px;display:flex;align-items:center;justify-content:center;gap:12px}
+.lesson .board.dark{background:#102d4c;color:white}
+.lesson img,.lesson svg{width:100%;height:auto;display:block;min-width:0}
+.lesson .board>*{min-width:0;flex:1}
+.lesson .board.single{max-width:min(32em,100%);margin:auto;padding:8px 12px}
+.lesson .dark.trails{padding:0;gap:0}
+.lesson svg{overflow:visible;font-family:var(--sans)}
+.lesson .range{display:flex;gap:.8em;justify-content:center;align-items:center;padding:.5em 1em .65em;background:#eaf5f8;color:var(--ink);font-size:.85em;font-weight:600;line-height:1.3;max-width:min(37.647em,100%);margin:auto}
+.range input{height:42px;accent-color:#007472;cursor:ew-resize;flex:1;min-width:64px;margin:0;width:100%}
+.range output{font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
+.lesson .map-scan img{max-width:100%;border:1px solid #c3b293}
+.map-scan{cursor:zoom-in;display:block}
+.catalog{width:min(32em,94%);margin:1.4em auto 1.8em;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left}
+.catalog th,.catalog td{padding:.55em .9em;border-bottom:1px solid #c3d8e0}
+.catalog thead{background:#eaf5f8}
+.catalog tbody th{font-weight:600}
+.catalog caption{text-align:left;color:#4b6476;font-size:.83em;padding-bottom:.65em}
+.catalog tr:last-child td,.catalog tr:last-child th{border-bottom-color:#89b7b7}
+.catalog a{font-weight:600}
+.catalog strong{font-weight:650}
+#plate-map{background:#f1e9d9}
+.prevlink{display:block;font-size:.93em;margin-top:1.5em}
+dialog{border:none;padding:0;width:min(96vw,1600px);max-width:96vw;max-height:95dvh;color:white;background:#0a243b;overscroll-behavior:contain}
+dialog::backdrop{background:#081e30da}
+dialog form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#0a243b;color:white;padding:.2em 1em}
+dialog button{font-size:26px;color:white}dialog button:hover{color:#ffcc63}
+dialog img{display:block;width:max(100%,1050px);height:auto}
+dialog .scroll{overflow:auto;max-height:calc(95dvh - 58px)}
+@media(max-width:680px){
+.hero h1{font-size:10.1vw}.hero .cover{top:7vw}.era{font-size:3.2vw}
+figure.lesson{max-width:100%}.lesson .board{flex-direction:column;gap:14px;padding:15px 2%}
+.lesson .board>*{width:100%;max-width:460px;flex:auto}
+.lesson .board.single{padding:8px 1%}
+.catalog{font-size:.92em;width:92%}.catalog th,.catalog td{padding:.55em .35em}
+.lesson .range{font-size:.83em;padding:.5em .8em;gap:.5em}
+#plate-map img{max-width:400px}
+}
+@media print{.range input,dialog{display:none}.lesson .board{break-inside:avoid}}
+/* Chapter figures follow the typography and palette of the preceding chapters. */
+.hero h1{font-size:4.33vw}
+.cover{top:9%}
+nav a.back+a.back{border:0}
+nav{max-height:calc(100dvh - var(--h) - 22px);overflow:auto}
+.spread,.worksheet,.adjust{background:#eaf5f8;color:var(--ink);line-height:1.3;font-size:clamp(16px,1.25vw,20px)}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em;padding:1em 4%;align-items:start;text-align:center}
+.spread.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em;padding-inline:2%}
+.cell{min-width:0}
+.cell>b{display:block;font-size:1.06em;margin-bottom:.6em;font-weight:650}
+.cell>strong{display:block;color:var(--sea);font-weight:650;margin-top:.4em;font-variant-numeric:tabular-nums}
+.cell>small{display:block;margin-top:.25em;font-size:.83em;color:#45657d}
+.lesson svg{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible}
+.lesson .instrument{align-items:center}
+.historical-photo{display:block;width:auto;max-width:100%;max-height:330px;margin:auto}
+.lesson .map-scan{position:relative;border-radius:0;cursor:zoom-in;height:auto;width:100%;padding:0;background:transparent}
+.map-scan span{position:absolute;right:.5em;bottom:.5em;background:#0a243be6;color:white;font-size:15px;padding:.4em .7em}
+.map-scan:hover span{background:#006a6d}
+.map-scan:focus-visible{outline:3px solid #007775;outline-offset:3px}
+.archive-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:1.4em;align-items:center;background:#eaf5f8;padding:1em 4%}
+.archive-pair img{display:block;width:100%;height:auto}
+.archive-pair .map-scan span{position:static;display:block;text-align:center;padding:.4em .7em}
+.archive-labels{font-size:.9em;border-left:2px solid #007775;padding-left:1em;color:var(--ink)}
+.archive-labels strong{color:var(--sea)}
+.archive-labels p{margin:.85em 0;line-height:1.5}
+.lesson.archival{max-width:min(28em,94%)}
+.original-rod{background:#eaf5f8;padding:.8em 4% 0}
+.original-rod .map-scan{display:block;width:min(90%,600px);margin:auto}
+.original-rod img{width:100%;height:auto;display:block}
+dialog#zoom img{width:max(100%,var(--width,800px))}
+.lesson .notebook{align-self:center}
+.notebook table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91em;text-align:right;background:#fff}
+.notebook th,.notebook td{padding:.48em .45em;border-bottom:1px solid #c9dfe4}
+.notebook th{font-weight:650;color:#385e74}
+.notebook th:first-child,.notebook td:first-child{text-align:left}
+.notebook tfoot{background:#d9eee9;font-weight:650;color:#006a6d}
+.result-line{display:flex;justify-content:space-between;gap:.5em;margin-top:.55em;padding:.25em .4em;text-align:left}
+.result-line b{white-space:nowrap}
+.error{color:#a34b15!important}
+.good{color:#006a6d;font-weight:650}
+.worksheet{padding:.9em 4%}
+.angle-comparison{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+.angle-comparison>div{min-width:0;display:flex;flex-direction:column;gap:.35em}
+.angle-comparison>div>b{font-size:1.3em}
+.angle-comparison>div>strong{font-size:.96em;color:#006a6d}
+.angle-comparison small{font-size:.8em;color:#47667b}
+.sum-track{display:flex;width:100%;height:17px;background:#d5e8ed;border-left:2px solid #102e50}
+.sum-track .uncertainty{width:8.33%;background:#d37f4e;display:block}
+.sum-track .excess{width:83.33%;background:#007775;display:block}
+.key-line{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.3em;padding:.6em .65em;background:#eaf5f8;font-size:.87em;line-height:1.35}
+.key{display:flex;align-items:center;gap:.45em}
+.key i{display:inline-block;flex:none;width:1.15em;height:.65em}
+.key i.excess{background:#007775}
+.key i.uncertainty{background:#d37f4e}
+.adjust{display:flex;align-items:center;justify-content:center;gap:.8em;padding:.5em 5% .65em;font-weight:600;border-top:1px solid #cadfe3}
+.adjust input{height:40px;width:100%;min-width:45px;flex:1;accent-color:var(--sea);cursor:ew-resize;margin:0}
+.adjust output{min-width:3em;text-align:right;white-space:nowrap;color:#006a6d;font-variant-numeric:tabular-nums}
+.adjust input:focus-visible{outline:2px solid #007775;outline-offset:3px}
+.draggable-plot{cursor:ew-resize;touch-action:pan-y}
+.draggable-plot:hover svg circle[fill="#b2570b"]{stroke:#102e50;stroke-width:1.5}
+.network-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;border-top:1px solid #b5d3d9;padding:.6em 0 0}
+.network-results>div{display:flex;flex-direction:column;gap:.2em;text-align:center}
+.network-results span{font-size:.81em;color:#47667b}
+.network-results b{font-weight:650;font-variant-numeric:tabular-nums}
+.data-note{font-size:.81em;color:#45657d;margin:.75em 0 0;text-align:left}
+.task-line{font-size:.86em;color:#385e74}
+.equation{font-size:1.2em;text-align:center;color:#006a6d;font-variant-numeric:tabular-nums}
+#fig1 .historical-photo{max-height:315px}
+#fig1,#fig2,#fig3,#fig5,#fig9,#fig10,#fig12,#fig14{max-width:min(37em,94%)}
+#fig4,#fig6,#fig7,#fig8,#fig11,#fig13,#fig12a{max-width:min(40em,94%)}
+@media(max-width:680px){
+ .hero h1{font-size:8.3vw}
+ .cover{top:6%}
+ #fig1,#fig2,#fig3,#fig4,#fig5,#fig6,#fig7,#fig8,#fig9,#fig10,#fig11,#fig12,#fig12a,#fig13,#fig14{max-width:100%}
+ .spread,.worksheet,.adjust{font-size:16px}
+ .spread{padding:1em 3%;gap:.8em}
+ .spread.two{grid-template-columns:1fr}
+ .spread.two .cell{width:min(100%,390px);justify-self:center}
+ .spread.three{grid-template-columns:1fr}
+ .spread.three .cell{width:min(100%,320px);justify-self:center}
+ .spread.three .cell svg{max-height:190px}
+ .notebook table{font-size:16px}
+ .network-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .angle-comparison{grid-template-columns:1fr;gap:1em}
+ .adjust{font-size:15px;padding:.35em 3%;gap:.55em}
+ .adjust>output{min-width:2.5em}
+ .worksheet svg text{font-weight:600}
+ #network svg text,#rods svg text,#norths svg text,#geodesic-comparison svg text{font-size:22px}
+ .key-line{font-size:14px}
+ .archive-pair{grid-template-columns:1fr}
+ .archive-pair .map-scan{width:min(100%,270px);justify-self:center}
+ .archive-labels{font-size:.86em}
+ .original-rod .map-scan{width:100%}
+}
+@media print{.adjust input{display:none}.spread,.worksheet,.adjust{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+</style>
+<style>.with-art{max-width:min(var(--measure),89%);margin:0 auto 1.1em;display:flow-root}
+.with-art>p,.with-art>aside{margin:0;max-width:none}
+.with-art.in-note{margin:1.45em auto;max-width:min(var(--measure),89%)}
+.faces{float:right;display:flex;align-items:start;gap:.85em;margin:.15em 0 .38em 1.5em}
+.likeness{width:6.35em;text-align:center;line-height:1.16}
+.duo .likeness{width:5.75em}
+.panorama .likeness{width:13em}
+.in-note .likeness{width:4.95em}
+.likeness button{display:block;width:100%;height:auto;min-height:0;border-radius:0;cursor:zoom-in;color:var(--ink);font:inherit;text-align:center}
+.likeness img{display:block;margin:0 auto .38em;max-width:100%;width:auto;height:6.9em;object-fit:contain;transition:box-shadow .15s}
+.in-note .likeness img{height:4.4em}
+.panorama .likeness img{height:auto}
+.likeness span,.likeness small{display:block;font:600 clamp(14px,.76em,20px)/1.15 var(--sans);text-wrap:balance}
+.likeness small{font-size:clamp(13px,.68em,17px);font-weight:400;color:#456379;margin-top:.15em}
+.likeness button:is(:hover,:focus-visible) img{box-shadow:0 0 0 2px var(--sea)}
+#portrait-view{width:fit-content;height:fit-content;max-width:94vw;max-height:94dvh;overflow:auto;padding:0;border:0;background:var(--page);color:var(--ink);margin:auto}
+#portrait-view form{display:flex;align-items:center;justify-content:space-between;gap:1em;background:#0a243b;color:white;padding:.25rem .6rem .25rem 1rem;font:600 19px/1.2 var(--sans)}
+#portrait-view form strong{color:white}
+#portrait-view button{font-size:28px;flex-shrink:0;color:white}
+#portrait-view button:hover{color:#ffcc63}
+#portrait-view img{display:block;margin:0 auto;width:auto;max-width:min(91vw,960px);max-height:65dvh;object-fit:contain}
+#portrait-view .portrait-credit{font:400 16px/1.43 var(--sans);padding:.8rem 1.1rem;width:min(94vw,24rem);min-width:100%;max-width:100%;overflow-wrap:anywhere}
+#portrait-view .portrait-credit a{color:#006a6e}
+#portrait-view::backdrop{background:#09213fbc}
+@media(max-width:760px){
+.faces{margin-left:.8em}
+.likeness{width:min(27vw,6em)}
+.with-art .likeness img{height:min(31vw,6.5em)}
+.in-note .likeness img{height:23vw}
+.with-art.duo .faces,.with-art.panorama .faces{float:none;justify-content:center;gap:1.55em;margin:.9em auto}
+.with-art.duo .likeness{width:33vw;max-width:7em}
+.panorama .likeness{width:min(88vw,20em)}
+.with-art.panorama img{height:auto}
+}
+@media print{.with-art{break-inside:avoid}}
+</style><style>.reading-period{display:flex;flex:1;align-items:center;justify-content:center;gap:15px;white-space:nowrap;color:var(--sea);font:650 clamp(17px,1.4vw,21px)/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.reading-period::before,.reading-period::after{content:"";width:36px;height:12px;background:linear-gradient(currentColor,currentColor) right center/2px 100% no-repeat,repeating-linear-gradient(to left,transparent 0 8px,currentColor 8px 9px) right center/100% 50% no-repeat;opacity:.52}
+.reading-period::after{transform:scaleX(-1)}
+:root{--dock:calc(44px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--dock)}
+body{padding-bottom:var(--dock)}
+.reading-track{position:fixed;bottom:0;left:0;right:0;height:var(--dock);background:var(--page);box-shadow:0 -1px #16345218}
+.reading-track::before,.reading-track .progress{position:absolute;left:0;top:20px;height:4px;width:100%}
+.reading-track::before{content:"";background:#c3d9d8}
+.progress{background:#007d7d}
+header nav{z-index:2;max-height:calc(100dvh - var(--h) - var(--dock) - 4px)}
+.milestone{position:absolute;top:0;left:var(--at);width:44px;height:44px;transform:translateX(-50%);cursor:pointer;display:none;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.milestone[style]{display:block}
+.event-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;box-sizing:border-box;padding:4px;border-radius:50%;border:1.5px solid #48738a;background:var(--page);box-shadow:0 0 0 2px var(--page);color:var(--ink);--detail:#b85a06;--light:#ec940e;pointer-events:none}
+.event-symbol .accent{stroke:var(--detail)}
+.event-symbol .light{fill:var(--light);stroke:none}
+.event-symbol .survey-points{fill:var(--light);stroke-width:1.35}
+.milestone.passed .event-symbol{background:#006864;border-color:#006864;color:white;--light:#ffd577;--detail:#ffcf65}
+.milestone.current .event-symbol,.milestone.inspect .event-symbol{background:#ffcb64;border-color:#9b5405;color:#0b2f4b;--light:#873f00;--detail:#873f00}
+.milestone:focus-visible{outline:none}
+.milestone:focus-visible .event-symbol{outline:2px solid var(--ink);outline-offset:3px}
+.event-tip{position:absolute;left:var(--tip);bottom:48px;width:min(265px,calc(100vw - 24px));font:550 16px/1.25 var(--sans);text-wrap:balance;padding:12px 16px 14px;box-shadow:0 6px 20px #0b365b2b;border-radius:6px;background:#103454;color:white;display:none;pointer-events:none}
+.event-tip b{display:block;color:#ffcd68;font-weight:650;margin-bottom:3px}
+.milestone.inspect{z-index:1}
+.milestone.inspect .event-tip{display:block}
+article [data-milestone]:target{background:transparent}
+article [data-milestone]:focus-visible{outline-offset:2px}
+@media print{body{padding-bottom:0}}
+@media(max-width:960px){
+.brand span:first-of-type{display:none}.brand .small{display:inline}
+.reading-period{font-size:17px}
+.event-symbol{width:30px;height:30px;padding:3px}
+}
+@media(max-width:600px){
+.reading-period{gap:7px;font-size:16px}
+.reading-period::before,.reading-period::after{width:18px}
+}
+@media(max-width:510px){
+.reading-period::before,.reading-period::after{display:none}
+}
+@media(max-width:430px){
+.bar{padding:0 10px}.controls{gap:0}
+header summary{font-size:0;justify-content:center;width:42px}
+header summary svg{margin:0;width:22px}
+}
+@media(max-width:370px){
+.bar .brand .small{display:none}
+.bar .brand{padding:0 4px}
+}
+@media(forced-colors:active){
+.milestone .event-symbol{forced-color-adjust:none;border-color:CanvasText;background:Canvas;color:CanvasText;--light:currentColor;--detail:currentColor}
+.milestone.passed .event-symbol{background:CanvasText;color:Canvas;--light:currentColor;--detail:currentColor}
+.milestone:is(.current,.inspect) .event-symbol{background:Highlight;color:HighlightText;outline:2px solid CanvasText;--light:currentColor;--detail:currentColor}
+}
+</style><style>
+figure[data-figure-note] {
+ position:relative;
+ padding-top:29px;
+ overflow:visible;
+}
+.figure-note {
+ position:absolute;
+ top:0;
+ right:0;
+ z-index:6;
+ display:block;
+ font:400 16px/1.45 var(--sans);
+}
+.figure-note button {
+ width:34px;
+ height:29px;
+ min-height:29px;
+ display:grid;
+ place-items:center;
+ border-radius:5px 5px 0 0;
+ border:0;
+ background:#eaf5f8;
+ color:#365b6d;
+ padding:0;
+ cursor:pointer;
+}
+.figure-note button span {
+ border:1.5px solid currentColor;
+ border-radius:50%;
+ width:19px;
+ height:19px;
+ display:grid;
+ place-items:center;
+ font:650 14px/1 var(--sans);
+}
+.figure-note button:hover,.figure-note button[aria-expanded=true] {
+ color:#006a6d;
+ background:#dbeeea;
+}
+.figure-note button:focus-visible {
+ outline:2px solid #006a6d;
+ outline-offset:2px;
+}
+.figure-note-body {
+ position:absolute;
+ top:100%;
+ right:0;
+ width:min(22rem,calc(100vw - 22px));
+ padding:.75rem .95rem;
+ background:#fcfdf9;
+ color:#234354;
+ border:1px solid #bdcfd2;
+ border-radius:5px 0 5px 5px;
+ box-shadow:0 5px 20px #102e5026;
+ text-align:left;
+ font-weight:400;
+}
+.figure-note-body strong {
+ display:block;
+ color:#006a6d;
+ font-weight:650;
+ font-size:.86em;
+ margin-bottom:.25em;
+}
+.figure-note-body[hidden]{display:none}
+aside.method-note {
+ max-width:min(var(--measure),89%);
+ padding:.68em .95em;
+ margin:1.05em auto 1.3em;
+ border-left:3px solid #8cb8b5;
+ background:#edf5f2;
+ font:.86em/1.5 var(--sans);
+ color:#365565;
+}
+aside.method-note strong {
+ color:#006a6d;
+ font-weight:650;
+ margin-right:.4em;
+}
+@media(max-width:680px){
+ .figure-note{right:7px}
+ .figure-note-body{width:min(22rem,calc(100vw - 28px));font-size:15px}
+}
+@media print{
+ figure[data-figure-note]{padding-top:0}
+ .figure-note{position:static;display:block}
+ .figure-note button{display:none}
+ .figure-note-body,.figure-note-body[hidden]{
+  position:static;
+  width:auto;
+  display:block;
+  border:0;
+  box-shadow:none;
+  padding:.2em 0;
+  font-size:10pt;
+ }
+}
+</style><!--
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body id="top">
+<a href="#story" class="skip">До тексту</a>
+<header>
+<div class="bar">
+<a class="brand" href="../index.html" aria-label="До змісту посібника">
+<svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="rotate(23 20 20)"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8.7" ry="16"/><path d="M20 1V39 M4 20H36M7 11Q20 17 33 11M7 29Q20 23 33 29"/></g><circle cx="30" cy="9" r="4.3" fill="#f8b937" stroke="#fcfdf9"/></svg>
+<span>Як людство навчилося вимірювати Землю</span><span class="small">Розділ 7</span></a>
+<div class="reading-period" role="group" aria-label="Історичний період"><span class="period-label">Початок XIX ст.</span></div>
+<div class="controls">
+<details id="menu">
+<summary aria-label="Зміст розділу"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h11"/></svg>Зміст<span>&nbsp;розділу</span></summary>
+<nav aria-label="Зміст сьомого розділу">
+<a href="#top"><b>7</b>Як підвищити точність вимірювання Землі</a>
+<a href="#p7.1"><b>7.1</b>Перевіряємо й урівнюємо кути трикутника</a>
+<a href="#p7.2"><b>7.2</b>Незалежний базис для перевірки масштабу</a>
+<a href="#p7.3"><b>7.3</b>Поперечна проєкція для еліпсоїда</a>
+<a href="#p7.4"><b>7.4</b>Від відрізка на карті до геодезичної лінії</a>
+<a href="#p7.5"><b>7.5</b>Кривина поверхні й рівень води</a>
+<a href="#notes"><b>§</b>Джерела та ілюстрації</a>
+<a class="back" href="../rozdil-6/index.html">← Розділ 6. Як перенести поверхню Землі на площину</a>
+<a class="back" href="../rozdil-5/index.html">← Розділ 5. Від кулі до еліпсоїда</a>
+<a class="back" href="../rozdil-4/index.html">← Розділ 4. Тріангуляція та прямокутні координати</a>
+<a class="back" href="../rozdil-3/index.html">← Розділ 3. Мореплавство і карта Меркатора</a>
+<a class="back" href="../rozdil-2/index.html">← Розділ 2. Два числа для точки на земній кулі</a>
+<a class="back" href="../rozdil-1/index.html">← Розділ 1. Перші плани й вимірювання Землі</a>
+<a class="back" href="../index.html#chapters">Усі розділи посібника</a></nav></details>
+<button type="button" id="size" aria-label="Збільшити текст" aria-pressed="false" title="Збільшити текст">Аа</button>
+</div>
+</div>
+<div class="reading-track"><div class="progress" aria-hidden="true"></div><a class="milestone" href="#v7.1" aria-label="1805 · Публікація методу найменших квадратів"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/>
+  <path class="accent" d="m5.5 18 15-14"/>
+  <circle cx="7" cy="13" r="1.7" fill="currentColor" stroke="none"/>
+  <circle cx="12" cy="15" r="1.7" fill="currentColor" stroke="none"/>
+  <circle cx="15" cy="6" r="1.7" fill="currentColor" stroke="none"/>
+  <circle cx="20" cy="8" r="1.7" fill="currentColor" stroke="none"/>
+  <path d="M7 13v3.2M12 12v3M15 6v3M20 5v3" stroke-width="1" stroke-dasharray="1 1"/></svg><span class="event-tip" aria-hidden="true"><b>1805</b>Публікація методу найменших квадратів</span></a></div>
+</header>
+
+<main>
+<div class="hero"><img src="../assets/e833f0abc5389ef713fb.webp" width="2061" height="763" alt="Геодезисти на пагорбі спостерігають віддалений сигнал і записують відліки в польовий журнал.">
+<div class="cover"><div class="era">Розділ 7 <i></i> 1805–1828</div><h1>Як підвищити<br>точність вимірювання<br>Землі</h1></div></div>
+<article id="story" data-period="Початок XIX ст.">
+<p class="lead">Землемір піднімається на пагорб, де встановлено третій пункт тріангуляційної мережі. Звідси видно дві вежі, між якими його колеги вже виміряли базис. Він наводить трубу теодоліта спочатку на одну вежу, потім на іншу та записує обидва відліки.</p>
+<p>Кут між вежами можна було обчислити ще до підйому на пагорб. Для цього достатньо знати два кути, виміряні на кінцях базису. <span class="topic-transition">Проте землеміри вимірювали й третій кут. Так вони отримували можливість перевірити власні спостереження.</span></p>
+<section aria-labelledby="p7.1">
+<h2 id="p7.1"><span>7.1</span>Перевіряємо й урівнюємо кути трикутника</h2>
+<h3>Перевіряємо вимірювання в полі</h3>
+<p>У <a href="../rozdil-4/index.html#p4.1">тріангуляції</a> відома довжина однієї сторони трикутника й два кути дають змогу обчислити решту його сторін. Але невелика помилка наведення труби або відліку за шкалою вплине на весь розрахунок. Для перевірки землемір спостерігає ще й кут у третій вершині.</p>
+<p><strong>Теодоліт</strong> має трубу, яку можна повертати навколо вертикальної та горизонтальної осей. Горизонтальний круг дає відліки напрямків. Різниця двох відліків при наведенні на сигнали відповідає куту між цими напрямками в горизонтальній площині.<sup><a id="r1" href="#s1">1</a></sup></p>
+<figure id="fig1" class="lesson" data-figure-note>
+<div class="spread two instrument"><div class="cell"><b>Теодоліт Рамсдена, 1787</b><button class="map-scan" aria-haspopup="dialog"><img class="historical-photo" src="../assets/5d7be04df15a72fbf7ef.jpg" alt="Історична гравюра теодоліта Рамсдена 1787 року."><span>Збільшити ↗</span></button></div><div class="cell"><b>Горизонтальний круг</b><div id="directions"></div></div></div>
+<figcaption><b>Рис. 7.1</b> Історична гравюра приладу Рамсдена, яким вимірювали кути під час тріангуляції. Два наведення з пункту C дають кут між напрямками на A та B.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.1" aria-expanded="false" aria-controls="figure-note-7-1"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-1" hidden><strong>Примітка</strong>Теодоліт Рамсдена наведено як історичний приклад точного кутомірного приладу. Схема круга умовна. Кілька секунд різниці на ній не можна розрізнити в масштабі.</div></div></figure>
+<p>У нашому польовому журналі записано три кути.</p>
+<figure id="fig2" class="lesson" data-figure-note>
+<div class="spread two"><div class="cell"><b>Трикутник ABC</b><div id="triangle"></div></div><div class="cell notebook"><table><thead><tr><th>Вершина</th><th>Виміряний кут</th></tr></thead><tbody><tr><td>A</td><td>51°20′12″</td></tr><tr><td>B</td><td>68°39′48″</td></tr><tr><td>C</td><td>60°00′06″</td></tr></tbody><tfoot><tr><td>Сума</td><td>180°00′06″</td></tr></tfoot></table><div class="result-line">Очікували <b>180°</b></div><div class="result-line error">Нев’язка <b>+6″</b></div></div></div>
+<figcaption><b>Рис. 7.2</b> Третє вимірювання виявило розбіжність у шість кутових секунд.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.2" aria-expanded="false" aria-controls="figure-note-7-2"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-2" hidden><strong>Примітка</strong>Кути й польовий журнал умовні. Малий трикутник розглянуто в плоскому наближенні.</div></div></figure>
+<p>На площині сума внутрішніх кутів трикутника дорівнює 180°. У цьому разі отримали на 6″ більше. Різницю між виміряним результатом і значенням, яке випливає з геометрії, називають <strong>нев’язкою</strong>.</p>
+<p>Землемір може повторити спостереження, щоб перевірити відліки. Проте навіть старанно зроблені виміри мають невеликі похибки. <span class="topic-transition">Перш ніж вирішувати, як узгодити кути, потрібно встановити, якою має бути їхня сума на самій земній поверхні.</span></p>
+<h3>Скільки градусів у трикутнику на Землі</h3>
+<p>Розгляньмо великий трикутник на кулі. Його вершини розміщені на екваторі й Північному полюсі. Два меридіани віддалені один від одного на 90° довготи. У кожній вершині маємо прямий кут. Отже, сума дорівнює 270°.</p>
+<figure id="fig3" class="lesson">
+<div class="spread two"><div class="cell"><b>На площині</b><div id="flat-triangle"></div><strong>180°</strong></div><div class="cell"><b>На кулі</b><div id="sphere-triangle"></div><strong>270°</strong></div></div>
+<figcaption><b>Рис. 7.3</b> Сума кутів сферичного трикутника, сторони якого є дугами великих кіл, перевищує 180°.</figcaption>
+</figure>
+<p>Перевищення суми над 180°, зумовлене геометрією кулі, називають <strong>сферичним надлишком</strong>. Для трикутника, який займає восьму частину поверхні кулі, надлишок становить 90°. Для інших трикутників на цій самій кулі він пропорційний їхній площі.</p>
+<p>Уявімо більший трикутник між віддаленими гірськими вершинами. За раніше виміряним базисом і кутами землемір приблизно обчислив сторони й площу трикутника. Восьма частина кулі радіусом 6 371 км має площу близько 63,76 млн км². Наш трикутник площею 11 807 км² займає приблизно 1/5 400 цієї площі. Отже, його надлишок становить 90° / 5 400 ≈ 1′, або 60″.<sup><a id="r2" href="#s2">2</a></sup></p>
+<figure id="fig4" class="lesson" data-figure-note>
+<div class="worksheet"><div class="angle-comparison"><div><span>Малий трикутник</span><b>180°</b><div class="sum-track"><i class="uncertainty"></i></div><strong>+6″ нев’язки</strong><small>Виміряно 180°00′06″</small></div><div><span>Великий трикутник</span><b>180°</b><div class="sum-track"><i class="excess"></i><i class="uncertainty"></i></div><strong>+60″ надлишку <span class="error">+6″ нев’язки</span></strong><small>Виміряно 180°01′06″</small></div></div><div class="key-line"><span class="key"><i class="excess"></i> Геометричний надлишок</span><span class="key"><i class="uncertainty"></i> Нев’язка</span></div></div>
+<figcaption><b>Рис. 7.4</b> Незважаючи на різні суми виміряних кутів, в обох трикутниках нев’язка становить +6″.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.4" aria-expanded="false" aria-controls="figure-note-7-4"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-4" hidden><strong>Примітка</strong>Довжини кольорових смуг пропорційні кількості секунд понад 180°. Повна сума кутів не масштабується.</div></div></figure>
+<p>Сума виміряних кутів великого трикутника вийшла 180°01′06″, а очікувана — 180°01′00″. Виправити потрібно лише 6″. Якщо зменшити кути на всі 66″, розрахунок проігнорує кривину Землі, яку геодезисти вже намагалися врахувати.</p>
+<aside class="history-note">Для малих трикутників достатньо плоского наближення. Для великих ураховують сферичний або відповідний еліпсоїдальний надлишок. Площу для першої оцінки можна знайти за формулою плоского трикутника, а потім уточнити.</aside>
+<p><span class="topic-transition">У кожному з наведених журналів потрібно розподілити поправки загальною сумою −6″. Які саме кути слід виправити?</span></p>
+<h3>Метод найменших квадратів</h3>
+<div class="with-art" id="v7.1" data-milestone="7.1" tabindex="-1" data-period="1805 р."><div class="faces"><div class="likeness" data-person="Legendre"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Адрієн-Марі Лежандр. Акварель 1820 р."><img src="../assets/525aa7f2e60547896306.jpg" alt="Адрієн-Марі Лежандр. Акварель 1820 р."><span>Адрієн-Марі Лежандр</span><small>Акварель 1820 р.</small></button><div hidden>Жульєн-Леопольд Буальї. Фрагмент парної карикатури Лежандра й Фур’є. Суспільне надбання. <a href="https://commons.wikimedia.org/wiki/File:Legendre.jpg">Вікісховище ↗</a></div></div></div><p>У 1805 році Адрієн-Марі Лежандр опублікував метод найменших квадратів у праці про визначення орбіт комет. Спостереження положень небесних тіл давали більше даних, ніж потрібно для визначення невідомих, а окремі результати розходилися. Та сама проблема виникала й у вимірюванні Землі.<sup><a id="r3" href="#s3">3</a></sup></p></div>
+<p>Замість виправлення всіх шести секунд в одному куті розподілимо їх між трьома. Сума поправок за будь-якого такого розподілу дорівнюватиме −6″. Щоб порівняти різні варіанти, Лежандр запропонував підсумовувати квадрати поправок. Велика поправка тоді впливає на суму значно сильніше, ніж мала.</p>
+<figure id="fig5" class="lesson" data-figure-note>
+<div class="spread two"><div class="cell"><b>Поправки до кутів</b><div id="corrections"></div></div><div class="cell notebook"><table><thead><tr><th>Кут</th><th>Поправка</th><th>Квадрат</th></tr></thead><tbody id="correction-values"></tbody><tfoot><tr><td>Сума</td><td>−6″</td><td id="square-total"></td></tr></tfoot></table><div class="result-line">Кути після поправок <b>180°</b></div><div class="result-line good" id="correction-verdict"></div></div></div>
+<label class="adjust">Поправка до C<input id="correction" type="range" min="0" max="6" step=".25" value="2"><output for="correction">−2″</output></label>
+<figcaption><b>Рис. 7.5</b> За однаково надійних вимірювань сума квадратів найменша, якщо розподілити нев’язку порівну.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.5" aria-expanded="false" aria-controls="figure-note-7-5"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-5" hidden><strong>Примітка</strong>У прикладі всі три вимірювання однаково надійні. Залишкова поправка після вибору поправки до C розподіляється порівну між A і B.</div></div></figure>
+<p>Поправки −2″, −2″ і −2″ задовольняють умову суми кутів. Їхні квадрати дають 4 + 4 + 4 = 12. Якщо зняти всі 6″ з одного кута, сума квадратів буде 36. Перший варіант змінює спостереження менше за обраним критерієм. Отримані кути є <strong>урівняними</strong>.</p>
+<p data-period="1809 р.">У 1809 році Карл Фрідріх Гаусс також виклав метод найменших квадратів і пов’язав його з теорією похибок. У геодезичній мережі одночасно враховують багато вимірювань та геометричних умов. Якщо одні вимірювання надійніші за інші, їм надають більшу вагу. Зміна точнішого відліку коштує в розрахунку більше.<sup><a id="r3b" href="#s3">3</a></sup></p>
+<details class="math" id="m7.1"><summary>Математичне поглиблення. Найменша сума квадратів</summary><div>
+<p>Позначимо поправки через v₁, v₂, v₃. Для нев’язки +6″ виконується умова v₁ + v₂ + v₃ = −6″. Загальний критерій має вигляд</p>
+<p class="equation">S = w₁v₁² + w₂v₂² + w₃v₃² → min</p>
+<p>де w₁, w₂, w₃ — ваги вимірів. За рівних ваг мінімум припадає на v₁ = v₂ = v₃ = −2″. У спільному урівнюванні мережі до критерію входять і поправки інших спостережень, а умови пов'язують усі спільні пункти.</p>
+</div></details>
+<p>Після урівнювання кути трикутників і обчислені за ними сторони узгоджуються між собою. <span class="topic-transition">Проте вся мережа може мати правильні кути, навіть якщо довжину її першої сторони визначено з помилкою.</span></p>
+</section>
+<section aria-labelledby="p7.2">
+<h2 id="p7.2"><span>7.2</span>Незалежний базис для перевірки масштабу</h2>
+<p>Припустімо, землеміри завищили довжину базису на одну тисячну. Замість 1 000 м записали 1 001 м. Усі сторони, отримані від нього через інші трикутники, збільшаться на ту саму частку. Кути при цьому залишаться тими самими.</p>
+<figure id="fig6" class="lesson" data-figure-note>
+<div class="worksheet"><div id="network"></div><div class="network-results"><div><span>Початковий базис AB</span><b id="base-value">1 001 м</b></div><div><span>Обчислено EF</span><b id="check-value">4 004 м</b></div><div><span>Виміряно EF</span><b>4 000 м</b></div><div class="error"><span>Розбіжність</span><b id="base-error">+4 м</b></div></div></div>
+<label class="adjust">Похибка базису AB<input id="base-shift" type="range" min="-1" max="1" step=".1" value="1"><output for="base-shift">+1‰</output></label>
+<figcaption><b>Рис. 7.6</b> Помилка початкового базису змінює масштаб усієї мережі. Незалежний вимір EF виявляє розбіжність.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.6" aria-expanded="false" aria-controls="figure-note-7-6"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-6" hidden><strong>Примітка</strong>Умовна плоска мережа. Показ зміни масштабу у 45 разів перебільшено, щоб було видно різницю положень. Числовий розрахунок використовує задану похибку.</div></div></figure>
+<p>Щоб перевірити масштаб, землеміри вимірювали ще одну сторону далеко від початкового базису. До неї доходили двома шляхами. Спершу обчислювали її довжину за ланцюгом трикутників, потім безпосередньо вимірювали. Порівняння обох результатів давало нову умову для урівнювання.</p>
+<h3>Базиси дуги Струве</h3>
+<div class="with-art" data-period="1816 р."><div class="faces"><div class="likeness" data-person="Struve"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Фрідріх Георг Вільгельм Струве"><img src="../assets/a7e6687a2975368c8536.jpg" alt="Фрідріх Георг Вільгельм Струве"><span>Фрідріх Георг Вільгельм Струве</span></button><div hidden>Історичний портрет астронома. Дата репродукції не встановлена. Суспільне надбання. <a href="https://commons.wikimedia.org/wiki/File:Struve.jpg">Вікісховище ↗</a></div></div></div><p>У 1816 році розпочалися геодезичні роботи під керівництвом Фрідріха Георга Вільгельма Струве й окремо Карла Теннера. Згодом їхні мережі поєднали, щоб уточнити розміри й форму Землі за довгою дугою меридіана. Для цього потрібно було надійно передавати масштаб на сотні кілометрів.<sup><a id="r4" href="#s4">4</a></sup></p></div>
+<p data-period="1820 р.">Один із базисів Теннер виміряв у 1820 році біля Понеделя (Пандяліс, сучасна Литва). На схемі також показано Сімуну й Оссовницю, де виміряють базиси у 1827 році. Ці вимірювання дадуть змогу звіряти масштаб окремих ділянок мережі. У наступному розділі побачимо, наскільки далеко вона простягнулася.</p>
+<figure id="fig7" class="lesson" data-figure-note>
+<div class="spread two"><div class="cell"><b>Широти базисів</b><div id="struve-map"></div></div><div class="cell notebook"><table><thead><tr><th>Базис</th><th>Рік</th><th>Довжина, м</th></tr></thead><tbody><tr><td>Понеделі</td><td>1820</td><td>11 801,92</td></tr><tr><td>Сімуна</td><td>1827</td><td>4 512,35</td></tr><tr><td>Оссовниця</td><td>1827</td><td>11 147,97</td></tr></tbody></table><p class="data-note">Довжини, приведені до рівня Ризької затоки за підсумковими обчисленнями.</p></div></div>
+<figcaption><b>Рис. 7.7</b> Три базиси ранніх ділянок дуги Струве. Значення взято з таблиці історичних вимірювань.<sup><a id="r5" href="#s5">5</a></sup></figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.7" aria-expanded="false" aria-controls="figure-note-7-7"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-7" hidden><strong>Примітка</strong>Положення базисів показано за широтою із ретроспективної таблиці вимірів. Лінія позначає смугу меридіана. Топологію історичних трикутників не реконструйовано.</div></div></figure>
+<figure id="fig7a" class="lesson archival">
+<div class="archive-pair"><button class="map-scan" aria-haspopup="dialog"><img src="../assets/7f57cd0c5eba9efbdcd0.jpg" alt="Фрагмент історичної карти тріангуляційної мережі між Дерптом і Якобштадтом."><span>Збільшити ↗</span></button><div class="archive-labels"><strong>Дерпт (Тарту)</strong><p>Тонкі лінії на кресленні — сторони геодезичних трикутників. Через їхні спільні вершини передавали виміряні довжини по всій ділянці дуги.</p><strong>Якобштадт (Єкабпілс)</strong></div></div>
+<figcaption><b>Рис. 7.7а</b> Фрагмент історичної побудови дуги Струве між станціями в Ліфляндії. Жирною лінією виділено зв’язок між крайніми станціями. Репродукція за виданням IGN, с. 119.<sup><a id="r5b" href="#s5">5</a></sup></figcaption>
+</figure>
+<p>Теннер використовував залізні мірні бруски, які вкладали послідовно на опорах. Ковзна шкала давала змогу визначити проміжок між кінцями сусідніх брусків. Струве розробив власний комплект із чотирьох брусків, кожен завдовжки близько двох <a href="../rozdil-4/index.html#toise">туазів</a> (приблизно 3,9 м). У цій системі, яку він застосує на базисі Сімуна, контактний пристрій даватиме змогу узгодити укладання брусків, а два термометри на кожному — урахувати зміну довжини металу при нагріванні.</p>
+<figure id="fig8" class="lesson" data-figure-note>
+<div class="original-rod"><button class="map-scan" aria-haspopup="dialog"><img src="../assets/b00cce6009a293ccaf32.jpg" alt="Історичне креслення мірного бруска Струве на опорах, вигляд збоку та згори."><span>Збільшити ↗</span></button></div>
+<div class="worksheet" id="rods"></div>
+<figcaption><b>Рис. 7.8</b> Історичне креслення мірного приладу Струве та схема послідовного укладання брусків. Температуру й проміжки між брусками враховували при обчисленні сумарної довжини.<sup><a id="r5c" href="#s5">5</a></sup></figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.8" aria-expanded="false" aria-controls="figure-note-7-8"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-8" hidden><strong>Примітка</strong>Схему мірних брусків спрощено за описом системи Струве. Ширина проміжків і розміри термометрів збільшені.</div></div></figure>
+<p>Так в одній мережі можна було порівнювати незалежно отримані масштаби. Визначені за зорями широти двох пунктів давали ще одну перевірку. Їхню різницю зіставляли з різницею широт, обчисленою через наземні вимірювання. Далекі зорі слугували спільними орієнтирами для віддалених ділянок мережі.</p>
+<p><span class="topic-transition">Для картографування геодезистам потрібно було отримати плоскі координати кожної вершини мережі. Ми вже знаємо поперечну побудову Ламберта. Як пристосувати її до еліпсоїда?</span></p>
+</section>
+<section aria-labelledby="p7.3">
+<h2 id="p7.3"><span>7.3</span>Поперечна проєкція для еліпсоїда</h2>
+<p data-period="1820-ті роки">Згадаємо <a href="../rozdil-6/index.html#p6.2">поперечну проєкцію Меркатора</a> на прикладі Чилі. Центральний меридіан проходив поблизу міст, які треба було нанести на карту. За такого розташування смуги спотворення масштабу були невеликими.</p>
+<div class="with-art"><div class="faces"><div class="likeness" data-person="Gauss"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Карл Фрідріх Гаусс. Портрет 1887 р."><img src="../assets/e2b59ddae6c15cb19c68.jpg" alt="Карл Фрідріх Гаусс. Портрет 1887 р."><span>Карл Фрідріх Гаусс</span><small>Портрет 1887 р.</small></button><div hidden>Готліб Бірман за портретом Крістіана Альбрехта Єнсена 1840 року. Суспільне надбання. <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss.jpg">Вікісховище ↗</a></div></div></div><p>На початку 1820-х років Карл Фрідріх Гаусс розвивав рівнокутне відображення еліпсоїда на площину під час геодезичних робіт у Ганновері. Щоб розрахувати сітку, треба врахувати, що довжина градуса на еліпсоїді змінюється з широтою й залежить від напрямку.<sup><a id="r6" href="#s6">6</a></sup></p></div>
+<h3>Вигин поверхні у двох напрямках</h3>
+<p>Повернімося до <a href="../rozdil-5/index.html#p5.2">радіуса кривини</a>. Через точку P на поверхні еліпсоїда проведемо його <a href="../rozdil-5/index.html#p5.3">нормаль</a>. Дві площини, що містять цю нормаль, розітнуть еліпсоїд.</p>
+<p>Перша площина проходить уздовж меридіана. Друга розташована перпендикулярно до першої і в пункті P спрямована зі сходу на захід. Її називають <strong>площиною першого вертикала</strong>.</p>
+<figure id="fig9" class="lesson" data-figure-note>
+<div class="spread two"><div class="cell"><b>Два нормальні перерізи</b><div id="sections"></div></div><div class="cell"><b>Околиці точки P</b><div id="curvature"></div></div></div>
+<div class="key-line"><span class="key"><i style="background:#176da4"></i> Меридіан</span><span class="key"><i style="background:#b2570b"></i> Перший вертикал</span><span class="key"><i style="background:#007775"></i> Паралель</span></div>
+<figcaption><b>Рис. 7.9</b> На еліпсоїді вигин поверхні вздовж меридіана та першого вертикала різний. Паралель і перший вертикал у P мають спільну дотичну, але віддаляються один від одного.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.9" aria-expanded="false" aria-controls="figure-note-7-9"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-9" hidden><strong>Примітка</strong>Стиснення моделі перебільшено. Криві на лівій схемі є перетинами математичного еліпсоїда. Пунктиром позначено невидимі частини. Праворуч зіставлено кола кривини в локальних координатах.</div></div></figure>
+<p>Радіус кола, яке найточніше повторює вигин меридіана біля точки, позначимо M. Радіус кривини перерізу першого вертикала позначимо ν (ню). На кулі обидва дорівнюють радіусу кулі.</p>
+<p>Уздовж меридіана невеликій зміні широти відповідає відстань, яка залежить від M. Для зміни довготи потрібно знати радіус паралелі, тобто відстань до осі обертання. Вона дорівнює ν · cos φ, де φ — геодезична широта. Отже, із широтою змінюється й метричний розмір клітинки географічної сітки.</p>
+<details class="math" id="m7.3"><summary>Математичне поглиблення. Два радіуси кривини</summary><div>
+<p>Для еліпсоїда з великою піввіссю a і малою b квадрат першого ексцентриситету дорівнює e² = 1 − b²/a². Він характеризує відмінність форми від кулі. У сучасному записі</p>
+<p class="equation">ν = a / √(1 − e² sin² φ)</p><p class="equation">M = ν(1 − e²) / (1 − e² sin² φ)</p>
+<p>Для малих змін широти й довготи відповідні відстані приблизно дорівнюють M · Δφ та ν · cos φ · Δλ. Кути приростів у цих формулах задані в радіанах. Щоб перевести градуси в радіани, множимо їх на π/180.</p>
+<p>У розділі 10 радіус паралелі ν cos φ допоможе записати положення точки вже у тривимірних координатах.</p>
+</div></details>
+<h3>Від широти й довготи до плоских координат</h3>
+<p>Щоб обчислити координати пунктів на еліпсоїді, починали з вихідних астрономічних спостережень, а положення сусідніх пунктів уточнювали за виміряними сторонами й напрямками мережі. Докладно розглянемо її прив’язку до еліпсоїда в наступному розділі.</p>
+<p>Уявімо сучасний навчальний приклад для району робіт Гаусса. Оберемо осьовий меридіан 9° сх. д. На еліпсоїді вже визначено пункт A (52° пн. ш., 10° сх. д.). Потрібно перенести його на рівнокутну карту.</p>
+<p>На осьовому меридіані відстань у масштабі карти дорівнює відстані на поверхні еліпсоїда. Для пунктів обабіч осі положення розраховують за формулами поперечної проєкції. Вони враховують форму еліпсоїда та відстань за довготою від осьового меридіана.<sup><a id="r7" href="#s7">7</a></sup></p>
+<figure id="fig10" class="lesson" data-figure-note>
+<div class="spread two"><div class="cell"><b>Ділянка на еліпсоїді</b><div id="earth-grid"></div><strong id="geographic-value"></strong></div><div class="cell"><b>Плоска сітка</b><div id="plane-grid"></div><strong id="projected-value"></strong></div></div>
+<label class="adjust">Довгота пункту<input id="longitude" type="range" min="9" max="13" step=".1" value="10"><output for="longitude">10°</output></label>
+<figcaption><b>Рис. 7.10</b> Одна точка у двох записах. Геодезичні кути перетворюються на плоскі координати за правилами проєкції.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.10" aria-expanded="false" aria-controls="figure-note-7-10"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-10" hidden><strong>Примітка</strong>Сучасний навчальний розрахунок PROJ на еліпсоїді WGS 84 з одиничним масштабом на осі та відліком від екватора й осьового меридіана. Значення округлено до метрів.</div></div></figure>
+<p>Східну координату позначимо E, північну — N<sub>п</sub>. Для прикладу відлік північної координати починається від екватора, східної — від осьового меридіана. Задача обчислити E і N<sub>п</sub> за широтою та довготою називається <strong>прямим проєктуванням</strong>. Відновити широту й довготу за ними можна <strong>оберненим проєктуванням</strong>.</p>
+<p>Для однозначного перерахунку треба знати, який еліпсоїд і які параметри проєкції використано. До цих параметрів докладніше повернемося в розділі 9, коли територію поділятимуть на координатні зони.</p>
+<h3>Два напрями на північ</h3>
+<p>На карті лінії прямокутної координатної сітки паралельні. Під час зйомки землемір визначав напрямок на географічний полюс у кожному пункті. На карті він відповідає дотичній до зображення місцевого меридіана.</p>
+<figure id="fig11" class="lesson" data-figure-note>
+<div class="worksheet" id="norths"></div>
+<figcaption><b>Рис. 7.11</b> Північ сітки та геодезична північ у пункті B на 53° пн. ш. і 13° сх. д.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.11" aria-expanded="false" aria-controls="figure-note-7-11"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-11" hidden><strong>Примітка</strong>Кут розраховано для тієї самої проєкції з осьовим меридіаном 9° сх. д. Сітку для наочності показано крупніше.</div></div></figure>
+<p>Від осьового меридіана на схід і захід місцевий напрямок на полюс дедалі більше відхиляється від вертикальних ліній сітки. Кут між цими двома напрямками називають <strong>зближенням меридіанів</strong>. На осьовому меридіані він дорівнює нулю. В інших пунктах його слід ураховувати під час перенесення напрямків між картою й місцевістю.</p>
+<p><span class="topic-transition">Маючи на карті координати двох пунктів, легко провести між ними відрізок. Однак для польових вимірювань потрібні відстань і напрямок уздовж поверхні еліпсоїда. Як їх визначити?</span></p>
+</section>
+<section aria-labelledby="p7.4">
+<h2 id="p7.4"><span>7.4</span>Від відрізка на карті до геодезичної лінії</h2>
+<p>На плоскому плані за <a href="../rozdil-4/index.html#p4.3">різницями координат</a> двох пунктів можна обчислити довжину відрізка та кут до півночі сітки. На земній кулі найкоротший шлях відповідає дузі <a href="../rozdil-2/index.html#great">великого кола</a>. На еліпсоїді для такого шляху потрібен загальніший розрахунок.</p>
+<p><strong>Геодезична лінія</strong> — локально найпряміший шлях по поверхні. Її достатньо коротка ділянка є найкоротшим шляхом між своїми кінцями. Напрямок дотичної до неї в кожному пункті задає <strong>геодезичний азимут</strong>, кут від місцевого меридіана за годинниковою стрілкою.</p>
+<div class="with-art" data-period="1825 р."><div class="faces"><div class="likeness" data-person="Bessel"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Фрідріх Вільгельм Бессель. Портрет 1839 р."><img src="../assets/83944527da078e838927.jpg" alt="Фрідріх Вільгельм Бессель. Портрет 1839 р."><span>Фрідріх Вільгельм Бессель</span><small>Портрет 1839 р.</small></button><div hidden>Крістіан Альбрехт Єнсен. Суспільне надбання. <a href="https://commons.wikimedia.org/wiki/File:Friedrich_Wilhelm_Bessel_(1839_painting).jpg">Вікісховище ↗</a></div></div></div><p>У 1825 році Фрідріх Вільгельм Бессель описав спосіб обчислювати геодезичну широту й довготу за виміряними довжинами та напрямками для сплюснутого еліпсоїда. Він підготував таблиці, які полегшували ці обчислення. Для продовження геодезичної мережі стало можливим ураховувати зміну форми поверхні й напрямків.<sup><a id="r8" href="#s8">8</a></sup></p></div>
+<figure id="fig12" class="lesson" data-figure-note>
+<div class="spread two"><div class="cell"><b>Обернена задача</b><div id="inverse"></div><div class="task-line">Відомі координати A і B</div><strong>Довжина 232,113 км</strong><small>Початковий азимут 60,17°</small></div><div class="cell"><b>Пряма задача</b><div id="direct"></div><div class="task-line">Відомі A, довжина й азимут</div><strong>Координати B</strong><small>53° пн. ш., 13° сх. д.</small></div></div>
+<figcaption><b>Рис. 7.12</b> Два способи обчислення тієї самої геодезичної лінії між A і B. На її кінцях місцеві меридіани задають різні напрями на північ.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.12" aria-expanded="false" aria-controls="figure-note-7-12"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-12" hidden><strong>Примітка</strong>Пункти умовні. Числа отримано сучасним розрахунком на еліпсоїді. Рисунок передає напрямки геодезичної лінії, місцеві меридіани і відомі величини; це локальна схема.</div></div></figure>
+<p>Якщо відомі широти й довготи пунктів A та B, шукаємо довжину геодезичної лінії і напрямки на її кінцях. Це <strong>обернена геодезична задача</strong>. Якщо ж треба продовжити мережу від A за відомим азимутом і виміряною довжиною, обчислюємо координати B. Це <strong>пряма геодезична задача</strong>.</p>
+<p>У нашому прикладі для пункту B з координатами 53° пн. ш. і 13° сх. д. довжина від A по еліпсоїду становить близько 232 113 м. За координатами тих самих пунктів у вибраній поперечній проєкції прямий відрізок на площині має довжину приблизно 232 203 м. Різниця близько 90 м виникла переважно через зміну масштабу проєкції вздовж шляху. Крім того, зображення геодезичної лінії трохи відхиляється від прямого відрізка між її кінцями.</p>
+<figure id="fig12a" class="lesson">
+<div class="worksheet" id="geodesic-comparison"></div>
+<figcaption><b>Рис. 7.12а</b> Відхилення зображення геодезичної лінії від прямої між A і B в поперечній проєкції. Поперечну шкалу збільшено, щоб показати різницю в метрах.</figcaption>
+</figure>
+<aside class="history-note">У цьому прикладі використано сучасний розрахунок на еліпсоїді з півосями 6 378 137 м і приблизно 6 356 752 м. Умовні пункти та координати ілюструють принцип обчислень, які розвивалися в першій половині XIX ст.</aside>
+<p><span class="topic-transition">Ми знову отримали різні довжини для однієї лінії на поверхні й на карті. Чи можна змінити правила побудови карти так, щоб усі відстані збіглися?</span></p>
+</section>
+<section aria-labelledby="p7.5">
+<h2 id="p7.5"><span>7.5</span>Кривина поверхні й рівень води</h2>
+<h3>Що заважає розгорнути Землю</h3>
+<p data-period="1827 р.">У <a href="../rozdil-6/index.html#p6.3">попередньому розділі</a> ми намагалися прикласти паперовий круг до Північного полюса глобуса. Якщо підрізати круг між меридіанами, його край стає коротшим. Так смужки паперу краще прилягають до земної кулі.</p>
+<p>У 1827 році Гаусс встановив важливу властивість викривленої поверхні. Візьмемо малий фрагмент поверхні та розглянемо її найбільший і найменший вигин у двох взаємно перпендикулярних напрямках. Чим менший радіус відповідного кола кривини, тим сильніший вигин. Його кривина дорівнює 1/R, а кривина прямої — нулю. Добуток двох основних кривин поверхні називають <strong>гауссовою кривиною</strong>. Її можна визначити за вимірюваннями на самій поверхні.<sup><a id="r9" href="#s9">9</a></sup></p>
+<figure id="fig13" class="lesson" data-figure-note>
+<div class="spread three"><div class="cell"><b>Площина</b><div id="surface-flat"></div><strong>Кривина 0</strong></div><div class="cell"><b>Циліндр</b><div id="surface-cylinder"></div><strong>Кривина 0</strong></div><div class="cell"><b>Куля</b><div id="surface-sphere"></div><strong>Кривина &gt; 0</strong></div></div>
+<figcaption><b>Рис. 7.13</b> Площину можна зігнути в циліндр без розтягування. У кулі поверхня викривлена в обох основних напрямках.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.13" aria-expanded="false" aria-controls="figure-note-7-13"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-13" hidden><strong>Примітка</strong>Поверхні зображено умовно. Кривина тут означає гауссову кривину — добуток двох основних кривин.</div></div></figure>
+<p>Площина не вигнута в жодному напрямку. У циліндрі один напрямок кривий, інший уздовж осі прямий. Добуток кривин в обох випадках дорівнює нулю. У кулі обидві кривини додатні.</p>
+<p>Згинання поверхні без розтягування зберігає гауссову кривину. Саме тому аркуш можна згорнути навколо циліндра та розпрямити знову, а поверхню кулі неможливо розгорнути на площину зі збереженням усіх відстаней.</p>
+<h3>За якою поверхнею визначати висоти</h3>
+<p>Еліпсоїд дає змогу обчислювати положення пунктів на поверхні Землі. Землеміри також визначали висоти для спорудження доріг і каналів. <span class="topic-transition">Щоб запроєктувати канал, потрібно знати, у який бік потече вода. Чи достатньо для цього відстані до еліпсоїда?</span></p>
+<p data-period="1828 р.">За результатами <a href="../rozdil-5/index.html#p5.3">спостережень місцевої вертикалі</a> вже було відомо, що напрямок виска залежить від розподілу мас усередині Землі. Нормаль до еліпсоїда задається лише формою моделі. Вода у сполучених посудинах установлюється на спільному фізичному рівні, який визначає тяжіння.</p>
+<figure id="fig14" class="lesson" data-figure-note>
+<div class="spread two"><div class="cell"><b>Однакова висота над еліпсоїдом</b><div id="water-before"></div></div><div class="cell"><b>Після вирівнювання води</b><div id="water-after"></div></div></div>
+<figcaption><b>Рис. 7.14</b> Однакова відстань над еліпсоїдом у двох посудинах може відповідати різним фізичним рівням. Вода вирівнюється відповідно до поля тяжіння.</figcaption>
+<div class="figure-note"><button type="button" aria-label="Примітка до рис. 7.14" aria-expanded="false" aria-controls="figure-note-7-14"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-7-14" hidden><strong>Примітка</strong>Локальний розріз. Відхилення рівневих поверхонь від еліпсоїда перебільшено. У спрощеній моделі обидві посудини мають однаковий переріз.</div></div></figure>
+<p>Щоб підняти вантаж проти тяжіння, треба виконати роботу. Для тієї самої маси робота залежить і від висоти підйому, і від сили тяжіння. За роботою тяжіння при переміщенні одиниці маси між точками можна визначити різницю <strong>потенціалів</strong> поля тяжіння. У геодезії враховують також вплив обертання Землі.</p>
+<p>Якщо переміщення між двома точками не змінює потенціалу, вони перебувають на одному фізичному рівні. Поверхню, на якій потенціал має однакове значення, називають <strong>рівневою</strong>. У кожній її точці місцева вертикаль перпендикулярна до поверхні. На рис. 7.14 вода перетікає зліва направо, поки поверхні води в обох посудинах не опиняться на тому самому фізичному рівні.</p>
+<p>У 1828 році Гаусс розглядав продовження поверхні спокійного моря під материками. Із багатьох рівневих поверхонь можна обрати одну, пов’язану із середнім рівнем океану. Припливи, вітер і течії впливають на фактичну висоту морської води, тому потрібні тривалі спостереження за рівнем моря й відомості про тяжіння.<sup><a id="r10" href="#s10">10</a></sup></p>
+</section>
+<div class="end">
+<div class="next-chapter">
+<p>Еліпсоїд задає геометричну модель для горизонтальних координат. Для фізичного відліку висот потрібна рівнева поверхня. Коли різні країни почали будувати власні геодезичні мережі, вони обирали різні моделі й вихідні пункти. Як зіставити отримані карти та висоти?</p>
+<p class="next">У розділі 8</p><h2>Чому різні карти однієї території не збігаються</h2>
+</div>
+<a class="prevlink" href="../rozdil-6/index.html">← Розділ 6. Як перенести поверхню Землі на площину</a>
+</div></article></main>
+<footer id="notes"><div><h2>Джерела та ілюстрації</h2>
+<ol><li id="s1">Історичний теодоліт Джессі Рамсдена, 1787 р. Гравюра з <a href="https://commons.wikimedia.org/wiki/File:RamsdenRS_theodolite_of_1787.jpg">праці Вільяма Роя про тріангуляцію між Гринвічем і Парижем</a>, Philosophical Transactions, 1790, табл. III. Суспільне надбання. Рисунок пояснює принцип горизонтальних відліків. <a href="#r1">До тексту</a></li>
+<li id="s2">Сферичний надлишок і геодезичні лінії. <a href="https://geographiclib.sourceforge.io/html/python/geodesics.html">GeographicLib: Geodesics on the ellipsoid</a>. Для кулі надлишок трикутника в радіанах дорівнює його площі, поділеній на квадрат радіуса. <a href="#r2">До тексту</a></li>
+<li id="s3">Історія методу найменших квадратів: <a href="https://mathshistory.st-andrews.ac.uk/BEA/legendre_bea.pdf">біографія Лежандра</a> та <a href="https://mathshistory.st-andrews.ac.uk/DSB/Gauss.pdf">біографія Гаусса</a> в архіві MacTutor, Університет Сент-Ендрюса. <a href="#r3">До тексту</a></li>
+<li id="s4"><a href="https://whc.unesco.org/en/list/1187/">UNESCO. Struve Geodetic Arc</a>. Номінаційна документація містить історію перших робіт у Ліфляндії та Литві. <a href="#r4">До тексту</a></li>
+<li id="s5"><a href="https://land.gov.ua/wp-content/uploads/2020/02/Struve_Nom_FORM_2005.pdf#page=136">Номінаційна документація дуги Струве</a>, таблиця базисів і опис мірних приладів, сторінки 136–137 PDF. Довжини в метрах наведено за цією таблицею. Історичні креслення відтворено з видання Національного географічного інституту Іспанії <a href="https://www.ign.es/resources/acercaDe/libDigPub/La_Medida_de_la_Tierra.pdf#page=119">La Medida de la Tierra entre 1816 y 1855, с. 119</a> (ділянка Ліфляндії) та <a href="https://www.ign.es/resources/acercaDe/libDigPub/La_Medida_de_la_Tierra.pdf#page=152">с. 152</a> (прилад Струве, з колекції IGN). Використано фрагменти історичних зображень. <a href="#r5">До тексту</a></li>
+<li id="s6">Розвиток поперечної проєкції для еліпсоїда і її застосування в Ганновері: <a href="https://www.mygeodesy.id.au/documents/Gauss-Krueger%20Paris%20Conference%20V2.pdf">R. E. Deakin та ін., The Gauss–Krueger Projection</a> (2011). <a href="#r6">До тексту</a></li>
+<li id="s7">Формули поперечної проєкції Меркатора в сучасному обчисленні: <a href="https://proj.org/en/stable/operations/projections/tmerc.html">документація PROJ</a>. Навчальні координати, масштаб і зближення меридіанів розраховані для еліпсоїда WGS 84 з осьовим меридіаном 9° сх. д., коефіцієнтом масштабу 1 та нульовими зміщеннями. <a href="#r7">До тексту</a></li>
+<li id="s8">Ф. В. Бессель, <a href="https://arxiv.org/abs/0908.1824">The calculation of longitude and latitude from geodesic measurements</a>, англійський переклад праці 1825 року (C. F. F. Karney, R. E. Deakin). Числовий приклад у тексті обчислено сучасним алгоритмом геодезичних ліній на еліпсоїді. <a href="#r8">До тексту</a></li>
+<li id="s9">К. Ф. Гаусс, <a href="https://old.maa.org/press/maa-reviews/general-investigations-of-curved-surfaces-edited-with-an-introduction-and-notes-by-peter-pesic">General Investigations of Curved Surfaces</a>. Рецензія Mathematical Association of America на видання праці 1827 року. <a href="#r9">До тексту</a></li>
+<li id="s10"><a href="https://geodesy.noaa.gov/GEOID/geoid_def.html">NOAA National Geodetic Survey. What is the geoid?</a> Історичний зв’язок із працями Гаусса 1828 року та визначення фізичної рівневої поверхні. <a href="#r10">До тексту</a></li></ol>
+<p>Вступна історія та числові приклади умовні. Панораму створено за допомогою ШІ. Геометричні схеми й анімації виконано для посібника.</p>
+<a class="up" href="#top">↑ На початок розділу</a></div></footer>
+<dialog id="zoom" aria-labelledby="scan-title"><form method="dialog"><span id="scan-title"></span><button aria-label="Закрити">×</button></form><div class="scroll"><img alt=""></div></dialog>
+
+<script>
+{
+const get=id=>document.getElementById(id)
+const ink='#102e50',sea='#007775',blue='#176da4',gold='#b2570b',pale='#d0e8ed',grid='#86b6c1',warm='#fff1ce',muted='#47667b'
+const rad=Math.PI/180
+const {sin,cos,sqrt,atan2,hypot,abs}=Math
+const fmt=(n,d=1)=>Number(n.toFixed(d)).toLocaleString('uk-UA',{maximumFractionDigits:d})
+const signed=(n,d=1)=>n>0?'+'+fmt(n,d):n<0?'−'+fmt(-n,d):'0'
+const text=(x,y,s,size=17,color=ink,anchor='middle',weight=550)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const line=(a,b,color=ink,width=2,dash='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''} stroke-linecap="round"/>`
+const dot=(p,r=4,color=ink)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${color}"/>`
+const circle=(p,r,fill='none',stroke=ink,sw=1.5)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+const rect=(x,y,w,h,fill,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" rx="2"/>`
+const path=(points,stroke=ink,sw=2,fill='none',closed=false,dash='')=>`<path d="M${points.map(p=>p.map(v=>v.toFixed(3)).join(',')).join('L')}${closed?'Z':''}" stroke="${stroke}" stroke-width="${sw}" fill="${fill}" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="'+dash+'"':''}/>`
+const at=(c,r,a)=>[c[0]+r*cos(a*rad),c[1]+r*sin(a*rad)]
+const range=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i))
+const arc=(c,r,a,b,color=gold,sw=2)=>path(range(32,t=>at(c,r,a+(b-a)*t)),color,sw)
+function arrow(a,b,color=ink,sw=2){
+ const angle=atan2(b[1]-a[1],b[0]-a[0])/rad
+ return line(a,b,color,sw)+path([at(b,8,angle+150),b,at(b,8,angle-150)],color,sw)
+}
+function svg(w,h,name,contents){
+ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}" xmlns="http://www.w3.org/2000/svg">${contents}</svg>`
+}
+function draw(id,w,h,description,contents){get(id).innerHTML=svg(w,h,description,contents)}
+function labels(points,names,offsets){
+ return points.map((p,i)=>dot(p)+text(p[0]+offsets[i][0],p[1]+offsets[i][1],names[i],18)).join('')
+}
+function angleMark(p,r,a,b,label){
+ const center=at(p,r+16,(a+b)/2)
+ return arc(p,r,a,b)+text(center[0],center[1]+5,label,15,gold)
+}
+const center=[160,149]
+const sightA=at(center,121,-70),sightB=at(center,121,-10)
+draw('directions',320,310,'Два наведення труби й відліки напрямків 20 та 80 градусів',circle(center,102,'#fcfdf9',grid,2)+
+ range(71,(_,i)=>line(at(center,102,i*5),at(center,i%6===0?90:97,i*5),ink,i%6===0?1.5:.8)).join('')+
+ arrow(center,[160,18],muted,1.4)+text(160,14,'0°',15)+
+ arrow(center,sightA,blue,3)+arrow(center,sightB,sea,3)+dot(center,6)+
+ circle(sightA,5,warm,blue,2)+circle(sightB,5,warm,sea,2)+
+ text(sightA[0]+18,sightA[1]-10,'A',19,blue)+text(sightB[0]+8,sightB[1]-10,'B',19,sea)+
+ arc(center,46,-70,-10)+text(212,109,'60°',17,gold)+
+ text(105,270,'A  20°00′00″',15,blue)+text(232,270,'B  80°00′06″',15,sea)+
+ text(160,294,'Різниця 60°00′06″',18,ink))
+const angleA=51+20/60+12/3600,angleB=68+39/60+48/3600
+const a=[50,225],b=[270,225]
+const xOffset=(b[0]-a[0])*Math.tan(angleB*rad)/(Math.tan(angleA*rad)+Math.tan(angleB*rad))
+const c=[a[0]+xOffset,a[1]-xOffset*Math.tan(angleA*rad)]
+draw('triangle',320,270,'Трикутник з трьома виміряними кутами',path([a,b,c],blue,2.8,pale,true)+
+ labels([a,b,c],['A','B','C'],[[-9,24],[9,24],[0,-14]])+
+ angleMark(a,32,-angleA,0,'51°')+angleMark(b,31,-180,-180+angleB,'69°')+angleMark(c,31,angleB,180-angleA,'60°'))
+draw('flat-triangle',320,218,'Плоский трикутник із сумою кутів 180 градусів',path([[42,184],[278,184],[160,28]],blue,2.5,pale,true)+
+ angleMark([42,184],25,-53,0,'53°')+angleMark([278,184],25,-180,-127,'53°')+angleMark([160,28],25,53,127,'74°'))
+// Orthographic rendering of a spherical patch.
+const dot3=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0)
+function globeProjection(lat,lon,clat,clon,cx,cy,radius){
+ const p=lat*rad,l=(lon-clon)*rad,phi=clat*rad
+ return [cx+radius*cos(p)*sin(l),cy-radius*(cos(phi)*sin(p)-sin(phi)*cos(p)*cos(l)),sin(phi)*sin(p)+cos(phi)*cos(p)*cos(l)]
+}
+function sphereLine(list,centerLat=36,centerLon=45,cx=160,cy=117,r=94){
+ return list.map(([lo,la])=>globeProjection(la,lo,centerLat,centerLon,cx,cy,r).slice(0,2))
+}
+const patch=sphereLine([...range(32,t=>[0,t*90]),...range(32,t=>[90,90-t*90]),...range(32,t=>[90-90*t,0])])
+let globe=circle([160,117],94,'#c4e5ed',blue,1.6)
+for(let lon=0;lon<360;lon+=30){
+ const points=range(120,t=>globeProjection(-90+180*t,lon,36,45,160,117,94))
+ globe+=visiblePaths(points,grid,.75)
+}
+for(let lat=-60;lat<=60;lat+=30){
+ const points=range(180,t=>globeProjection(lat,360*t,36,45,160,117,94))
+ globe+=visiblePaths(points,grid,.75)
+}
+function visiblePaths(points,color,width){
+ let parts=[],current=[]
+ for(const p of points){if(p[2]>=0)current.push(p.slice(0,2));else if(current.length){parts.push(current);current=[]}}
+ if(current.length)parts.push(current)
+ return parts.filter(p=>p.length>1).map(p=>path(p,color,width)).join('')
+}
+const vertices=sphereLine([[0,0],[90,0],[0,90]])
+draw('sphere-triangle',320,218,'Сферичний трикутник з трьома прямими кутами',globe+
+ path(patch,sea,2.7,'#ffdb88b0',true)+vertices.map(p=>dot(p,4,ink)).join('')+
+ text(92,167,'90°',17,ink)+text(226,167,'90°',17,ink)+text(160,34,'90°',17,ink))
+
+const errInput=get('correction')
+function renderCorrection(){
+ const c=Number(errInput.value),ab=(6-c)/2,total=2*ab*ab+c*c
+ const values=[ab,ab,c],positions=[70,160,250]
+ draw('corrections',320,225,'Розподіл шести секунд поправок між трьома кутами',
+  line([28,45],[292,45],grid,1.5)+range(3,(_,i)=>line([25,45+i*46],[294,45+i*46],grid,.7,'3 4')).join('')+
+  values.map((v,i)=>rect(positions[i]-18,45,36,23*v,i===2?gold:sea)+text(positions[i],32,['A','B','C'][i],18)+text(positions[i],Math.max(64,45+23*v+19),'−'+fmt(v,3)+'″',15,i===2?gold:sea)).join('')+
+  text(160,219,'Сума поправок −6″',16,muted))
+ get('correction-values').innerHTML=values.map((v,i)=>`<tr><td>${['A','B','C'][i]}</td><td>${v===0?'0':'−'+fmt(v,3)}″</td><td>${fmt(v*v,3)}</td></tr>`).join('')
+ get('square-total').textContent=fmt(total,3)+' ″²'
+ get('correction-verdict').textContent=abs(c-2)<.01?'Мінімум 12 ″²':'Найменше можливе 12 ″²'
+ errInput.nextElementSibling.value=(c===0?'0':'−'+fmt(c,2))+'″'
+}
+// Run the explanatory sweep only while its figure is visible. Manual input
+// pauses it and resumes smoothly from the selected value.
+function loopingSlider(input,render,from,to,period){
+ let visible=false,manualUntil=0,previous=0,current=Number(input.value),direction=-1,held=false
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;previous=0},{threshold:.24})
+ observer.observe(input.closest('figure'))
+ input.addEventListener('input',()=>{manualUntil=held?Infinity:performance.now()+4500;current=Number(input.value);render()})
+ input.closest('figure').addEventListener('pointerdown',e=>{
+  if(e.target===input||e.target.closest('.draggable-plot')){held=true;manualUntil=Infinity}
+ })
+ const release=()=>{if(held){held=false;manualUntil=performance.now()+4500}}
+ window.addEventListener('pointerup',release)
+ window.addEventListener('pointercancel',release)
+ function frame(t){
+  if(visible&&!reduced.matches&&t>manualUntil){
+   if(previous){current+=direction*(to-from)*Math.min(t-previous,100)/period
+    if(current<=from){current=from;direction=1}
+    if(current>=to){current=to;direction=-1}
+    const before=input.value;input.value=current;if(input.value!==before)render()
+   }
+   previous=t
+  }else previous=0
+  requestAnimationFrame(frame)
+ }
+ render();requestAnimationFrame(frame)
+}
+loopingSlider(errInput,renderCorrection,0,6,12500)
+
+const baseInput=get('base-shift')
+const network=[[0,0],[0,1],[1.65,.35],[2.55,1.9],[4.65,0],[4.65,4]]
+function renderNetwork(){
+ const error=Number(baseInput.value),scale=1+error*.045
+ const project=(p,s=1)=>[85+p[0]*s*94,318-p[1]*s*61]
+ const original=network.map(p=>project(p)),measured=network.map(p=>project(p,scale))
+ const edges=[[0,1],[0,2],[1,2],[1,3],[2,3],[2,4],[3,4],[3,5],[4,5]]
+ let out=edges.map(([i,j])=>line(original[i],original[j],grid,1.5,'5 4')).join('')
+ out+=edges.map(([i,j])=>line(measured[i],measured[j],blue,2)).join('')
+ out+=line(original[4],original[5],sea,6)+line(measured[0],measured[1],gold,5)
+ out+=measured.map((p,i)=>dot(p,4,blue)+text(p[0]+(i<2?-16:9),p[1]+(i===4?19:-10),'ABCDEF'[i],17)).join('')
+ out+=text(35,287,'AB',16,gold)+text(590,85,'EF',16,sea)+text(320,349,'Трикутники передають масштаб AB до EF',18,ink)
+ out+=line([335,24],[366,24],grid,2,'5 4')+text(377,29,'правильний масштаб',14,muted,'start')
+ draw('network',640,365,'Мережа трикутників та незалежно виміряна сторона EF',out)
+ get('base-value').textContent=fmt(1000+error,1)+' м'
+ get('check-value').textContent=fmt(4000+4*error,1)+' м'
+ get('base-error').textContent=signed(4*error,1)+' м'
+ baseInput.nextElementSibling.value=signed(error,1)+'‰'
+}
+loopingSlider(baseInput,renderNetwork,-1,1,11000)
+
+// Geographic position of the three historical bases, shown at approximate
+// latitudes. The linking line is the meridian corridor, not a survey itinerary.
+const mapX=130,mapY=37,scaleLat=28.5
+const sites=[['Сімуна',59.03,'Естонія',1827],['Понеделі',55.97,'Литва',1820],['Оссовниця',52.23,'Білорусь',1827]]
+let map=rect(17,14,286,246,'#f8fcfd')+rect(105,23,50,235,'#d3ebe6')+
+ line([mapX,23],[mapX,258],sea,2,'4 5')+text(mapX,276,'Дуга меридіана',15,sea)
+for(let i=52;i<=60;i+=2){
+ const y=mapY+(59.03-i)*scaleLat
+ if(y<18||y>262)continue
+ map+=line([24,y],[295,y],grid,.8)+text(30,y-4,i+'°',13,muted,'start')
+}
+sites.forEach(([name,lat,country,year])=>{
+ const y=mapY+(59.03-lat)*scaleLat
+ map+=line([mapX,y],[165,y],sea,2)+dot([mapX,y],5,sea)+text(172,y-4,name,16,ink,'start')+text(172,y+13,country+' · '+year,12,muted,'start')
+})
+draw('struve-map',320,293,'Широти Сімуни, Понеделі та Оссовниці',map)
+let rods=line([28,194],[612,194],grid,2)
+for(const x of [40,228,416]){
+ rods+=rect(x,107,175,24,'#aa7951',ink,1.5)+rect(x+5,111,165,8,'#d7bd90')+
+  line([x+35,132],[x+18,194],ink,3)+line([x+35,132],[x+53,194],ink,3)+
+  line([x+140,132],[x+123,194],ink,3)+line([x+140,132],[x+158,194],ink,3)+
+  rect(x+43,95,78,7,'#fbfbfa',ink,1.2)+line([x+48,98.5],[x+110,98.5],gold,2)+dot([x+48,98.5],4,gold)
+}
+rods+=line([215,119],[228,119],gold,5)+line([403,119],[416,119],gold,5)
+rods+=line([40,58],[215,58],blue,2)+line([40,52],[40,64],blue,2)+line([215,52],[215,64],blue,2)+text(127,49,'≈ 3,9 м',18,blue)
+rods+=line([304,47],[300,95],muted,1.5)+text(310,34,'Термометр',17,ink)+line([478,70],[410,115],gold,1.5)+text(494,49,'Контакт кінців',17,gold)+text(320,224,'Довжини брусків і проміжків додають',18,ink)
+draw('rods',640,239,'Три послідовні мірні бруски, термометри й контактні пристрої',rods)
+
+// Two true normal sections of an exaggerated oblate ellipsoid.
+const flatten=.78,phi=43*rad
+const e2=1-flatten**2,nu=1/sqrt(1-e2*sin(phi)**2)
+const P=[nu*cos(phi),0,nu*(1-e2)*sin(phi)]
+const normal=[cos(phi),0,sin(phi)],north=[-sin(phi),0,cos(phi)],east=[0,1,0]
+const add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k)
+const metric=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]/flatten**2
+const cameraLon=-31*rad,cameraLat=19*rad
+const viewEast=[-sin(cameraLon),cos(cameraLon),0],viewUp=[-sin(cameraLat)*cos(cameraLon),-sin(cameraLat)*sin(cameraLon),cos(cameraLat)]
+const viewDir=[cos(cameraLat)*cos(cameraLon),cos(cameraLat)*sin(cameraLon),sin(cameraLat)]
+function project3(p){return [160+107*dot3(p,viewEast),145-107*dot3(p,viewUp),dot3([p[0],p[1],p[2]/flatten**2],viewDir)]}
+function ellipsoid(lat,lon){return [cos(lat)*cos(lon),cos(lat)*sin(lon),flatten*sin(lat)]}
+// The orthographic outline is an ellipse since the rotation axis lies in
+// the vertical image plane.
+let sectionSvg=`<ellipse cx="160" cy="145" rx="107" ry="${107*sqrt(flatten**2*cos(cameraLat)**2+sin(cameraLat)**2)}" fill="#d3eaf0" stroke="#5a9cb0" stroke-width="1.4"/>`
+for(let lon=0;lon<360;lon+=30)sectionSvg+=visiblePaths(range(180,t=>project3(ellipsoid(-Math.PI/2+Math.PI*t,lon*rad))),grid,.7)
+for(let lat=-60;lat<=60;lat+=30)sectionSvg+=visiblePaths(range(180,t=>project3(ellipsoid(lat*rad,2*Math.PI*t))),grid,.7)
+function normalSection(tangent){
+ return range(180,t=>{
+  const theta=-Math.PI/2+Math.PI*t,u=add(mul(normal,-cos(theta)),mul(tangent,sin(theta)))
+  return add(P,mul(u,-2*metric(P,u)/metric(u,u)))
+ })
+}
+const mer=normalSection(north),pv=normalSection(east),para=range(180,t=>[hypot(P[0],P[1])*cos(t*2*Math.PI),hypot(P[0],P[1])*sin(t*2*Math.PI),P[2]])
+for(const [list,color] of [[mer,blue],[pv,gold],[para,sea]]){
+ sectionSvg+=path(list.map(p=>project3(p).slice(0,2)),color,1.2,'none',false,'4 4')
+ sectionSvg+=visiblePaths(list.map(project3),color,2.8)
+}
+const ps=project3(P).slice(0,2),normalEnd=project3(add(P,mul(normal,.5))).slice(0,2)
+sectionSvg+=arrow(ps,normalEnd,ink,2.3)+dot(ps,5,ink)+text(ps[0]+4,ps[1]+20,'P',17,ink)+text(normalEnd[0]+5,normalEnd[1]-14,'Нормаль',14,ink,'end')
+draw('sections',320,254,'Еліпсоїд з меридіаном, першим вертикалом та паралеллю в точці P',sectionSvg)
+const M=nu*(1-e2)/(1-e2*sin(phi)**2),rM=M*90,rN=nu*90
+// Use the common tangent and accurate circular osculating arc radius ratio.
+const rSmall=95,rLarge=rSmall*rN/rM
+function contactArc(r){return range(100,t=>{const x=(-.87+1.74*t)*rSmall;return [160+x,49+r-sqrt(r*r-x*x)]})}
+draw('curvature',320,254,'Два кола кривини, що мають спільну дотичну',
+ line([31,49],[289,49],muted,1.5,'4 3')+path(contactArc(rLarge),gold,3)+path(contactArc(rSmall),blue,3)+
+ line([160,49],[160,49+rLarge],grid,1.4,'5 4')+dot([160,49],5)+dot([160,49+rSmall],4,blue)+dot([160,49+rLarge],4,gold)+
+ text(178,40,'P',18,ink)+text(147,100,'M',17,blue)+text(180,133,'ν',19,gold)+
+ text(160,224,'Спільна дотична',16,muted))
+
+const mapData={"meridians":[{"lon":8,"points":[[-71695.1256,5541326.3458],[-71645.5385,5545033.8942],[-71595.927,5548741.4634],[-71546.291,5552449.0533],[-71496.6306,5556156.664],[-71446.9458,5559864.2954],[-71397.2366,5563571.9475],[-71347.503,5567279.6204],[-71297.745,5570987.3141],[-71247.9628,5574695.0284],[-71198.1561,5578402.7635],[-71148.3252,5582110.5193],[-71098.47,5585818.2959],[-71048.5905,5589526.0931],[-70998.6867,5593233.9111],[-70948.7587,5596941.7498],[-70898.8064,5600649.6091],[-70848.83,5604357.4892],[-70798.8293,5608065.39],[-70748.8045,5611773.3114],[-70698.7555,5615481.2535],[-70648.6823,5619189.2163],[-70598.5851,5622897.1998],[-70548.4637,5626605.204],[-70498.3182,5630313.2288],[-70448.1487,5634021.2743],[-70397.955,5637729.3404],[-70347.7374,5641437.4272],[-70297.4957,5645145.5346],[-70247.23,5648853.6627],[-70196.9403,5652561.8114],[-70146.6266,5656269.9807],[-70096.289,5659978.1707],[-70045.9274,5663686.3812],[-69995.5419,5667394.6124],[-69945.1325,5671102.8643],[-69894.6992,5674811.1367],[-69844.242,5678519.4297],[-69793.7609,5682227.7433],[-69743.2561,5685936.0775],[-69692.7273,5689644.4323],[-69642.1748,5693352.8077],[-69591.5985,5697061.2036],[-69540.9984,5700769.6201],[-69490.3746,5704478.0572],[-69439.727,5708186.5148],[-69389.0557,5711894.993],[-69338.3606,5715603.4918],[-69287.6419,5719312.0111],[-69236.8996,5723020.5509],[-69186.1335,5726729.1112],[-69135.3438,5730437.6921],[-69084.5305,5734146.2935],[-69033.6936,5737854.9154],[-68982.8331,5741563.5579],[-68931.9491,5745272.2208],[-68881.0414,5748980.9043],[-68830.1103,5752689.6082],[-68779.1556,5756398.3326],[-68728.1774,5760107.0775],[-68677.1758,5763815.8429],[-68626.1506,5767524.6287],[-68575.102,5771233.4351],[-68524.03,5774942.2618],[-68472.9346,5778651.1091],[-68421.8157,5782359.9767],[-68370.6735,5786068.8649],[-68319.5079,5789777.7734],[-68268.319,5793486.7024],[-68217.1067,5797195.6518],[-68165.8711,5800904.6217],[-68114.6123,5804613.6119],[-68063.3301,5808322.6225],[-68012.0247,5812031.6536],[-67960.696,5815740.705],[-67909.3441,5819449.7769],[-67857.969,5823158.8691],[-67806.5707,5826867.9817],[-67755.1492,5830577.1146],[-67703.7046,5834286.268],[-67652.2368,5837995.4416],[-67600.7459,5841704.6357],[-67549.2318,5845413.85],[-67497.6947,5849123.0848],[-67446.1345,5852832.3398],[-67394.5513,5856541.6152],[-67342.945,5860250.9109],[-67291.3157,5863960.2269],[-67239.6634,5867669.5632],[-67187.9881,5871378.9198],[-67136.2899,5875088.2967],[-67084.5687,5878797.6939],[-67032.8245,5882507.1113],[-66981.0574,5886216.5491],[-66929.2675,5889926.0071],[-66877.4546,5893635.4853],[-66825.6189,5897344.9839],[-66773.7604,5901054.5026],[-66721.879,5904764.0416],[-66669.9748,5908473.6009],[-66618.0478,5912183.1803],[-66566.098,5915892.78],[-66514.1254,5919602.3999],[-66462.1301,5923312.04],[-66410.1121,5927021.7003],[-66358.0714,5930731.3808],[-66306.008,5934441.0815],[-66253.9219,5938150.8023],[-66201.8132,5941860.5434],[-66149.6818,5945570.3046],[-66097.5278,5949280.0859],[-66045.3512,5952989.8874],[-65993.152,5956699.709],[-65940.9302,5960409.5508],[-65888.6859,5964119.4127],[-65836.4191,5967829.2947],[-65784.1297,5971539.1969],[-65731.8179,5975249.1191],[-65679.4835,5978959.0614],[-65627.1267,5982669.0239],[-65574.7475,5986379.0064],[-65522.3458,5990089.009],[-65469.9217,5993799.0316],[-65417.4752,5997509.0744],[-65365.0064,6001219.1371],[-65312.5152,6004929.22],[-65260.0016,6008639.3228],[-65207.4657,6012349.4457],[-65154.9076,6016059.5887],[-65102.3271,6019769.7516],[-65049.7244,6023479.9345],[-64997.0994,6027190.1375],[-64944.4521,6030900.3604],[-64891.7827,6034610.6034],[-64839.0911,6038320.8663],[-64786.3772,6042031.1491],[-64733.6413,6045741.452],[-64680.8831,6049451.7748],[-64628.1029,6053162.1175],[-64575.3005,6056872.4802],[-64522.4761,6060582.8628],[-64469.6295,6064293.2653],[-64416.7609,6068003.6878],[-64363.8703,6071714.1301],[-64310.9577,6075424.5924],[-64258.023,6079135.0745],[-64205.0664,6082845.5766],[-64152.0878,6086556.0985],[-64099.0872,6090266.6402],[-64046.0647,6093977.2019],[-63993.0203,6097687.7834]]},{"lon":9,"points":[[0.0,5540847.0417],[0.0,5544554.6879],[0.0,5548262.3554],[0.0,5551970.0444],[0.0,5555677.7548],[0.0,5559385.4866],[0.0,5563093.2398],[0.0,5566801.0144],[0.0,5570508.8103],[0.0,5574216.6277],[0.0,5577924.4664],[0.0,5581632.3265],[0.0,5585340.2079],[0.0,5589048.1107],[0.0,5592756.0349],[0.0,5596463.9804],[0.0,5600171.9473],[0.0,5603879.9355],[0.0,5607587.9451],[0.0,5611295.976],[0.0,5615004.0282],[0.0,5618712.1018],[0.0,5622420.1966],[0.0,5626128.3128],[0.0,5629836.4503],[0.0,5633544.6091],[0.0,5637252.7892],[0.0,5640960.9906],[0.0,5644669.2133],[0.0,5648377.4573],[0.0,5652085.7225],[0.0,5655794.0091],[0.0,5659502.3169],[0.0,5663210.646],[0.0,5666918.9963],[0.0,5670627.3679],[0.0,5674335.7607],[0.0,5678044.1748],[0.0,5681752.6101],[0.0,5685461.0667],[0.0,5689169.5445],[0.0,5692878.0435],[0.0,5696586.5637],[0.0,5700295.1052],[0.0,5704003.6678],[0.0,5707712.2517],[0.0,5711420.8567],[0.0,5715129.483],[0.0,5718838.1304],[0.0,5722546.799],[0.0,5726255.4888],[0.0,5729964.1997],[0.0,5733672.9319],[0.0,5737381.6851],[0.0,5741090.4596],[0.0,5744799.2551],[0.0,5748508.0719],[0.0,5752216.9097],[0.0,5755925.7687],[0.0,5759634.6488],[0.0,5763343.55],[0.0,5767052.4723],[0.0,5770761.4158],[0.0,5774470.3803],[0.0,5778179.3659],[0.0,5781888.3727],[0.0,5785597.4005],[0.0,5789306.4493],[0.0,5793015.5193],[0.0,5796724.6103],[0.0,5800433.7223],[0.0,5804142.8555],[0.0,5807852.0096],[0.0,5811561.1848],[0.0,5815270.381],[0.0,5818979.5983],[0.0,5822688.8366],[0.0,5826398.0959],[0.0,5830107.3762],[0.0,5833816.6774],[0.0,5837525.9997],[0.0,5841235.343],[0.0,5844944.7073],[0.0,5848654.0925],[0.0,5852363.4987],[0.0,5856072.9258],[0.0,5859782.374],[0.0,5863491.843],[0.0,5867201.333],[0.0,5870910.844],[0.0,5874620.3758],[0.0,5878329.9286],[0.0,5882039.5023],[0.0,5885749.0969],[0.0,5889458.7124],[0.0,5893168.3488],[0.0,5896878.0061],[0.0,5900587.6843],[0.0,5904297.3833],[0.0,5908007.1032],[0.0,5911716.844],[0.0,5915426.6056],[0.0,5919136.388],[0.0,5922846.1913],[0.0,5926556.0154],[0.0,5930265.8604],[0.0,5933975.7262],[0.0,5937685.6127],[0.0,5941395.5201],[0.0,5945105.4483],[0.0,5948815.3972],[0.0,5952525.367],[0.0,5956235.3575],[0.0,5959945.3687],[0.0,5963655.4008],[0.0,5967365.4535],[0.0,5971075.5271],[0.0,5974785.6213],[0.0,5978495.7363],[0.0,5982205.872],[0.0,5985916.0284],[0.0,5989626.2055],[0.0,5993336.4033],[0.0,5997046.6218],[0.0,6000756.861],[0.0,6004467.1209],[0.0,6008177.4014],[0.0,6011887.7026],[0.0,6015598.0244],[0.0,6019308.3669],[0.0,6023018.73],[0.0,6026729.1137],[0.0,6030439.5181],[0.0,6034149.9431],[0.0,6037860.3886],[0.0,6041570.8548],[0.0,6045281.3416],[0.0,6048991.8489],[0.0,6052702.3768],[0.0,6056412.9253],[0.0,6060123.4943],[0.0,6063834.0838],[0.0,6067544.6939],[0.0,6071255.3246],[0.0,6074965.9757],[0.0,6078676.6474],[0.0,6082387.3396],[0.0,6086098.0522],[0.0,6089808.7854],[0.0,6093519.539],[0.0,6097230.3131]]},{"lon":10,"points":[[71695.1256,5541326.3458],[71645.5385,5545033.8942],[71595.927,5548741.4634],[71546.291,5552449.0533],[71496.6306,5556156.664],[71446.9458,5559864.2954],[71397.2366,5563571.9475],[71347.503,5567279.6204],[71297.745,5570987.3141],[71247.9628,5574695.0284],[71198.1561,5578402.7635],[71148.3252,5582110.5193],[71098.47,5585818.2959],[71048.5905,5589526.0931],[70998.6867,5593233.9111],[70948.7587,5596941.7498],[70898.8064,5600649.6091],[70848.83,5604357.4892],[70798.8293,5608065.39],[70748.8045,5611773.3114],[70698.7555,5615481.2535],[70648.6823,5619189.2163],[70598.5851,5622897.1998],[70548.4637,5626605.204],[70498.3182,5630313.2288],[70448.1487,5634021.2743],[70397.955,5637729.3404],[70347.7374,5641437.4272],[70297.4957,5645145.5346],[70247.23,5648853.6627],[70196.9403,5652561.8114],[70146.6266,5656269.9807],[70096.289,5659978.1707],[70045.9274,5663686.3812],[69995.5419,5667394.6124],[69945.1325,5671102.8643],[69894.6992,5674811.1367],[69844.242,5678519.4297],[69793.7609,5682227.7433],[69743.2561,5685936.0775],[69692.7273,5689644.4323],[69642.1748,5693352.8077],[69591.5985,5697061.2036],[69540.9984,5700769.6201],[69490.3746,5704478.0572],[69439.727,5708186.5148],[69389.0557,5711894.993],[69338.3606,5715603.4918],[69287.6419,5719312.0111],[69236.8996,5723020.5509],[69186.1335,5726729.1112],[69135.3438,5730437.6921],[69084.5305,5734146.2935],[69033.6936,5737854.9154],[68982.8331,5741563.5579],[68931.9491,5745272.2208],[68881.0414,5748980.9043],[68830.1103,5752689.6082],[68779.1556,5756398.3326],[68728.1774,5760107.0775],[68677.1758,5763815.8429],[68626.1506,5767524.6287],[68575.102,5771233.4351],[68524.03,5774942.2618],[68472.9346,5778651.1091],[68421.8157,5782359.9767],[68370.6735,5786068.8649],[68319.5079,5789777.7734],[68268.319,5793486.7024],[68217.1067,5797195.6518],[68165.8711,5800904.6217],[68114.6123,5804613.6119],[68063.3301,5808322.6225],[68012.0247,5812031.6536],[67960.696,5815740.705],[67909.3441,5819449.7769],[67857.969,5823158.8691],[67806.5707,5826867.9817],[67755.1492,5830577.1146],[67703.7046,5834286.268],[67652.2368,5837995.4416],[67600.7459,5841704.6357],[67549.2318,5845413.85],[67497.6947,5849123.0848],[67446.1345,5852832.3398],[67394.5513,5856541.6152],[67342.945,5860250.9109],[67291.3157,5863960.2269],[67239.6634,5867669.5632],[67187.9881,5871378.9198],[67136.2899,5875088.2967],[67084.5687,5878797.6939],[67032.8245,5882507.1113],[66981.0574,5886216.5491],[66929.2675,5889926.0071],[66877.4546,5893635.4853],[66825.6189,5897344.9839],[66773.7604,5901054.5026],[66721.879,5904764.0416],[66669.9748,5908473.6009],[66618.0478,5912183.1803],[66566.098,5915892.78],[66514.1254,5919602.3999],[66462.1301,5923312.04],[66410.1121,5927021.7003],[66358.0714,5930731.3808],[66306.008,5934441.0815],[66253.9219,5938150.8023],[66201.8132,5941860.5434],[66149.6818,5945570.3046],[66097.5278,5949280.0859],[66045.3512,5952989.8874],[65993.152,5956699.709],[65940.9302,5960409.5508],[65888.6859,5964119.4127],[65836.4191,5967829.2947],[65784.1297,5971539.1969],[65731.8179,5975249.1191],[65679.4835,5978959.0614],[65627.1267,5982669.0239],[65574.7475,5986379.0064],[65522.3458,5990089.009],[65469.9217,5993799.0316],[65417.4752,5997509.0744],[65365.0064,6001219.1371],[65312.5152,6004929.22],[65260.0016,6008639.3228],[65207.4657,6012349.4457],[65154.9076,6016059.5887],[65102.3271,6019769.7516],[65049.7244,6023479.9345],[64997.0994,6027190.1375],[64944.4521,6030900.3604],[64891.7827,6034610.6034],[64839.0911,6038320.8663],[64786.3772,6042031.1491],[64733.6413,6045741.452],[64680.8831,6049451.7748],[64628.1029,6053162.1175],[64575.3005,6056872.4802],[64522.4761,6060582.8628],[64469.6295,6064293.2653],[64416.7609,6068003.6878],[64363.8703,6071714.1301],[64310.9577,6075424.5924],[64258.023,6079135.0745],[64205.0664,6082845.5766],[64152.0878,6086556.0985],[64099.0872,6090266.6402],[64046.0647,6093977.2019],[63993.0203,6097687.7834]]},{"lon":11,"points":[[143386.4785,5542764.4757],[143287.2819,5546471.7302],[143188.0364,5550179.0035],[143088.7421,5553886.2957],[142989.3989,5557593.6066],[142890.007,5561300.9363],[142790.5664,5565008.2848],[142691.077,5568715.6522],[142591.5389,5572423.0383],[142491.9522,5576130.4432],[142392.3168,5579837.8669],[142292.6329,5583545.3093],[142192.9004,5587252.7706],[142093.1195,5590960.2506],[141993.29,5594667.7494],[141893.4121,5598375.2669],[141793.4857,5602082.8032],[141693.511,5605790.3583],[141593.488,5609497.9321],[141493.4166,5613205.5246],[141393.2969,5616913.1359],[141293.129,5620620.7659],[141192.9129,5624328.4147],[141092.6486,5628036.0822],[140992.3361,5631743.7684],[140891.9755,5635451.4734],[140791.5669,5639159.197],[140691.1102,5642866.9394],[140590.6055,5646574.7005],[140490.0528,5650282.4803],[140389.4521,5653990.2788],[140288.8036,5657698.096],[140188.1071,5661405.9318],[140087.3629,5665113.7864],[139986.5708,5668821.6597],[139885.7309,5672529.5516],[139784.8433,5676237.4622],[139683.908,5679945.3914],[139582.925,5683653.3394],[139481.8943,5687361.3059],[139380.8161,5691069.2912],[139279.6903,5694777.2951],[139178.5169,5698485.3176],[139077.296,5702193.3588],[138976.0277,5705901.4186],[138874.7119,5709609.497],[138773.3487,5713317.5941],[138671.9382,5717025.7098],[138570.4803,5720733.8441],[138468.9751,5724441.997],[138367.4226,5728150.1686],[138265.8229,5731858.3587],[138164.176,5735566.5674],[138062.4819,5739274.7947],[137960.7407,5742983.0406],[137858.9524,5746691.3051],[137757.117,5750399.5882],[137655.2347,5754107.8898],[137553.3053,5757816.21],[137451.3289,5761524.5488],[137349.3056,5765232.9061],[137247.2354,5768941.2819],[137145.1184,5772649.6764],[137042.9545,5776358.0893],[136940.7439,5780066.5208],[136838.4865,5783774.9708],[136736.1823,5787483.4394],[136633.8315,5791191.9264],[136531.434,5794900.432],[136428.9899,5798608.9561],[136326.4993,5802317.4987],[136223.962,5806026.0598],[136121.3783,5809734.6393],[136018.7481,5813443.2374],[135916.0714,5817151.8539],[135813.3483,5820860.489],[135710.5788,5824569.1425],[135607.763,5828277.8144],[135504.9009,5831986.5048],[135401.9925,5835695.2137],[135299.0379,5839403.941],[135196.037,5843112.6868],[135092.99,5846821.451],[134989.8968,5850530.2336],[134886.7576,5854239.0347],[134783.5723,5857947.8541],[134680.3409,5861656.692],[134577.0636,5865365.5483],[134473.7402,5869074.423],[134370.371,5872783.3161],[134266.9559,5876492.2275],[134163.4949,5880201.1574],[134059.988,5883910.1056],[133956.4354,5887619.0723],[133852.837,5891328.0572],[133749.193,5895037.0606],[133645.5032,5898746.0823],[133541.7677,5902455.1223],[133437.9867,5906164.1807],[133334.1601,5909873.2574],[133230.2879,5913582.3524],[133126.3702,5917291.4658],[133022.4071,5921000.5975],[132918.3985,5924709.7475],[132814.3445,5928418.9158],[132710.2451,5932128.1024],[132606.1004,5935837.3072],[132501.9103,5939546.5304],[132397.6751,5943255.7719],[132293.3945,5946965.0316],[132189.0688,5950674.3096],[132084.6979,5954383.6058],[131980.2819,5958092.9203],[131875.8209,5961802.2531],[131771.3147,5965511.6041],[131666.7635,5969220.9733],[131562.1674,5972930.3607],[131457.5263,5976639.7664],[131352.8402,5980349.1903],[131248.1093,5984058.6324],[131143.3336,5987768.0927],[131038.513,5991477.5712],[130933.6477,5995187.0678],[130828.7376,5998896.5827],[130723.7828,6002606.1157],[130618.7834,6006315.6669],[130513.7393,6010025.2363],[130408.6506,6013734.8238],[130303.5174,6017444.4294],[130198.3396,6021154.0532],[130093.1173,6024863.6951],[129987.8506,6028573.3552],[129882.5394,6032283.0334],[129777.1839,6035992.7296],[129671.784,6039702.444],[129566.3398,6043412.1765],[129460.8514,6047121.9271],[129355.3186,6050831.6957],[129249.7417,6054541.4825],[129144.1206,6058251.2873],[129038.4553,6061961.1101],[128932.746,6065670.9511],[128826.9926,6069380.81],[128721.1951,6073090.687],[128615.3537,6076800.5821],[128509.4683,6080510.4952],[128403.539,6084220.4262],[128297.5658,6087930.3753],[128191.5487,6091640.3424],[128085.4878,6095350.3275],[127979.3831,6099060.3306]]},{"lon":12,"points":[[215070.2648,5545162.0835],[214921.4138,5548868.8463],[214772.4895,5552575.6247],[214623.4921,5556282.4187],[214474.4216,5559989.2282],[214325.278,5563696.0533],[214176.0613,5567402.894],[214026.7717,5571109.7502],[213877.4092,5574816.6219],[213727.9738,5578523.5092],[213578.4656,5582230.412],[213428.8846,5585937.3304],[213279.2309,5589644.2643],[213129.5045,5593351.2138],[212979.7055,5597058.1787],[212829.8339,5600765.1592],[212679.8898,5604472.1552],[212529.8733,5608179.1668],[212379.7843,5611886.1938],[212229.6229,5615593.2364],[212079.3893,5619300.2945],[211929.0833,5623007.368],[211778.7052,5626714.4571],[211628.2549,5630421.5617],[211477.7325,5634128.6818],[211327.138,5637835.8173],[211176.4715,5641542.9684],[211025.733,5645250.1349],[210874.9226,5648957.317],[210724.0403,5652664.5144],[210573.0863,5656371.7274],[210422.0604,5660078.9559],[210270.9629,5663786.1998],[210119.7937,5667493.4591],[209968.5529,5671200.734],[209817.2405,5674908.0242],[209665.8566,5678615.33],[209514.4013,5682322.6512],[209362.8746,5686029.9878],[209211.2765,5689737.3399],[209059.6071,5693444.7074],[208907.8664,5697152.0903],[208756.0545,5700859.4887],[208604.1715,5704566.9024],[208452.2174,5708274.3317],[208300.1923,5711981.7763],[208148.0961,5715689.2363],[207995.929,5719396.7118],[207843.691,5723104.2026],[207691.3821,5726811.7089],[207539.0025,5730519.2305],[207386.5521,5734226.7676],[207234.031,5737934.32],[207081.4392,5741641.8878],[206928.7769,5745349.471],[206776.0441,5749057.0696],[206623.2407,5752764.6835],[206470.3669,5756472.3129],[206317.4228,5760179.9575],[206164.4083,5763887.6176],[206011.3235,5767595.293],[205858.1685,5771302.9837],[205704.9433,5775010.6898],[205551.6479,5778718.4112],[205398.2825,5782426.148],[205244.8471,5786133.9001],[205091.3417,5789841.6676],[204937.7664,5793549.4503],[204784.1212,5797257.2484],[204630.4062,5800965.0618],[204476.6214,5804672.8905],[204322.7669,5808380.7345],[204168.8428,5812088.5938],[204014.849,5815796.4685],[203860.7857,5819504.3584],[203706.6529,5823212.2636],[203552.4506,5826920.1841],[203398.1789,5830628.1198],[203243.8378,5834336.0709],[203089.4275,5838044.0372],[202934.9479,5841752.0188],[202780.3991,5845460.0156],[202625.7811,5849168.0277],[202471.0941,5852876.055],[202316.338,5856584.0976],[202161.5129,5860292.1555],[202006.6189,5864000.2285],[201851.656,5867708.3169],[201696.6243,5871416.4204],[201541.5238,5875124.5391],[201386.3546,5878832.6731],[201231.1167,5882540.8223],[201075.8101,5886248.9867],[200920.435,5889957.1663],[200764.9914,5893665.3611],[200609.4793,5897373.5711],[200453.8988,5901081.7963],[200298.2499,5904790.0367],[200142.5327,5908498.2922],[199986.7473,5912206.5629],[199830.8936,5915914.8488],[199674.9718,5919623.1499],[199518.9819,5923331.4661],[199362.924,5927039.7974],[199206.798,5930748.1439],[199050.6041,5934456.5056],[198894.3424,5938164.8824],[198738.0127,5941873.2743],[198581.6153,5945581.6813],[198425.1502,5949290.1035],[198268.6173,5952998.5408],[198112.0169,5956706.9932],[197955.3489,5960415.4607],[197798.6133,5964123.9433],[197641.8103,5967832.441],[197484.9398,5971540.9538],[197328.002,5975249.4817],[197170.9969,5978958.0246],[197013.9245,5982666.5826],[196856.785,5986375.1557],[196699.5782,5990083.7439],[196542.3044,5993792.3471],[196384.9635,5997500.9654],[196227.5556,6001209.5987],[196070.0808,6004918.247],[195912.5391,6008626.9104],[195754.9306,6012335.5888],[195597.2552,6016044.2823],[195439.5132,6019752.9907],[195281.7044,6023461.7142],[195123.8291,6027170.4527],[194965.8872,6030879.2061],[194807.8787,6034587.9746],[194649.8038,6038296.758],[194491.6625,6042005.5565],[194333.4548,6045714.3699],[194175.1808,6049423.1983],[194016.8406,6053132.0417],[193858.4342,6056840.9],[193699.9616,6060549.7732],[193541.4229,6064258.6615],[193382.8183,6067967.5646],[193224.1476,6071676.4827],[193065.411,6075385.4157],[192906.6085,6079094.3637],[192747.7402,6082803.3266],[192588.8061,6086512.3043],[192429.8063,6090221.297],[192270.7408,6093930.3046],[192111.6097,6097639.3271],[191952.4131,6101348.3645]]},{"lon":13,"points":[[286742.6481,5548520.2555],[286544.0753,5552226.3262],[286345.405,5555932.4078],[286146.6374,5559638.5005],[285947.7725,5563344.6043],[285748.8103,5567050.719],[285549.751,5570756.8448],[285350.5946,5574462.9815],[285151.3412,5578169.1293],[284951.9907,5581875.2881],[284752.5434,5585581.4579],[284552.9993,5589287.6386],[284353.3584,5592993.8304],[284153.6208,5596700.0332],[283953.7865,5600406.247],[283753.8557,5604112.4718],[283553.8284,5607818.7075],[283353.7047,5611524.9543],[283153.4846,5615231.212],[282953.1682,5618937.4808],[282752.7556,5622643.7605],[282552.2469,5626350.0512],[282351.642,5630056.3528],[282150.9411,5633762.6655],[281950.1443,5637468.9891],[281749.2515,5641175.3237],[281548.263,5644881.6692],[281347.1787,5648588.0257],[281145.9987,5652294.3932],[280944.7231,5656000.7717],[280743.3519,5659707.1611],[280541.8853,5663413.5614],[280340.3232,5667119.9727],[280138.6658,5670826.395],[279936.9131,5674532.8282],[279735.0652,5678239.2723],[279533.1222,5681945.7274],[279331.0841,5685652.1934],[279128.9509,5689358.6704],[278926.7229,5693065.1583],[278724.3999,5696771.6571],[278521.9822,5700478.1669],[278319.4697,5704184.6876],[278116.8625,5707891.2192],[277914.1608,5711597.7617],[277711.3645,5715304.3152],[277508.4737,5719010.8796],[277305.4886,5722717.4548],[277102.4091,5726424.041],[276899.2354,5730130.6381],[276695.9675,5733837.2461],[276492.6055,5737543.865],[276289.1494,5741250.4948],[276085.5993,5744957.1355],[275881.9553,5748663.7871],[275678.2174,5752370.4496],[275474.3858,5756077.123],[275270.4605,5759783.8072],[275066.4415,5763490.5024],[274862.329,5767197.2084],[274658.1229,5770903.9253],[274453.8234,5774610.653],[274249.4306,5778317.3917],[274044.9444,5782024.1412],[273840.365,5785730.9015],[273635.6925,5789437.6727],[273430.9269,5793144.4548],[273226.0682,5796851.2477],[273021.1166,5800558.0515],[272816.0721,5804264.8662],[272610.9348,5807971.6916],[272405.7047,5811678.528],[272200.382,5815385.3751],[271994.9666,5819092.2331],[271789.4587,5822799.1019],[271583.8584,5826505.9816],[271378.1656,5830212.8721],[271172.3805,5833919.7734],[270966.5032,5837626.6855],[270760.5336,5841333.6085],[270554.472,5845040.5422],[270348.3182,5848747.4868],[270142.0725,5852454.4422],[269935.7349,5856161.4083],[269729.3054,5859868.3853],[269522.7842,5863575.3731],[269316.1712,5867282.3717],[269109.4667,5870989.381],[268902.6705,5874696.4012],[268695.7828,5878403.4321],[268488.8038,5882110.4738],[268281.7333,5885817.5263],[268074.5716,5889524.5895],[267867.3186,5893231.6636],[267659.9745,5896938.7484],[267452.5393,5900645.8439],[267245.0132,5904352.9502],[267037.396,5908060.0673],[266829.688,5911767.1951],[266621.8892,5915474.3337],[266413.9997,5919181.483],[266206.0195,5922888.6431],[265997.9487,5926595.8139],[265789.7874,5930302.9954],[265581.5357,5934010.1877],[265373.1936,5937717.3907],[265164.7611,5941424.6044],[264956.2384,5945131.8288],[264747.6256,5948839.064],[264538.9227,5952546.3099],[264330.1297,5956253.5664],[264121.2468,5959960.8337],[263912.2739,5963668.1117],[263703.2113,5967375.4004],[263494.0589,5971082.6997],[263284.8169,5974790.0098],[263075.4852,5978497.3306],[262866.064,5982204.662],[262656.5534,5985912.0041],[262446.9533,5989619.3569],[262237.2639,5993326.7204],[262027.4853,5997034.0945],[261817.6175,6000741.4793],[261607.6606,6004448.8747],[261397.6146,6008156.2808],[261187.4797,6011863.6976],[260977.2558,6015571.125],[260766.9432,6019278.563],[260556.5418,6022986.0117],[260346.0517,6026693.471],[260135.473,6030400.941],[259924.8057,6034108.4216],[259714.05,6037815.9128],[259503.2058,6041523.4146],[259292.2734,6045230.9271],[259081.2527,6048938.4501],[258870.1438,6052645.9838],[258658.9467,6056353.5281],[258447.6616,6060061.0829],[258236.2886,6063768.6484],[258024.8276,6067476.2245],[257813.2789,6071183.8111],[257601.6423,6074891.4083],[257389.9181,6078599.0161],[257178.1062,6082306.6345],[256966.2068,6086014.2635],[256754.22,6089721.903],[256542.1457,6093429.5531],[256329.9841,6097137.2137],[256117.7352,6100844.8849],[255905.3991,6104552.5666]]},{"lon":14,"points":[[358399.7277,5552840.5116],[358151.3434,5556545.6857],[357902.8376,5560250.865],[357654.2104,5563956.0494],[357405.4619,5567661.2391],[357156.5922,5571366.4339],[356907.6013,5575071.6339],[356658.4894,5578776.839],[356409.2565,5582482.0494],[356159.9027,5586187.2649],[355910.4281,5589892.4855],[355660.8327,5593597.7114],[355411.1167,5597302.9424],[355161.2802,5601008.1786],[354911.3232,5604713.4199],[354661.2458,5608418.6665],[354411.0481,5612123.9182],[354160.7302,5615829.175],[353910.2922,5619534.437],[353659.7341,5623239.7042],[353409.056,5626944.9766],[353158.258,5630650.2541],[352907.3403,5634355.5367],[352656.3028,5638060.8246],[352405.1458,5641766.1176],[352153.8691,5645471.4157],[351902.4731,5649176.719],[351650.9576,5652882.0275],[351399.3228,5656587.3411],[351147.5689,5660292.6598],[350895.6958,5663997.9838],[350643.7037,5667703.3128],[350391.5927,5671408.6471],[350139.3628,5675113.9864],[349887.0141,5678819.331],[349634.5467,5682524.6806],[349381.9607,5686230.0354],[349129.2562,5689935.3954],[348876.4333,5693640.7605],[348623.492,5697346.1307],[348370.4324,5701051.5061],[348117.2546,5704756.8867],[347863.9588,5708462.2723],[347610.545,5712167.6631],[347357.0132,5715873.0591],[347103.3636,5719578.4601],[346849.5962,5723283.8664],[346595.7111,5726989.2777],[346341.7085,5730694.6942],[346087.5884,5734400.1158],[345833.3509,5738105.5425],[345578.996,5741810.9744],[345324.5239,5745516.4114],[345069.9347,5749221.8535],[344815.2284,5752927.3008],[344560.4051,5756632.7532],[344305.4649,5760338.2107],[344050.4079,5764043.6733],[343795.2342,5767749.141],[343539.9438,5771454.6139],[343284.5369,5775160.0919],[343029.0135,5778865.575],[342773.3738,5782571.0632],[342517.6177,5786276.5565],[342261.7455,5789982.0549],[342005.7571,5793687.5585],[341749.6527,5797393.0671],[341493.4324,5801098.5809],[341237.0962,5804804.0998],[340980.6442,5808509.6238],[340724.0765,5812215.1529],[340467.3933,5815920.6871],[340210.5945,5819626.2263],[339953.6803,5823331.7707],[339696.6507,5827037.3202],[339439.5059,5830742.8748],[339182.2459,5834448.4345],[338924.8709,5838153.9993],[338667.3808,5841859.5692],[338409.7759,5845565.1442],[338152.0561,5849270.7242],[337894.2216,5852976.3094],[337636.2725,5856681.8996],[337378.2088,5860387.495],[337120.0306,5864093.0954],[336861.738,5867798.7009],[336603.3312,5871504.3114],[336344.8101,5875209.9271],[336086.1749,5878915.5479],[335827.4257,5882621.1737],[335568.5626,5886326.8046],[335309.5855,5890032.4406],[335050.4947,5893738.0816],[334791.2903,5897443.7277],[334531.9722,5901149.3789],[334272.5406,5904855.0352],[334012.9956,5908560.6965],[333753.3372,5912266.3629],[333493.5656,5915972.0344],[333233.6809,5919677.7109],[332973.683,5923383.3925],[332713.5722,5927089.0791],[332453.3485,5930794.7708],[332193.012,5934500.4676],[331932.5628,5938206.1694],[331672.0009,5941911.8763],[331411.3265,5945617.5882],[331150.5397,5949323.3052],[330889.6404,5953029.0272],[330628.6289,5956734.7543],[330367.5052,5960440.4864],[330106.2694,5964146.2236],[329844.9216,5967851.9658],[329583.4618,5971557.7131],[329321.8902,5975263.4653],[329060.2069,5978969.2227],[328798.4119,5982674.985],[328536.5053,5986380.7524],[328274.4873,5990086.5249],[328012.3578,5993792.3023],[327750.117,5997498.0848],[327487.7651,6001203.8723],[327225.3019,6004909.6649],[326962.7278,6008615.4625],[326700.0427,6012321.265],[326437.2467,6016027.0727],[326174.3399,6019732.8853],[325911.3225,6023438.7029],[325648.1945,6027144.5256],[325384.9559,6030850.3533],[325121.607,6034556.186],[324858.1477,6038262.0237],[324594.5781,6041967.8664],[324330.8984,6045673.7141],[324067.1087,6049379.5669],[323803.2089,6053085.4246],[323539.1993,6056791.2873],[323275.0799,6060497.155],[323010.8508,6064203.0278],[322746.512,6067908.9055],[322482.0637,6071614.7882],[322217.506,6075320.6759],[321952.8389,6079026.5686],[321688.0626,6082732.4663],[321423.1771,6086438.369],[321158.1825,6090144.2767],[320893.079,6093850.1893],[320627.8665,6097556.107],[320362.5452,6101262.0296],[320097.1152,6104967.9572],[319831.5765,6108673.8897]]}],"parallels":[{"lat":50,"points":[[-71695.1256,5541326.3458],[-69305.3278,5541294.9237],[-66915.5261,5541264.5668],[-64525.7204,5541235.2753],[-62135.911,5541207.049],[-59746.0979,5541179.8879],[-57356.2814,5541153.7922],[-54966.4614,5541128.7616],[-52576.6383,5541104.7963],[-50186.8121,5541081.8962],[-47796.983,5541060.0613],[-45407.1511,5541039.2916],[-43017.3165,5541019.587],[-40627.4795,5541000.9476],[-38237.64,5540983.3734],[-35847.7983,5540966.8643],[-33457.9545,5540951.4204],[-31068.1088,5540937.0416],[-28678.2613,5540923.7279],[-26288.412,5540911.4794],[-23898.5613,5540900.2959],[-21508.7091,5540890.1776],[-19118.8557,5540881.1243],[-16729.0012,5540873.1362],[-14339.1457,5540866.2132],[-11949.2894,5540860.3552],[-9559.4323,5540855.5623],[-7169.5747,5540851.8345],[-4779.7167,5540849.1718],[-2389.8584,5540847.5742],[0.0,5540847.0417],[2389.8584,5540847.5742],[4779.7167,5540849.1718],[7169.5747,5540851.8345],[9559.4323,5540855.5623],[11949.2894,5540860.3552],[14339.1457,5540866.2132],[16729.0012,5540873.1362],[19118.8557,5540881.1243],[21508.7091,5540890.1776],[23898.5613,5540900.2959],[26288.412,5540911.4794],[28678.2613,5540923.7279],[31068.1088,5540937.0416],[33457.9545,5540951.4204],[35847.7983,5540966.8643],[38237.64,5540983.3734],[40627.4795,5541000.9476],[43017.3165,5541019.587],[45407.1511,5541039.2916],[47796.983,5541060.0613],[50186.8121,5541081.8962],[52576.6383,5541104.7963],[54966.4614,5541128.7616],[57356.2814,5541153.7922],[59746.0979,5541179.8879],[62135.911,5541207.049],[64525.7204,5541235.2753],[66915.5261,5541264.5668],[69305.3278,5541294.9237],[71695.1256,5541326.3458],[74084.9191,5541358.8333],[76474.7083,5541392.3861],[78864.493,5541427.0043],[81254.2731,5541462.6879],[83644.0484,5541499.4368],[86033.8189,5541537.2511],[88423.5844,5541576.1309],[90813.3446,5541616.0761],[93203.0996,5541657.0868],[95592.8491,5541699.163],[97982.593,5541742.3047],[100372.3312,5541786.5119],[102762.0635,5541831.7847],[105151.7898,5541878.123],[107541.51,5541925.527],[109931.2238,5541973.9966],[112320.9313,5542023.5318],[114710.6321,5542074.1327],[117100.3263,5542125.7993],[119490.0135,5542178.5316],[121879.6938,5542232.3297],[124269.367,5542287.1935],[126659.0329,5542343.1232],[129048.6913,5542400.1186],[131438.3422,5542458.18],[133827.9854,5542517.3072],[136217.6208,5542577.5004],[138607.2482,5542638.7595],[140996.8675,5542701.0846],[143386.4785,5542764.4757],[145776.0811,5542828.9329],[148165.6751,5542894.4561],[150555.2605,5542961.0455],[152944.8371,5543028.701],[155334.4046,5543097.4226],[157723.9631,5543167.2105],[160113.5123,5543238.0647],[162503.0521,5543309.9851],[164892.5824,5543382.9718],[167282.103,5543457.0249],[169671.6138,5543532.1444],[172061.1147,5543608.3304],[174450.6054,5543685.5828],[176840.0859,5543763.9017],[179229.556,5543843.2871],[181619.0156,5543923.7392],[184008.4645,5544005.2579],[186397.9026,5544087.8432],[188787.3298,5544171.4953],[191176.7458,5544256.2141],[193566.1506,5544341.9997],[195955.5441,5544428.8522],[198344.926,5544516.7715],[200734.2963,5544605.7578],[203123.6547,5544695.811],[205513.0012,5544786.9313],[207902.3356,5544879.1186],[210291.6578,5544972.3731],[212680.9676,5545066.6947],[215070.2648,5545162.0835],[217459.5494,5545258.5395],[219848.8212,5545356.0629],[222238.0801,5545454.6536],[224627.3258,5545554.3117],[227016.5584,5545655.0373],[229405.7775,5545756.8303],[231794.9831,5545859.691],[234184.1751,5545963.6192],[236573.3532,5546068.6151],[238962.5174,5546174.6786],[241351.6674,5546281.81],[243740.8033,5546390.0092],[246129.9247,5546499.2762],[248519.0316,5546609.6112],[250908.1239,5546721.0141],[253297.2013,5546833.4851],[255686.2638,5546947.0242],[258075.3111,5547061.6314],[260464.3432,5547177.3068],[262853.3599,5547294.0506],[265242.3611,5547411.8626],[267631.3465,5547530.743],[270020.3162,5547650.6919],[272409.2698,5547771.7092],[274798.2074,5547893.7952],[277187.1286,5548016.9497],[279576.0335,5548141.173],[281964.9218,5548266.465],[284353.7934,5548392.8258],[286742.6481,5548520.2555],[289131.4858,5548648.7541],[291520.3064,5548778.3218],[293909.1097,5548908.9585],[296297.8956,5549040.6643],[298686.6639,5549173.4394],[301075.4145,5549307.2837],[303464.1472,5549442.1974],[305852.8619,5549578.1805],[308241.5584,5549715.233],[310630.2366,5549853.3551],[313018.8963,5549992.5468],[315407.5374,5550132.8082],[317796.1598,5550274.1393],[320184.7633,5550416.5403],[322573.3477,5550560.0111],[324961.9129,5550704.552],[327350.4588,5550850.1628],[329738.9852,5550996.8438],[332127.492,5551144.595],[334515.9789,5551293.4164],[336904.446,5551443.3081],[339292.8929,5551594.2703],[341681.3196,5551746.303],[344069.726,5551899.4062],[346458.1118,5552053.58],[348846.4769,5552208.8246],[351234.8212,5552365.14],[353623.1445,5552522.5262],[356011.4467,5552680.9834],[358399.7277,5552840.5116]]},{"lat":51,"points":[[-70196.9403,5652561.8114],[-67857.089,5652530.6001],[-65517.233,5652500.4469],[-63177.3724,5652471.3519],[-60837.5073,5652443.315],[-58497.638,5652416.3362],[-56157.7646,5652390.4155],[-53817.8873,5652365.5529],[-51478.0062,5652341.7484],[-49138.1215,5652319.0019],[-46798.2333,5652297.3134],[-44458.3419,5652276.683],[-42118.4474,5652257.1107],[-39778.5499,5652238.5963],[-37438.6496,5652221.14],[-35098.7467,5652204.7416],[-32758.8413,5652189.4013],[-30418.9337,5652175.1189],[-28079.0239,5652161.8945],[-25739.1121,5652149.7281],[-23399.1986,5652138.6196],[-21059.2834,5652128.5692],[-18719.3667,5652119.5766],[-16379.4488,5652111.6421],[-14039.5296,5652104.7655],[-11699.6095,5652098.9468],[-9359.6886,5652094.1861],[-7019.767,5652090.4833],[-4679.845,5652087.8384],[-2339.9226,5652086.2515],[0.0,5652085.7225],[2339.9226,5652086.2515],[4679.845,5652087.8384],[7019.767,5652090.4833],[9359.6886,5652094.1861],[11699.6095,5652098.9468],[14039.5296,5652104.7655],[16379.4488,5652111.6421],[18719.3667,5652119.5766],[21059.2834,5652128.5692],[23399.1986,5652138.6196],[25739.1121,5652149.7281],[28079.0239,5652161.8945],[30418.9337,5652175.1189],[32758.8413,5652189.4013],[35098.7467,5652204.7416],[37438.6496,5652221.14],[39778.5499,5652238.5963],[42118.4474,5652257.1107],[44458.3419,5652276.683],[46798.2333,5652297.3134],[49138.1215,5652319.0019],[51478.0062,5652341.7484],[53817.8873,5652365.5529],[56157.7646,5652390.4155],[58497.638,5652416.3362],[60837.5073,5652443.315],[63177.3724,5652471.3519],[65517.233,5652500.4469],[67857.089,5652530.6001],[70196.9403,5652561.8114],[72536.7866,5652594.0808],[74876.6279,5652627.4085],[77216.4639,5652661.7943],[79556.2945,5652697.2383],[81896.1196,5652733.7406],[84235.9389,5652771.3011],[86575.7523,5652809.9198],[88915.5596,5652849.5969],[91255.3607,5652890.3322],[93595.1554,5652932.1258],[95934.9435,5652974.9778],[98274.7249,5653018.8882],[100614.4994,5653063.8569],[102954.2669,5653109.884],[105294.0271,5653156.9695],[107633.78,5653205.1135],[109973.5253,5653254.3159],[112313.2628,5653304.5768],[114652.9926,5653355.8962],[116992.7142,5653408.2742],[119332.4277,5653461.7107],[121672.1327,5653516.2058],[124011.8293,5653571.7595],[126351.5171,5653628.3719],[128691.1961,5653686.0429],[131030.866,5653744.7726],[133370.5268,5653804.561],[135710.1781,5653865.4081],[138049.82,5653927.3141],[140389.4521,5653990.2788],[142729.0744,5654054.3023],[145068.6867,5654119.3848],[147408.2887,5654185.5261],[149747.8804,5654252.7263],[152087.4616,5654320.9855],[154427.0321,5654390.3037],[156766.5918,5654460.6809],[159106.1404,5654532.1171],[161445.6779,5654604.6124],[163785.204,5654678.1669],[166124.7185,5654752.7805],[168464.2214,5654828.4533],[170803.7125,5654905.1853],[173143.1915,5654982.9765],[175482.6584,5655061.8271],[177822.1129,5655141.737],[180161.5549,5655222.7063],[182500.9842,5655304.735],[184840.4006,5655387.8231],[187179.8041,5655471.9707],[189519.1944,5655557.1778],[191858.5713,5655643.4445],[194197.9347,5655730.7708],[196537.2844,5655819.1568],[198876.6203,5655908.6024],[201215.9422,5655999.1078],[203555.2499,5656090.6729],[205894.5433,5656183.2979],[208233.8221,5656276.9827],[210573.0863,5656371.7274],[212912.3356,5656467.5321],[215251.5699,5656564.3967],[217590.789,5656662.3214],[219929.9928,5656761.3062],[222269.181,5656861.3511],[224608.3536,5656962.4562],[226947.5103,5657064.6215],[229286.6509,5657167.847],[231625.7754,5657272.1329],[233964.8836,5657377.4792],[236303.9752,5657483.8859],[238643.0501,5657591.353],[240982.1082,5657699.8807],[243321.1492,5657809.4689],[245660.173,5657920.1177],[247999.1795,5658031.8272],[250338.1684,5658144.5975],[252677.1397,5658258.4285],[255016.093,5658373.3203],[257355.0283,5658489.2731],[259693.9454,5658606.2867],[262032.8441,5658724.3614],[264371.7243,5658843.4971],[266710.5858,5658963.6939],[269049.4283,5659084.9519],[271388.2518,5659207.271],[273727.0561,5659330.6515],[276065.841,5659455.0933],[278404.6063,5659580.5964],[280743.3519,5659707.1611],[283082.0776,5659834.7872],[285420.7832,5659963.4749],[287759.4686,5660093.2242],[290098.1335,5660224.0352],[292436.7779,5660355.908],[294775.4015,5660488.8425],[297114.0042,5660622.839],[299452.5857,5660757.8973],[301791.1461,5660894.0177],[304129.6849,5661031.2001],[306468.2022,5661169.4447],[308806.6977,5661308.7514],[311145.1712,5661449.1204],[313483.6226,5661590.5517],[315822.0517,5661733.0454],[318160.4583,5661876.6016],[320498.8423,5662021.2203],[322837.2035,5662166.9015],[325175.5417,5662313.6454],[327513.8568,5662461.4521],[329852.1485,5662610.3215],[332190.4167,5662760.2538],[334528.6613,5662911.2491],[336866.882,5663063.3073],[339205.0787,5663216.4286],[341543.2512,5663370.6131],[343881.3993,5663525.8607],[346219.5229,5663682.1717],[348557.6218,5663839.546],[350895.6958,5663997.9838]]},{"lat":52,"points":[[-68677.1758,5763815.8429],[-66387.9898,5763784.8805],[-64098.7985,5763754.9679],[-61809.6019,5763726.1049],[-59520.4003,5763698.2916],[-57231.1938,5763671.5279],[-54941.9827,5763645.8139],[-52652.767,5763621.1495],[-50363.5471,5763597.5348],[-48074.3231,5763574.9697],[-45785.0951,5763553.4542],[-43495.8634,5763532.9882],[-41206.6282,5763513.5719],[-38917.3896,5763495.2051],[-36628.1478,5763477.888],[-34338.903,5763461.6203],[-32049.6554,5763446.4023],[-29760.4053,5763432.2338],[-27471.1527,5763419.1148],[-25181.8978,5763407.0454],[-22892.6409,5763396.0255],[-20603.3821,5763386.0551],[-18314.1217,5763377.1343],[-16024.8597,5763369.2629],[-13735.5965,5763362.4411],[-11446.3321,5763356.6688],[-9157.0668,5763351.9461],[-6867.8008,5763348.2728],[-4578.5342,5763345.649],[-2289.2672,5763344.0748],[0.0,5763343.55],[2289.2672,5763344.0748],[4578.5342,5763345.649],[6867.8008,5763348.2728],[9157.0668,5763351.9461],[11446.3321,5763356.6688],[13735.5965,5763362.4411],[16024.8597,5763369.2629],[18314.1217,5763377.1343],[20603.3821,5763386.0551],[22892.6409,5763396.0255],[25181.8978,5763407.0454],[27471.1527,5763419.1148],[29760.4053,5763432.2338],[32049.6554,5763446.4023],[34338.903,5763461.6203],[36628.1478,5763477.888],[38917.3896,5763495.2051],[41206.6282,5763513.5719],[43495.8634,5763532.9882],[45785.0951,5763553.4542],[48074.3231,5763574.9697],[50363.5471,5763597.5348],[52652.767,5763621.1495],[54941.9827,5763645.8139],[57231.1938,5763671.5279],[59520.4003,5763698.2916],[61809.6019,5763726.1049],[64098.7985,5763754.9679],[66387.9898,5763784.8805],[68677.1758,5763815.8429],[70966.3561,5763847.855],[73255.5306,5763880.9168],[75544.6992,5763915.0283],[77833.8616,5763950.1896],[80123.0176,5763986.4007],[82412.1671,5764023.6615],[84701.3099,5764061.9722],[86990.4457,5764101.3326],[89279.5745,5764141.7429],[91568.6959,5764183.2031],[93857.8099,5764225.7131],[96146.9162,5764269.273],[98436.0147,5764313.8828],[100725.1051,5764359.5426],[103014.1874,5764406.2522],[105303.2611,5764454.0119],[107592.3263,5764502.8216],[109881.3827,5764552.6812],[112170.4302,5764603.5909],[114459.4684,5764655.5506],[116748.4973,5764708.5604],[119037.5167,5764762.6204],[121326.5263,5764817.7304],[123615.526,5764873.8906],[125904.5157,5764931.1009],[128193.495,5764989.3614],[130482.4638,5765048.6722],[132771.422,5765109.0332],[135060.3693,5765170.4445],[137349.3056,5765232.9061],[139638.2307,5765296.418],[141927.1443,5765360.9802],[144216.0463,5765426.5929],[146504.9365,5765493.2559],[148793.8148,5765560.9694],[151082.6808,5765629.7334],[153371.5345,5765699.5478],[155660.3757,5765770.4128],[157949.2041,5765842.3283],[160238.0196,5765915.2945],[162526.822,5765989.3112],[164815.611,5766064.3786],[167104.3866,5766140.4967],[169393.1485,5766217.6655],[171681.8965,5766295.8851],[173970.6305,5766375.1554],[176259.3502,5766455.4766],[178548.0554,5766536.8486],[180836.7461,5766619.2715],[183125.4219,5766702.7454],[185414.0827,5766787.2702],[187702.7283,5766872.846],[189991.3586,5766959.4728],[192279.9732,5767047.1508],[194568.5721,5767135.8798],[196857.1551,5767225.66],[199145.7219,5767316.4913],[201434.2723,5767408.3739],[203722.8063,5767501.3078],[206011.3235,5767595.293],[208299.8238,5767690.3295],[210588.307,5767786.4174],[212876.773,5767883.5568],[215165.2214,5767981.7476],[217453.6522,5768080.9899],[219742.0652,5768181.2838],[222030.4601,5768282.6293],[224318.8368,5768385.0265],[226607.195,5768488.4753],[228895.5346,5768592.9759],[231183.8554,5768698.5283],[233472.1572,5768805.1325],[235760.4399,5768912.7885],[238048.7031,5769021.4965],[240336.9468,5769131.2565],[242625.1707,5769242.0684],[244913.3746,5769353.9325],[247201.5584,5769466.8486],[249489.7219,5769580.8169],[251777.8649,5769695.8374],[254065.9871,5769811.9102],[256354.0884,5769929.0353],[258642.1686,5770047.2127],[260930.2275,5770166.4426],[263218.2649,5770286.7249],[265506.2806,5770408.0597],[267794.2745,5770530.4471],[270082.2463,5770653.8871],[272370.1958,5770778.3798],[274658.1229,5770903.9253],[276946.0274,5771030.5235],[279233.909,5771158.1745],[281521.7676,5771286.8784],[283809.6029,5771416.6353],[286097.4149,5771547.4452],[288385.2032,5771679.3081],[290672.9677,5771812.2242],[292960.7083,5771946.1934],[295248.4246,5772081.2159],[297536.1166,5772217.2917],[299823.784,5772354.4208],[302111.4266,5772492.6033],[304399.0443,5772631.8393],[306686.6368,5772772.1288],[308974.204,5772913.4719],[311261.7456,5773055.8687],[313549.2614,5773199.3191],[315836.7514,5773343.8234],[318124.2152,5773489.3815],[320411.6527,5773635.9934],[322699.0637,5773783.6594],[324986.4479,5773932.3794],[327273.8053,5774082.1534],[329561.1355,5774232.9816],[331848.4385,5774384.8641],[334135.7139,5774537.8008],[336422.9617,5774691.7919],[338710.1816,5774846.8374],[340997.3734,5775002.9373],[343284.5369,5775160.0919]]},{"lat":53,"points":[[-67136.2899,5875088.2967],[-64898.4729,5875057.621],[-62660.6499,5875027.9853],[-60422.8211,5874999.3896],[-58184.9866,5874971.8337],[-55947.1468,5874945.3179],[-53709.3017,5874919.8419],[-51471.4516,5874895.4059],[-49233.5968,5874872.0098],[-46995.7373,5874849.6535],[-44757.8735,5874828.3372],[-42520.0056,5874808.0607],[-40282.1336,5874788.8241],[-38044.258,5874770.6273],[-35806.3787,5874753.4704],[-33568.4962,5874737.3534],[-31330.6105,5874722.2762],[-29092.722,5874708.2388],[-26854.8307,5874695.2413],[-24616.9369,5874683.2835],[-22379.0408,5874672.3656],[-20141.1427,5874662.4875],[-17903.2427,5874653.6493],[-15665.341,5874645.8508],[-13427.4378,5874639.0921],[-11189.5334,5874633.3732],[-8951.628,5874628.6942],[-6713.7217,5874625.0549],[-4475.8148,5874622.4554],[-2237.9075,5874620.8957],[0.0,5874620.3758],[2237.9075,5874620.8957],[4475.8148,5874622.4554],[6713.7217,5874625.0549],[8951.628,5874628.6942],[11189.5334,5874633.3732],[13427.4378,5874639.0921],[15665.341,5874645.8508],[17903.2427,5874653.6493],[20141.1427,5874662.4875],[22379.0408,5874672.3656],[24616.9369,5874683.2835],[26854.8307,5874695.2413],[29092.722,5874708.2388],[31330.6105,5874722.2762],[33568.4962,5874737.3534],[35806.3787,5874753.4704],[38044.258,5874770.6273],[40282.1336,5874788.8241],[42520.0056,5874808.0607],[44757.8735,5874828.3372],[46995.7373,5874849.6535],[49233.5968,5874872.0098],[51471.4516,5874895.4059],[53709.3017,5874919.8419],[55947.1468,5874945.3179],[58184.9866,5874971.8337],[60422.8211,5874999.3896],[62660.6499,5875027.9853],[64898.4729,5875057.621],[67136.2899,5875088.2967],[69374.1006,5875120.0123],[71611.9048,5875152.768],[73849.7024,5875186.5636],[76087.4932,5875221.3993],[78325.2768,5875257.275],[80563.0532,5875294.1907],[82800.822,5875332.1465],[85038.5832,5875371.1424],[87276.3364,5875411.1784],[89514.0815,5875452.2545],[91751.8183,5875494.3707],[93989.5465,5875537.5271],[96227.266,5875581.7236],[98464.9765,5875626.9603],[100702.6779,5875673.2372],[102940.3699,5875720.5543],[105178.0522,5875768.9116],[107415.7248,5875818.3092],[109653.3874,5875868.7471],[111891.0398,5875920.2252],[114128.6818,5875972.7437],[116366.3131,5876026.3025],[118603.9336,5876080.9017],[120841.543,5876136.5412],[123079.1412,5876193.2211],[125316.7279,5876250.9415],[127554.3029,5876309.7023],[129791.8661,5876369.5035],[132029.4171,5876430.3453],[134266.9559,5876492.2275],[136504.4821,5876555.1504],[138741.9956,5876619.1137],[140979.4961,5876684.1177],[143216.9836,5876750.1623],[145454.4576,5876817.2475],[147691.9181,5876885.3734],[149929.3649,5876954.54],[152166.7976,5877024.7473],[154404.2162,5877095.9954],[156641.6203,5877168.2843],[158879.0098,5877241.614],[161116.3845,5877315.9845],[163353.7442,5877391.3958],[165591.0887,5877467.8481],[167828.4176,5877545.3413],[170065.7309,5877623.8755],[172303.0284,5877703.4507],[174540.3097,5877784.0669],[176777.5748,5877865.7241],[179014.8233,5877948.4224],[181252.0552,5878032.1619],[183489.2701,5878116.9425],[185726.4678,5878202.7643],[187963.6483,5878289.6273],[190200.8111,5878377.5316],[192437.9562,5878466.4772],[194675.0833,5878556.4641],[196912.1922,5878647.4923],[199149.2827,5878739.562],[201386.3546,5878832.6731],[203623.4076,5878926.8257],[205860.4417,5879022.0198],[208097.4564,5879118.2554],[210334.4517,5879215.5327],[212571.4274,5879313.8515],[214808.3831,5879413.2121],[217045.3188,5879513.6143],[219282.2341,5879615.0583],[221519.1289,5879717.544],[223756.003,5879821.0716],[225992.8562,5879925.6411],[228229.6882,5880031.2525],[230466.4988,5880137.9058],[232703.2878,5880245.6011],[234940.0551,5880354.3385],[237176.8003,5880464.1179],[239413.5233,5880574.9395],[241650.2239,5880686.8032],[243886.9019,5880799.7091],[246123.5569,5880913.6573],[248360.189,5881028.6479],[250596.7977,5881144.6807],[252833.3829,5881261.756],[255069.9444,5881379.8737],[257306.482,5881499.0339],[259542.9955,5881619.2366],[261779.4846,5881740.4819],[264015.9492,5881862.7698],[266252.389,5881986.1004],[268488.8038,5882110.4738],[270725.1933,5882235.8899],[272961.5575,5882362.3489],[275197.896,5882489.8507],[277434.2087,5882618.3955],[279670.4954,5882747.9833],[281906.7557,5882878.6141],[284142.9896,5883010.288],[286379.1967,5883143.005],[288615.377,5883276.7652],[290851.5301,5883411.5686],[293087.6558,5883547.4154],[295323.754,5883684.3055],[297559.8244,5883822.239],[299795.8669,5883961.216],[302031.8811,5884101.2365],[304267.8669,5884242.3005],[306503.824,5884384.4082],[308739.7523,5884527.5596],[310975.6515,5884671.7547],[313211.5215,5884816.9936],[315447.3619,5884963.2764],[317683.1726,5885110.6031],[319918.9534,5885258.9737],[322154.7041,5885408.3884],[324390.4243,5885558.8472],[326626.114,5885710.3501],[328861.7729,5885862.8973],[331097.4007,5886016.4887],[333332.9974,5886171.1244],[335568.5626,5886326.8046]]},{"lat":54,"points":[[-65574.7475,5986379.0064],[-63388.9876,5986348.6548],[-61203.2211,5986319.3323],[-59017.4482,5986291.0386],[-56831.6692,5986263.7739],[-54645.8842,5986237.5382],[-52460.0936,5986212.3314],[-50274.2974,5986188.1535],[-48088.496,5986165.0045],[-45902.6896,5986142.8844],[-43716.8784,5986121.7933],[-41531.0627,5986101.731],[-39345.2426,5986082.6976],[-37159.4184,5986064.693],[-34973.5903,5986047.7173],[-32787.7586,5986031.7705],[-30601.9235,5986016.8526],[-28416.0851,5986002.9634],[-26230.2438,5985990.1032],[-24044.3998,5985978.2717],[-21858.5532,5985967.4691],[-19672.7044,5985957.6954],[-17486.8535,5985948.9504],[-15301.0008,5985941.2343],[-13115.1465,5985934.547],[-10929.2909,5985928.8886],[-8743.4341,5985924.2589],[-6557.5763,5985920.6581],[-4371.7179,5985918.086],[-2185.8591,5985916.5428],[0.0,5985916.0284],[2185.8591,5985916.5428],[4371.7179,5985918.086],[6557.5763,5985920.6581],[8743.4341,5985924.2589],[10929.2909,5985928.8886],[13115.1465,5985934.547],[15301.0008,5985941.2343],[17486.8535,5985948.9504],[19672.7044,5985957.6954],[21858.5532,5985967.4691],[24044.3998,5985978.2717],[26230.2438,5985990.1032],[28416.0851,5986002.9634],[30601.9235,5986016.8526],[32787.7586,5986031.7705],[34973.5903,5986047.7173],[37159.4184,5986064.693],[39345.2426,5986082.6976],[41531.0627,5986101.731],[43716.8784,5986121.7933],[45902.6896,5986142.8844],[48088.496,5986165.0045],[50274.2974,5986188.1535],[52460.0936,5986212.3314],[54645.8842,5986237.5382],[56831.6692,5986263.7739],[59017.4482,5986291.0386],[61203.2211,5986319.3323],[63388.9876,5986348.6548],[65574.7475,5986379.0064],[67760.5005,5986410.3869],[69946.2465,5986442.7965],[72131.9851,5986476.235],[74317.7162,5986510.7026],[76503.4396,5986546.1991],[78689.155,5986582.7248],[80874.8622,5986620.2794],[83060.5609,5986658.8632],[85246.2509,5986698.476],[87431.9321,5986739.1179],[89617.6041,5986780.789],[91803.2668,5986823.4892],[93988.9198,5986867.2185],[96174.5631,5986911.9769],[98360.1963,5986957.7646],[100545.8192,5987004.5814],[102731.4317,5987052.4275],[104917.0334,5987101.3028],[107102.6241,5987151.2073],[109288.2037,5987202.1411],[111473.7719,5987254.1041],[113659.3284,5987307.0965],[115844.873,5987361.1182],[118030.4055,5987416.1692],[120215.9257,5987472.2496],[122401.4333,5987529.3594],[124586.9281,5987587.4985],[126772.4099,5987646.6671],[128957.8785,5987706.8652],[131143.3336,5987768.0927],[133328.775,5987830.3497],[135514.2024,5987893.6362],[137699.6156,5987957.9522],[139885.0145,5988023.2978],[142070.3987,5988089.673],[144255.7681,5988157.0778],[146441.1224,5988225.5122],[148626.4614,5988294.9762],[150811.7848,5988365.47],[152997.0925,5988436.9934],[155182.3841,5988509.5466],[157367.6596,5988583.1296],[159552.9185,5988657.7423],[161738.1608,5988733.3849],[163923.3861,5988810.0572],[166108.5943,5988887.7595],[168293.785,5988966.4917],[170478.9582,5989046.2537],[172664.1135,5989127.0458],[174849.2508,5989208.8678],[177034.3697,5989291.7198],[179219.4701,5989375.6019],[181404.5517,5989460.5141],[183589.6144,5989546.4563],[185774.6578,5989633.4287],[187959.6817,5989721.4313],[190144.6859,5989810.4641],[192329.6703,5989900.5271],[194514.6344,5989991.6203],[196699.5782,5990083.7439],[198884.5014,5990176.8978],[201069.4037,5990271.0821],[203254.285,5990366.2967],[205439.1449,5990462.5418],[207623.9833,5990559.8174],[209808.7999,5990658.1235],[211993.5945,5990757.4601],[214178.3669,5990857.8273],[216363.1168,5990959.2252],[218547.844,5991061.6536],[220732.5483,5991165.1128],[222917.2294,5991269.6027],[225101.8872,5991375.1233],[227286.5213,5991481.6748],[229471.1315,5991589.2571],[231655.7177,5991697.8703],[233840.2795,5991807.5144],[236024.8168,5991918.1895],[238209.3292,5992029.8955],[240393.8167,5992142.6327],[242578.2789,5992256.4009],[244762.7156,5992371.2002],[246947.1266,5992487.0307],[249131.5117,5992603.8924],[251315.8705,5992721.7853],[253500.203,5992840.7096],[255684.5088,5992960.6651],[257868.7877,5993081.6521],[260053.0395,5993203.6705],[262237.2639,5993326.7204],[264421.4608,5993450.8017],[266605.6298,5993575.9147],[268789.7708,5993702.0592],[270973.8835,5993829.2354],[273157.9677,5993957.4433],[275342.0231,5994086.6829],[277526.0495,5994216.9543],[279710.0468,5994348.2576],[281894.0145,5994480.5927],[284077.9526,5994613.9598],[286261.8607,5994748.3588],[288445.7387,5994883.7899],[290629.5863,5995020.2531],[292813.4033,5995157.7484],[294997.1894,5995296.2759],[297180.9444,5995435.8356],[299364.668,5995576.4276],[301548.3601,5995718.0519],[303732.0204,5995860.7086],[305915.6487,5996004.3978],[308099.2446,5996149.1194],[310282.8081,5996294.8736],[312466.3388,5996441.6603],[314649.8365,5996589.4797],[316833.301,5996738.3319],[319016.7321,5996888.2167],[321200.1295,5997039.1344],[323383.4929,5997191.0849],[325566.8222,5997344.0684],[327750.117,5997498.0848]]},{"lat":55,"points":[[-63993.0203,6097687.7834],[-61859.9899,6097657.7929],[-59726.9524,6097628.8192],[-57593.9079,6097600.8623],[-55460.8568,6097573.922],[-53327.7993,6097547.9984],[-51194.7357,6097523.0914],[-49061.6661,6097499.2012],[-46928.5908,6097476.3276],[-44795.5102,6097454.4707],[-42662.4243,6097433.6304],[-40529.3335,6097413.8068],[-38396.2381,6097394.9998],[-36263.1382,6097377.2094],[-34130.0341,6097360.4357],[-31996.926,6097344.6785],[-29863.8143,6097329.938],[-27730.6991,6097316.2141],[-25597.5808,6097303.5068],[-23464.4594,6097291.8161],[-21331.3354,6097281.142],[-19198.2089,6097271.4845],[-17065.0801,6097262.8436],[-14931.9494,6097255.2193],[-12798.817,6097248.6115],[-10665.6831,6097243.0203],[-8532.5479,6097238.4457],[-6399.4118,6097234.8877],[-4266.275,6097232.3463],[-2133.1376,6097230.8214],[0.0,6097230.3131],[2133.1376,6097230.8214],[4266.275,6097232.3463],[6399.4118,6097234.8877],[8532.5479,6097238.4457],[10665.6831,6097243.0203],[12798.817,6097248.6115],[14931.9494,6097255.2193],[17065.0801,6097262.8436],[19198.2089,6097271.4845],[21331.3354,6097281.142],[23464.4594,6097291.8161],[25597.5808,6097303.5068],[27730.6991,6097316.2141],[29863.8143,6097329.938],[31996.926,6097344.6785],[34130.0341,6097360.4357],[36263.1382,6097377.2094],[38396.2381,6097394.9998],[40529.3335,6097413.8068],[42662.4243,6097433.6304],[44795.5102,6097454.4707],[46928.5908,6097476.3276],[49061.6661,6097499.2012],[51194.7357,6097523.0914],[53327.7993,6097547.9984],[55460.8568,6097573.922],[57593.9079,6097600.8623],[59726.9524,6097628.8192],[61859.9899,6097657.7929],[63993.0203,6097687.7834],[66126.0433,6097718.7905],[68259.0587,6097750.8144],[70392.0661,6097783.855],[72525.0655,6097817.9124],[74658.0564,6097852.9865],[76791.0387,6097889.0775],[78924.0122,6097926.1852],[81056.9765,6097964.3097],[83189.9314,6098003.4511],[85322.8767,6098043.6093],[87455.8122,6098084.7843],[89588.7376,6098126.9762],[91721.6526,6098170.185],[93854.557,6098214.4106],[95987.4505,6098259.6532],[98120.3329,6098305.9126],[100253.204,6098353.189],[102386.0635,6098401.4824],[104518.9112,6098450.7927],[106651.7467,6098501.12],[108784.57,6098552.4643],[110917.3806,6098604.8256],[113050.1784,6098658.2039],[115182.9632,6098712.5993],[117315.7346,6098768.0117],[119448.4924,6098824.4413],[121581.2365,6098881.8879],[123713.9664,6098940.3517],[125846.6821,6098999.8326],[127979.3831,6099060.3306],[130112.0694,6099121.8459],[132244.7406,6099184.3783],[134377.3965,6099247.928],[136510.0368,6099312.4949],[138642.6614,6099378.0791],[140775.2699,6099444.6806],[142907.8621,6099512.2993],[145040.4377,6099580.9355],[147172.9966,6099650.5889],[149305.5384,6099721.2598],[151438.0629,6099792.948],[153570.5699,6099865.6537],[155703.0591,6099939.3768],[157835.5302,6100014.1174],[159967.9831,6100089.8755],[162100.4175,6100166.6511],[164232.833,6100244.4443],[166365.2296,6100323.255],[168497.6068,6100403.0833],[170629.9645,6100483.9293],[172762.3025,6100565.7929],[174894.6204,6100648.6742],[177026.9181,6100732.5732],[179159.1952,6100817.49],[181291.4516,6100903.4245],[183423.6869,6100990.3768],[185555.901,6101078.3469],[187688.0935,6101167.3349],[189820.2643,6101257.3407],[191952.4131,6101348.3645],[194084.5396,6101440.4062],[196216.6436,6101533.4658],[198348.7248,6101627.5435],[200480.783,6101722.6392],[202612.818,6101818.753],[204744.8294,6101915.8848],[206876.8171,6102014.0348],[209008.7807,6102113.203],[211140.7201,6102213.3893],[213272.635,6102314.5939],[215404.5251,6102416.8167],[217536.3902,6102520.0578],[219668.2301,6102624.3173],[221800.0444,6102729.5951],[223931.8329,6102835.8913],[226063.5955,6102943.2059],[228195.3318,6103051.539],[230327.0415,6103160.8906],[232458.7245,6103271.2608],[234590.3805,6103382.6495],[236722.0092,6103495.0568],[238853.6104,6103608.4828],[240985.1838,6103722.9275],[243116.7292,6103838.3909],[245248.2464,6103954.873],[247379.735,6104072.374],[249511.1948,6104190.8938],[251642.6256,6104310.4325],[253774.0271,6104430.9901],[255905.3991,6104552.5666],[258036.7414,6104675.1622],[260168.0535,6104798.7768],[262299.3354,6104923.4104],[264430.5868,6105049.0632],[266561.8074,6105175.7352],[268692.9969,6105303.4263],[270824.1552,6105432.1367],[272955.2819,6105561.8664],[275086.3768,6105692.6154],[277217.4396,6105824.3838],[279348.4702,6105957.1717],[281479.4682,6106090.9789],[283610.4334,6106225.8057],[285741.3655,6106361.652],[287872.2643,6106498.518],[290003.1295,6106636.4035],[292133.961,6106775.3088],[294264.7583,6106915.2338],[296395.5214,6107056.1785],[298526.2498,6107198.1431],[300656.9434,6107341.1276],[302787.6019,6107485.1319],[304918.2251,6107630.1563],[307048.8127,6107776.2006],[309179.3645,6107923.265],[311309.8801,6108071.3496],[313440.3594,6108220.4542],[315570.802,6108370.5791],[317701.2078,6108521.7243],[319831.5765,6108673.8897]]}],"samples":[{"lon":9.0,"en":[0.0,5763343.5500104185],"gamma":-0.0},{"lon":9.1,"en":[6867.800767782315,5763348.272786973],"gamma":0.07880110592655425},{"lon":9.2,"en":[13735.596494639036,5763362.441135093],"gamma":0.15760239522109412},{"lon":9.3,"en":[20603.382139443038,5763386.055110153],"gamma":0.23640405125191832},{"lon":9.4,"en":[27471.152660664102,5763419.114804432],"gamma":0.3152062573820523},{"lon":9.5,"en":[34338.903016167365,5763461.620347131],"gamma":0.39400919698940545},{"lon":9.6,"en":[41206.62816301174,5763513.571904358],"gamma":0.47281305343361163},{"lon":9.7,"en":[48074.3230572486,5763574.969679127],"gamma":0.5516180100958283},{"lon":9.8,"en":[54941.9826537199,5763645.813911367],"gamma":0.6304242503469788},{"lon":9.9,"en":[61809.6019058563,5763726.104877903],"gamma":0.7092319575707275},{"lon":10.0,"en":[68677.17576547634,5763815.842892464],"gamma":0.7880413151137732},{"lon":10.1,"en":[75544.69918258442,5763915.0283056805],"gamma":0.8668525063950873},{"lon":10.2,"en":[82412.16710516886,5764023.661505073],"gamma":0.945665714769349},{"lon":10.3,"en":[89279.57447900057,5764141.742915055],"gamma":1.0244811236516131},{"lon":10.4,"en":[96146.91624743122,5764269.272996919],"gamma":1.1032989163892344},{"lon":10.5,"en":[103014.18735119155,5764406.252248846],"gamma":1.1821192764076769},{"lon":10.6,"en":[109881.38272818949,5764552.681205884],"gamma":1.2609423871028123},{"lon":10.7,"en":[116748.49731330835,5764708.560439956],"gamma":1.3397684318609624},{"lon":10.8,"en":[123615.52603820541,5764873.890559845],"gamma":1.418597594102934},{"lon":10.9,"en":[130482.46383110898,5765048.672211186],"gamma":1.4974300572111914},{"lon":11.0,"en":[137349.30561661744,5765232.906076469],"gamma":1.5762660046612122},{"lon":11.1,"en":[144216.04631549725,5765426.592875025],"gamma":1.655105619825156},{"lon":11.2,"en":[151082.68084448008,5765629.733363013],"gamma":1.733949086125407},{"lon":11.3,"en":[157949.2041160616,5765842.328333418],"gamma":1.812796587019137},{"lon":11.4,"en":[164815.61103829832,5766064.378616048],"gamma":1.8916483058934235},{"lon":11.5,"en":[171681.89651460698,5766295.885077511],"gamma":1.9705044263026754},{"lon":11.6,"en":[178548.05544356065,5766536.848621214],"gamma":2.0493651316021197},{"lon":11.7,"en":[185414.08271868713,5766787.270187356],"gamma":2.128230605241284},{"lon":11.8,"en":[192279.97322826707,5767047.150752906],"gamma":2.207101030783273},{"lon":11.9,"en":[199145.72185513022,5767316.491331605],"gamma":2.2859765916136228},{"lon":12.0,"en":[206011.32347645416,5767595.2929739505],"gamma":2.3648574712137065},{"lon":12.1,"en":[212876.7729635607,5767883.556767176],"gamma":2.4437438531365867},{"lon":12.2,"en":[219742.06518171437,5768181.283835255],"gamma":2.522635920845864},{"lon":12.3,"en":[226607.1949899185,5768488.475338874],"gamma":2.601533857838002},{"lon":12.4,"en":[233472.15724071278,5768805.132475431],"gamma":2.680437847669396},{"lon":12.5,"en":[240336.94677997075,5769131.256479013],"gamma":2.759348073810411},{"lon":12.6,"en":[247201.55844669612,5769466.848620387],"gamma":2.838264719805006},{"lon":12.7,"en":[254065.98707282028,5769811.910206986],"gamma":2.9171879692114584},{"lon":12.8,"en":[260930.22748299903,5770166.442582892],"gamma":2.996118005575657},{"lon":12.9,"en":[267794.2744944085,5770530.447128827],"gamma":3.0750550124281526},{"lon":13.0,"en":[274658.1229165429,5770903.925262126],"gamma":3.153999173400454}],"a":[68677.17576547634,5763815.842892464],"b":[268488.8037558653,5882110.473801428],"geodesic":[[68677.1758,5763815.8429],[73671.405,5766771.2732],[78665.6635,5769726.7569],[83659.9533,5772682.2976],[88654.2763,5775637.8989],[93648.6347,5778593.5645],[98643.0302,5781549.2979],[103637.465,5784505.1028],[108631.941,5787460.9827],[113626.4602,5790416.9414],[118621.0246,5793372.9824],[123615.6361,5796329.1094],[128610.2968,5799285.3259],[133605.0086,5802241.6357],[138599.7735,5805198.0422],[143594.5936,5808154.5492],[148589.4707,5811111.1603],[153584.4069,5814067.879],[158579.4041,5817024.7091],[163574.4644,5819981.6541],[168569.5897,5822938.7177],[173564.7821,5825895.9035],[178560.0434,5828853.215],[183555.3756,5831810.6561],[188550.7808,5834768.2301],[193546.261,5837725.9409],[198541.8181,5840683.792],[203537.4541,5843641.787],[208533.1709,5846599.9297],[213528.9707,5849558.2235],[218524.8553,5852516.6721],[223520.8267,5855475.2793],[228516.8869,5858434.0485],[233513.0379,5861392.9835],[238509.2817,5864352.0878],[243505.6203,5867311.3651],[248502.0556,5870270.819],[253498.5896,5873230.4532],[258495.2243,5876190.2713],[263491.9617,5879150.277],[268488.8038,5882110.4738]],"azA":60.17245372987361,"azB":62.552806528524485,"dist":232112.75072052673}
+const projX=e=>42+(e+90000)/430000*242,projY=n=>240-(n-5480000)/660000*207
+const maps=p=>[projX(p[0]),projY(p[1])]
+const positionInput=get('longitude')
+const sampleScreenPositions={}
+function renderProjection(){
+ const index=Math.round((Number(positionInput.value)-9)*10)
+ const sample=mapData.samples[index]
+ // Orthographic view of the selected portion of the reference ellipsoid,
+ // using its physical Cartesian coordinates projected to a local view.
+ const viewLat=52*rad,viewLon=11*rad,ecc=0.00669437999014
+ function spatial(lo,la){
+  const phi=la*rad,lambda=lo*rad,n=1/sqrt(1-ecc*sin(phi)**2)
+  return [n*cos(phi)*cos(lambda),n*cos(phi)*sin(lambda),n*(1-ecc)*sin(phi)]
+ }
+ const origin=spatial(11,52),ve=[-sin(viewLon),cos(viewLon),0]
+ const vn=[-sin(viewLat)*cos(viewLon),-sin(viewLat)*sin(viewLon),cos(viewLat)]
+ const ll=(lo,la)=>{
+  const xyz=spatial(lo,la).map((v,i)=>v-origin[i])
+  return [160+2200*dot3(xyz,ve),142-2200*dot3(xyz,vn)]
+ }
+ let left=rect(20,21,280,231,'#f6fcfd')
+ for(let lon=8;lon<=14;lon++)left+=path(range(50,t=>ll(lon,49.5+t*6)),lon===9?sea:grid,lon===9?2.2:1)
+ for(let lat=50;lat<=55;lat++)left+=path(range(50,t=>ll(8+t*6,lat)),grid,1)
+ const loc=ll(sample.lon,52);left+=dot(loc,6,gold)+text(loc[0]+12,loc[1]-10,'P',17,gold)+text(160,269,'Осьовий меридіан 9°',15,sea)
+ sampleScreenPositions['earth-grid']=mapData.samples.map(s=>ll(s.lon,52))
+ left+=text(69,138,'52°',13,muted,'end')+text(ll(9,49.5)[0],245,'9°',14,sea)
+ const inset=[262,56]
+ left+=circle(inset,28,'#d3eaf0',blue,1.2)
+ for(let lon=-180;lon<=180;lon+=60){
+  left+=visiblePaths(range(80,t=>globeProjection(-90+180*t,lon,52,11,inset[0],inset[1],28)),grid,.7)
+ }
+ for(let lat=-60;lat<=60;lat+=30){
+  left+=visiblePaths(range(100,t=>globeProjection(lat,360*t,52,11,inset[0],inset[1],28)),grid,.7)
+ }
+ left+=rect(inset[0]-4,inset[1]-4,8,8,'none',gold,1.5)+line([inset[0]-4,inset[1]+5],[226,91],gold,1)
+ draw('earth-grid',320,285,'Географічна сітка та пункт на 52-й паралелі',left)
+ let right=rect(22,17,276,230,'#f9fdfb')
+ for(let n=5500000;n<=6100000;n+=100000)right+=line([26,projY(n)],[294,projY(n)],'#bed4d7',.8,'3 4')+text(24,projY(n)-3,fmt(n/1000,0),11,muted,'start')
+ for(let e=-50000;e<=300000;e+=50000)right+=line([projX(e),22],[projX(e),246],'#bed4d7',.8,'3 4')
+ mapData.meridians.forEach(({lon,points})=>right+=path(points.map(maps),lon===9?sea:blue,lon===9?2.2:1.1))
+ mapData.parallels.forEach(({points})=>right+=path(points.map(maps),blue,1.05))
+ const pp=maps(sample.en)
+ sampleScreenPositions['plane-grid']=mapData.samples.map(s=>maps(s.en))
+ right+=line([projX(0),pp[1]],pp,gold,1.5,'4 3')+dot(pp,6,gold)+text(pp[0]+10,pp[1]-10,'P',17,gold)+text(160,269,'E →, Nₚ ↑  (км)',15,sea)
+ draw('plane-grid',320,285,'Сітка поперечної проєкції та положення того самого пункту',right)
+ positionInput.nextElementSibling.value=fmt(sample.lon,1)+'°'
+ get('geographic-value').textContent='52° пн. ш. · '+fmt(sample.lon,1)+'° сх. д.'
+ get('projected-value').textContent='E '+fmt(sample.en[0]/1000,3)+' · Nₚ '+fmt(sample.en[1]/1000,3)+' км'
+}
+loopingSlider(positionInput,renderProjection,9,13,13000)
+for(const id of ['earth-grid','plane-grid']){
+ const plot=get(id)
+ plot.classList.add('draggable-plot')
+ let dragging=false
+ function choose(event){
+  const svgElement=plot.querySelector('svg'),bounds=svgElement.getBoundingClientRect()
+  const x=(event.clientX-bounds.left)*320/bounds.width
+  const positions=sampleScreenPositions[id]
+  const nearest=positions.reduce((best,p,i)=>abs(p[0]-x)<abs(positions[best][0]-x)?i:best,0)
+  positionInput.value=mapData.samples[nearest].lon
+  positionInput.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ plot.addEventListener('pointerdown',event=>{
+  if(event.button!==0)return
+  dragging=true
+  plot.setPointerCapture(event.pointerId)
+  choose(event)
+ })
+ plot.addEventListener('pointermove',event=>{if(dragging)choose(event)})
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])plot.addEventListener(name,()=>{dragging=false})
+}
+const np=[320,227]
+const gamma=3.196435664
+const trueN=at(np,178,-90-gamma),gridN=at(np,178,-90)
+draw('norths',640,265,'Зближення меридіанів 3,20 градуса в точці B',range(5,(_,i)=>line([100+i*86,14],[100+i*86,243],grid,.9)).join('')+
+ range(3,(_,i)=>line([100,55+i*60],[530,55+i*60],grid,.9)).join('')+
+ line([320,227],[307,12],blue,3)+arrow(np,trueN,blue,3)+arrow(np,gridN,sea,3)+
+ arc(np,143,-90-gamma,-90,gold,3)+dot(np,6,ink)+text(334,247,'B',18,ink)+
+ line([302,70],[206,45],blue,1.2)+text(203,32,'Геодезична північ',17,blue)+
+ line([323,70],[433,44],sea,1.2)+text(453,32,'Північ сітки',17,sea)+
+ line([315,87],[409,111],gold,1.2)+text(448,119,'γ = 3,20°',18,gold))
+function geodesicDiagram(reverse){
+ const A=[45,205],B=[260,79],azA=mapData.azA,azB=mapData.azB
+ const angleA=-90-.788041315,angleB=-90-gamma
+ let out=range(4,(_,i)=>line([40+i*54,43],[40+i*54,232],grid,.8)).join('')+
+ range(4,(_,i)=>line([25,49+i*45],[295,49+i*45],grid,.8)).join('')
+ out+=arrow(A,at(A,94,angleA),sea,2)+arrow(B,at(B,63,angleB),sea,2)
+ out+=text(38,101,'Пн',15,sea)+text(254,10,'Пн',15,sea)
+ out+=path([A,B],blue,3.2)+arrow([145,146],[190,120],blue,3)
+ out+=angleMark(A,38,angleA,angleA+azA,fmt(azA,2)+'°')
+ out+=dot(A,5,ink)+dot(B,5,reverse?ink:gold)+text(44,229,'A',18)+text(268,99,reverse?'B':'B ?',18,reverse?ink:gold)
+ if(reverse){
+  out+=arrow(B,at(B,53,angleB+azB),blue,2)
+  out+=arc(B,24,angleB,angleB+azB,gold,2)+text(266,49,fmt(azB,2)+'°',14,gold)
+ }else{
+  out+=text(138,195,'232,113 км',15,blue)
+ }
+ return out
+}
+draw('inverse',320,243,'Відомі обидві точки, визначаємо довжину і напрямки',geodesicDiagram(true))
+draw('direct',320,243,'Відомі початок, відстань і азимут, знаходимо B',geodesicDiagram(false))
+// The computed geodesic in grid coordinates compared with the chord.
+// Horizontal position is along-track distance and vertical is signed
+// cross-track separation in metres. The axes deliberately differ.
+const chord=[mapData.b[0]-mapData.a[0],mapData.b[1]-mapData.a[1]],chordLength=hypot(...chord)
+const along=chord.map(v=>v/chordLength),across=[-along[1],along[0]]
+const offsets=mapData.geodesic.map(p=>{
+ const d=p.map((v,i)=>v-mapData.a[i])
+ return [dot3(d,along),dot3(d,across)]
+})
+const maxOffset=offsets.reduce((best,p)=>abs(p[1])>abs(best[1])?p:best,[0,0])
+const compareX=d=>48+d/chordLength*544,compareY=d=>122-d*4
+let comparison=line([48,122],[592,122],ink,2.2,'6 4')
+for(const n of [-20,-10,0,10,20]){
+ const y=compareY(n)
+ if(n===0)continue
+ comparison+=line([48,y],[592,y],grid,.7,'3 5')+text(40,y+5,signed(n,0)+' м',13,muted,'end')
+}
+comparison+=path(offsets.map(([d,o])=>[compareX(d),compareY(o)]),sea,3)
+const maxX=compareX(maxOffset[0]),maxY=compareY(maxOffset[1])
+comparison+=line([maxX,122],[maxX,maxY],gold,2)+dot([maxX,maxY],4,sea)+text(maxX+12,(maxY+122)/2+5,fmt(abs(maxOffset[1]),1)+' м',16,gold,'start')
+comparison+=dot([48,122],5)+dot([592,122],5)+text(48,105,'A',17)+text(592,105,'B',17)
+comparison+=line([100,224],[132,224],ink,2,'6 4')+text(142,230,'Пряма на карті',16,ink,'start')+
+ line([342,224],[374,224],sea,3)+text(384,230,'Геодезична на карті',16,sea,'start')
+draw('geodesic-comparison',640,247,'Збільшене поперечне відхилення геодезичної лінії від прямої на карті',comparison)
+
+const flatPts=[[52,60],[248,60],[287,184],[91,184]]
+let flat=path(flatPts,blue,1.8,pale,true)
+for(let i=0;i<5;i++){
+ const t=i/4;flat+=line([52+196*t,60],[91+196*t,184],grid,1)
+ flat+=line([52+39*t,60+124*t],[248+39*t,60+124*t],grid,1)
+}
+flat+=arrow([133,113],[236,113],sea,3)+arrow([133,113],[116,60],gold,3)+text(160,219,'Обидва напрями прямі',16,muted)
+draw('surface-flat',320,229,'Плоска сітка, два прямі напрями',flat)
+let cyl=`<path d="M74 57 Q160 19 246 57 L246 180 Q160 219 74 180Z" fill="${pale}" stroke="${blue}" stroke-width="2"/>`
+for(let i=0;i<5;i++)cyl+=line([74+i*43,57+sin(i/4*Math.PI)*23],[74+i*43,180+sin(i/4*Math.PI)*23],grid,1)
+for(let i=0;i<5;i++)cyl+=`<path d="M74 ${57+i*30.75} Q160 ${103+i*30.75} 246 ${57+i*30.75}" stroke="${grid}" fill="none" stroke-width="1"/>`
+cyl+=arrow([160,145],[160,76],gold,3)+`<path d="M79 119 Q160 165 241 119" stroke="${sea}" stroke-width="3" fill="none"/>`+text(160,219,'Один напрям прямий',16,muted)
+draw('surface-cylinder',320,229,'Циліндр, один напрямок прямий і другий зігнутий',cyl)
+let sph=circle([160,111],91,pale,blue,1.5)
+for(let lon=0;lon<360;lon+=30)sph+=visiblePaths(range(100,t=>globeProjection(-90+180*t,lon,24,20,160,111,91)),grid,.8)
+for(let lat=-60;lat<=60;lat+=30)sph+=visiblePaths(range(120,t=>globeProjection(lat,360*t,24,20,160,111,91)),grid,.8)
+sph+=visiblePaths(range(90,t=>globeProjection(-90+180*t,20,24,20,160,111,91)),gold,3)+visiblePaths(range(120,t=>globeProjection(0,360*t,24,20,160,111,91)),sea,3)+text(160,219,'Обидва напрями криві',16,muted)
+draw('surface-sphere',320,229,'Куля, вигнуті обидва напрями',sph)
+// Locally horizontal ellipsoid tangent and an exaggerated family of
+// equipotential surfaces. Equal water volumes are conserved by the U tube.
+function waterDiagram(after){
+ const leftX=72,rightX=248,base=223,initial=114
+ const levelLeft=after?132:initial,levelRight=after?96:initial
+ let out=line([12,base],[308,base],blue,2.7)+text(160,245,'Еліпсоїд',16,blue)
+ const level=(x)=>132-(x-leftX)*(36/(rightX-leftX))
+ for(let i=-1;i<=1;i++){
+  const shift=i*26
+  out+=line([17,level(17)+shift],[303,level(303)+shift],sea,i===0?2.1:.9,i===0?'5 4':'3 5')
+ }
+ // The thick blue path is the communicating tube: upright shafts and bottom.
+ out+=`<path d="M${leftX} 63V193Q${leftX} 204 ${leftX+11} 204H${rightX-11}Q${rightX} 204 ${rightX} 193V63" stroke="${ink}" stroke-width="25" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>`
+ out+=`<path d="M${leftX} 63V193Q${leftX} 204 ${leftX+11} 204H${rightX-11}Q${rightX} 204 ${rightX} 193V63" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>`
+ out+=`<path d="M${leftX} ${levelLeft}V193Q${leftX} 204 ${leftX+11} 204H${rightX-11}Q${rightX} 204 ${rightX} 193V${levelRight}" stroke="#60b7d4" stroke-width="18" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>`
+ out+=line([leftX-10,levelLeft],[leftX+10,levelLeft],blue,2)+line([rightX-10,levelRight],[rightX+10,levelRight],blue,2)
+ out+=text(leftX,51,'A',18)+text(rightX,51,'B',18)
+ if(after){
+  out+=line([leftX+12,level(leftX+12)],[rightX-12,level(rightX-12)],sea,2,'5 4')
+  out+=rect(92,68,136,21,'#eaf5f8')+text(160,83,'Спільний рівень',15,sea)
+ }else{
+  out+=line([leftX+11,initial],[rightX-11,initial],gold,1.5,'5 4')+rect(100,89,120,18,'#eaf5f8')+text(160,103,'Однакова h',15,gold)
+  out+=arrow([127,204],[193,204],ink,2.6)+text(160,186,'Рух води',15,ink)
+ }
+ return out
+}
+draw('water-before',320,259,'Вода спочатку однаково високо над еліпсоїдом, але має різний потенціал',waterDiagram(false))
+draw('water-after',320,259,'Вода на одному фізичному рівні, але на різних висотах над еліпсоїдом',waterDiagram(true))
+
+const zoom=get('zoom'),img=zoom.querySelector('img'),box=zoom.querySelector('.scroll')
+for(const b of document.querySelectorAll('.map-scan'))b.onclick=e=>{
+ const src=b.querySelector('img'),rect=src.getBoundingClientRect()
+ get('scan-title').textContent=img.alt=src.alt
+ img.style.setProperty('--width',src.naturalWidth+'px')
+ img.style.transform=src.style.transform;img.src=src.src
+ zoom.showModal()
+ const x=e.detail?(e.clientX-rect.left)/rect.width:.5,y=e.detail?(e.clientY-rect.top)/rect.height:.5
+ img.decode().then(()=>{
+ if(!zoom.open)return
+ box.scrollLeft=img.width*x-box.clientWidth/2;box.scrollTop=img.height*y-box.clientHeight/2
+ }).catch(()=>{})
+}
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+
+}
+const cover=document.querySelector('.hero')
+cover.style.setProperty('--sky','url("'+cover.querySelector('img').src+'")')
+
+const menu=document.getElementById('menu'), size=document.getElementById('size'), bar=document.querySelector('.progress');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('nav a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+const track=(()=>{
+ const label=document.querySelector('.period-label')
+ const periods=[...document.querySelectorAll('[data-period]')]
+ const marks=[...document.querySelectorAll('.milestone')]
+ const header=document.querySelector('header')
+ const rail=document.querySelector('.reading-track')
+ let stops=[],range=1,frame,inspected,timer
+ const read=()=>{
+  const y=Math.max(0,scrollY)
+  const fraction=Math.min(1,y/range)
+  bar.style.transform='scaleX('+fraction+')'
+  let index=0
+  while(index+1<stops.length&&stops[index+1]<=y)index++
+  const date=periods[index].dataset.period
+  if(label.textContent!==date)label.textContent=date
+  for(const link of marks){
+   const at=link.periodIndex
+   link.classList.toggle('passed',index>=at)
+   link.classList.toggle('current',index>=at&&y<stops[at]+Math.min(innerHeight*.55,450))
+  }
+ }
+ const measure=()=>{
+  frame=0
+  const h=header.getBoundingClientRect().height
+  // Use the same reading position for date changes, icons and progress.
+  const line=h+Math.max(76,Math.min((innerHeight-h)*.27,132))
+  range=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+  stops=periods.map(p=>Math.max(0,p.getBoundingClientRect().top+scrollY-line))
+  const w=rail.clientWidth,tipWidth=Math.min(265,w-24)
+  for(const link of marks){
+   link.periodIndex=periods.indexOf(document.getElementById(link.hash.slice(1)))
+   const x=Math.max(23,Math.min(w-23,w*stops[link.periodIndex]/range))
+   const tipLeft=Math.max(12,Math.min(w-12-tipWidth,x-tipWidth/2))
+   link.style.setProperty('--at',x+'px')
+   link.style.setProperty('--tip',22+tipLeft-x+'px')
+  }
+  read()
+ }
+ const layout=()=>{if(!frame)frame=requestAnimationFrame(measure)}
+ function closeTip(){
+  clearTimeout(timer)
+  timer=null
+  inspected?.classList.remove('inspect')
+  inspected=null
+ }
+ function showTip(link){
+  closeTip()
+  inspected=link
+  link.classList.add('inspect')
+ }
+ for(const link of marks){
+  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTip(link)})
+  link.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closeTip()})
+  link.addEventListener('focus',()=>showTip(link))
+  link.addEventListener('blur',()=>{if(inspected===link&&!timer)closeTip()})
+  link.addEventListener('click',e=>{
+   menu.open=false
+   if(e.detail&&matchMedia('(hover: none)').matches){
+    showTip(link)
+    timer=setTimeout(closeTip,2200)
+   }else closeTip()
+  })
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()})
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.milestone'))closeTip()})
+ addEventListener('scroll',read,{passive:true})
+ addEventListener('resize',layout)
+ addEventListener('pageshow',layout)
+ addEventListener('hashchange',layout)
+ const observer=new ResizeObserver(layout)
+ for(const node of [document.body,header,rail,document.querySelector('main'),...periods])observer.observe(node)
+ document.fonts.ready.then(layout)
+ measure()
+ return layout
+})()
+
+size.onclick=()=>{
+ const near=[...document.querySelectorAll('article>p, section>p, .with-art, aside.history-note, figure, h2,h3')].find(el=>el.getBoundingClientRect().bottom>80);
+ const y=near?.getBoundingClientRect().top;
+ const large=document.body.classList.toggle('large');
+ size.setAttribute('aria-pressed',large);
+ size.title=large?'Звичайний розмір тексту':'Збільшити текст';
+ if(near&&scrollY>document.querySelector('.hero').offsetHeight)scrollBy(0,near.getBoundingClientRect().top-y);
+ track()
+};
+</script>
+<dialog id="portrait-view" aria-labelledby="portrait-name"><form method="dialog"><strong id="portrait-name"></strong><button aria-label="Закрити">×</button></form><img alt=""><div class="portrait-credit"></div></dialog><script>(()=>{
+ const dialog=document.getElementById('portrait-view'),photo=dialog.querySelector('img')
+ for(const button of document.querySelectorAll('.likeness button')){
+  button.addEventListener('click',()=>{
+   const orig=button.querySelector('img')
+   document.getElementById('portrait-name').textContent=orig.alt
+   photo.alt=orig.alt
+   photo.src=orig.src
+   dialog.querySelector('.portrait-credit').innerHTML=button.nextElementSibling.innerHTML
+   dialog.showModal()
+  })
+ }
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return
+  const b=dialog.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ })
+})()
+</script><script>
+{
+ const widgets=[...document.querySelectorAll('.figure-note')]
+ for(const widget of widgets){
+   const button=widget.querySelector('button')
+   const body=widget.querySelector('.figure-note-body')
+   let pinned=false
+   function setOpen(open){
+     body.hidden=!open
+     button.setAttribute('aria-expanded',String(open))
+   }
+   widget.addEventListener('pointerenter',e=>{
+     if(e.pointerType==='mouse')setOpen(true)
+   })
+   widget.addEventListener('pointerleave',e=>{
+     if(e.pointerType==='mouse'&&!pinned&&!button.matches(':focus-visible'))setOpen(false)
+   })
+   button.addEventListener('focus',()=>{
+     if(button.matches(':focus-visible'))setOpen(true)
+   })
+   button.addEventListener('blur',()=>{
+     if(!pinned&&!widget.matches(':hover'))setOpen(false)
+   })
+   button.addEventListener('click',()=>{
+     pinned=!pinned
+     setOpen(pinned)
+   })
+   document.addEventListener('pointerdown',e=>{
+     if(!widget.contains(e.target)){
+       pinned=false
+       setOpen(false)
+     }
+   })
+   document.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&!body.hidden){
+       pinned=false
+       setOpen(false)
+     }
+   })
+ }
+}
+</script></body>
+</html>
