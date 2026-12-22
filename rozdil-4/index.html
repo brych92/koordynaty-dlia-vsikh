@@ -66,6 +66,24 @@ figure{margin:2em auto 2.15em;max-width:min(40em,94%)}
 .plate{background:#eaf5f8;display:flex;justify-content:space-evenly;align-items:center;padding:.85em .6em;font-family:var(--sans)}
 .night .plate{background:#112d50}
 .plate svg{display:block;width:100%;height:auto;flex:0 1 auto;min-width:0}
+.rope-figure{max-width:min(35em,94%)}
+.rope-board{background:#eaf5f8;padding:.7em .7em .85em;font-family:var(--sans)}
+.rope-board output{display:block;text-align:center;font-size:.94em;font-weight:650;color:var(--ink);line-height:1.3;padding:0 .2em .5em}
+.rope-board svg{display:block;width:100%;height:auto}
+.rope-locus{fill:none;stroke-width:1.8;stroke-dasharray:6 5;opacity:.72}
+.rope-segment{stroke-width:4.6;stroke-linecap:round}
+.rope-length{font-size:20px;font-weight:700;text-anchor:middle;paint-order:stroke fill;stroke:#fcf9eb;stroke-width:4px;stroke-linejoin:round}
+.rope-place,.rope-annotation,.rope-point{text-anchor:middle;paint-order:stroke fill;stroke:#f6f1e0;stroke-width:3px;stroke-linejoin:round}
+.rope-place{font-size:17px;font-weight:550;fill:#52634d}
+.rope-annotation{font-size:17px;font-weight:550;fill:#344c4c}
+.rope-annotation[text-anchor="start"]{text-anchor:start}
+.rope-point{font-size:21px;font-weight:700}
+@media(max-width:680px){
+ .rope-figure{max-width:100%}
+ .rope-board{padding:.55em .15em .4em}
+ .rope-board output{font-size:.95em}
+ .rope-place,.rope-annotation{font-size:19px}
+}
 .pair svg,.pair .original{width:49%}
 .profiles svg{width:33.333%}
 @media(max-width:680px){
@@ -155,6 +173,23 @@ figure.lesson{max-width:100%}.lesson .board{flex-direction:column;gap:14px;paddi
 #plate-map img{max-width:400px}
 }
 @media print{.range input,dialog{display:none}.lesson .board{break-inside:avoid}}
+@media(min-width:681px){
+ .hero[data-continuous="harbour"] .cover{top:5%}
+}
+@media(max-width:680px){
+ .hero[data-continuous]{
+  background-color:#c6e5fa;
+  background-image:linear-gradient(#c6e5fa18,#c6e5fa),var(--sky);
+  background-size:100% 53vw,400% auto;
+  background-position:left top;
+  background-repeat:no-repeat;
+ }
+ .hero[data-continuous]::before{
+  inset:calc(53vw - 1px) 0 auto;
+  height:15vw;
+  background:linear-gradient(#c6e5fa,rgba(198,229,250,0));
+ }
+}
 #fig3 .board{display:block;width:min(32em,100%);margin:auto;padding:0;background:#eaf5f8}
 #fig3 .board svg{max-width:485px;margin:auto}
 #fig3 .map-scan{overflow:hidden;aspect-ratio:2.84;background:#f3e0bd}

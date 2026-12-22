@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfdf9">
+<title>Чому різні карти однієї території не збігаються · Розділ 8 · Системи координат для тих, хто ще не зорієнтувався</title>
+<link rel="icon" href="../globe.svg">
+<style>
+@font-face{font-family:'Source Sans 3';src:url(../assets/042fe2cc0b933e328410.ttf) format("truetype");font-weight:200 900;font-display:swap}
+:root{overflow-anchor:none;--ink:#102e50;--sea:#006a6d;--page:#fcfdf9;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;--h:68px;--fs:clamp(19px,1.5vw,22px);scroll-padding-top:calc(var(--h) + 24px)}
+*{box-sizing:border-box}
+body{--measure:calc(var(--fs) * 51);margin:0;background:var(--page);color:var(--ink);font-family:var(--sans)}
+body.large{--fs:clamp(22px,1.85vw,26px)}
+::selection{background:#ffdf86;color:var(--ink)}
+a{color:var(--sea);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:#934b03}
+:focus-visible{outline:3px solid #bd6707;outline-offset:4px}
+.skip{position:fixed;left:1em;top:-5em;z-index:10;background:white;padding:.7em}
+.skip:focus{top:5px}
+header{height:var(--h);position:sticky;top:0;z-index:6;background:var(--page);box-shadow:0 1px #16345218}
+.bar,.brand,.controls,summary,.era{display:flex;align-items:center}
+.bar{height:100%;padding:0 5vw;justify-content:space-between;max-width:2000px;margin:auto}
+.brand{font:600 clamp(15px,1.4vw,21px)/1.25 var(--sans);gap:13px;text-decoration:none;color:var(--ink);letter-spacing:-.025em}
+.brand .small{display:none}
+.controls{gap:clamp(16px,2.4vw,34px)}
+summary,button{border:0;background:transparent;cursor:pointer;font:600 16px var(--sans);color:var(--ink);min-height:43px;list-style:none;padding:0}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;stroke:currentColor;stroke-width:1.6;margin-right:10px}
+summary span{white-space:pre}
+button{font:600 22px var(--sans);width:43px;border-radius:100%}
+button[aria-pressed=true]{background:var(--ink);color:white}
+summary:hover,details[open] summary,button:hover{color:var(--sea)}
+nav{position:absolute;right:5vw;top:100%;background:var(--page);padding:12px 24px 22px;width:min(420px,90vw);max-height:calc(96dvh - var(--h));overflow:auto;box-shadow:0 14px 35px #102e5026;border-radius:0 0 12px 12px}
+nav a{display:flex;gap:9px;text-decoration:none;padding:12px 0;color:var(--ink);font-size:16px;line-height:1.4}
+nav a:first-child{font-weight:650}
+nav b{min-width:2em;color:var(--sea)}
+.progress{background:#008989;height:3px;transform-origin:0 50%;transform:scaleX(0)}
+.hero{position:relative;background:#c9e6fa;overflow:hidden;isolation:isolate}
+.hero img{width:100%;height:auto;display:block}
+.cover{position:absolute;left:6.5%;top:10%;color:#0b2c52}
+.era{font:600 clamp(14px,1.22vw,28px) var(--sans);gap:1.1vw}
+.era i{height:1px;background:currentColor;width:3vw}
+h1,h2,h3{font-family:var(--sans);font-weight:650;text-wrap:balance}
+h1{font-size:5.08vw;line-height:1.04;margin:1.35vw 0 0;letter-spacing:-.035em}
+article{font:var(--fs)/1.67 var(--sans);padding:clamp(38px,4.3vw,82px) 0 0;color:#192f44}
+article>p,section>p,article h2,h3,aside,blockquote,.end,.formula{max-width:min(var(--measure),89%);margin:0 auto 1.05em}
+p{text-wrap:pretty}
+.lead{font:450 1.21em/1.55 var(--sans);letter-spacing:-.005em;color:var(--ink);margin-bottom:.8em}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+.lead::first-letter{-webkit-initial-letter:2;initial-letter:2;font-weight:550;color:var(--sea);margin-right:3px}
+}
+article h2{font-size:1.94em;line-height:1.19;letter-spacing:-.022em;color:var(--ink);margin:2.05em auto .8em}
+h2>span{display:flex;align-items:center;gap:.7em;color:var(--sea);font:600 .51em var(--sans);margin-bottom:.7em;letter-spacing:0}
+h2>span:after{content:'';width:2.8em;height:2px;background:#d89a29}
+h3{font-size:1.25em;line-height:1.35;letter-spacing:-.02em;margin:1.8em auto .65em;color:var(--ink);font-weight:600}
+section h2+h3{margin-top:1em}
+strong{color:#0a3c56}
+sup{font:600 .68em var(--sans);line-height:0}
+sup a{padding:0 .2em}
+article :target:not(h2),li:target{background:#ffe6a3}
+blockquote{font:500 1.16em/1.55 var(--sans);margin:1.45em auto;padding-left:1.15em;border-left:4px solid #e3a621;color:var(--sea)}
+aside{background:#e5f4ee;padding:1.3em 1.6em;font:1em/1.57 var(--sans);margin:2em auto;color:#134947}
+.history-note{font-size:.92em;background:none;border-left:3px solid #d89a29;padding:.1em 0 .1em 1em;margin:1.45em auto;color:#435b70}
+figure{margin:2em auto 2.15em;max-width:min(40em,94%)}
+.plate{background:#eaf5f8;display:flex;justify-content:space-evenly;align-items:center;padding:.85em .6em;font-family:var(--sans)}
+.night .plate{background:#112d50}
+.plate svg{display:block;width:100%;height:auto;flex:0 1 auto;min-width:0}
+.rope-figure{max-width:min(35em,94%)}
+.rope-board{background:#eaf5f8;padding:.7em .7em .85em;font-family:var(--sans)}
+.rope-board output{display:block;text-align:center;font-size:.94em;font-weight:650;color:var(--ink);line-height:1.3;padding:0 .2em .5em}
+.rope-board svg{display:block;width:100%;height:auto}
+.rope-locus{fill:none;stroke-width:1.8;stroke-dasharray:6 5;opacity:.72}
+.rope-segment{stroke-width:4.6;stroke-linecap:round}
+.rope-length{font-size:20px;font-weight:700;text-anchor:middle;paint-order:stroke fill;stroke:#fcf9eb;stroke-width:4px;stroke-linejoin:round}
+.rope-place,.rope-annotation,.rope-point{text-anchor:middle;paint-order:stroke fill;stroke:#f6f1e0;stroke-width:3px;stroke-linejoin:round}
+.rope-place{font-size:17px;font-weight:550;fill:#52634d}
+.rope-annotation{font-size:17px;font-weight:550;fill:#344c4c}
+.rope-annotation[text-anchor="start"]{text-anchor:start}
+.rope-point{font-size:21px;font-weight:700}
+@media(max-width:680px){
+ .rope-figure{max-width:100%}
+ .rope-board{padding:.55em .15em .4em}
+ .rope-board output{font-size:.95em}
+ .rope-place,.rope-annotation{font-size:19px}
+}
+.pair svg,.pair .original{width:49%}
+.profiles svg{width:33.333%}
+@media(max-width:680px){
+.profiles .plate{flex-direction:column;gap:.4em}
+.profiles .plate svg{width:min(95%,210px)}
+.profiles svg+svg{border-top:1px solid #bed7dd;padding-top:.4em}
+}
+#fig1 .plate{background:#fff;outline:1px solid #dae8ec;container-type:inline-size}
+.original{text-align:center;color:var(--ink);font:500 2.2cqw/1.25 var(--sans)}
+.original img{display:block;width:73%;height:auto;margin:0 auto 4.1%}
+.credit{display:block;margin-top:.4em;font-size:.95em}
+.slim{max-width:min(34em,94%)}
+.slim svg{max-width:25em}
+figcaption{font:.79em/1.52 var(--sans);max-width:min(43em,95%);margin:.8em auto 0;color:#475e70;text-wrap:pretty}
+figcaption b{color:var(--sea);font-weight:650;margin-right:.4em;white-space:nowrap}
+.formula{font:500 1.25em var(--sans);text-align:center;margin:1em auto}
+.formula span{display:inline-block;vertical-align:middle}
+.formula span span{display:block;border-top:1.5px solid;padding:0 .25em}
+.topic-transition{background:#e7f2ed;border-radius:.14em;padding:.07em .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.end{margin:2.4em auto 3.5em}
+.end p{margin:0 0 1em}
+.next-chapter{background:#e5f1f0;border-top:3px solid #267e7b;padding:clamp(1rem,2vw,1.65em) clamp(1rem,2.4vw,1.8em);border-radius:0 0 4px 4px}
+.end .next{color:var(--sea);font:650 .78em var(--sans);margin:1.1em 0 .45em;padding-top:.9em;border-top:1px solid #b5d2d0;letter-spacing:.015em}
+.end h2{margin:0;max-width:100%;font-size:1.55em}
+.end .next-chapter h2 a{text-decoration-thickness:1px;text-underline-offset:.18em}
+.end .prevlink{margin-top:1.15em}
+@media print{.topic-transition,.next-chapter{print-color-adjust:exact;-webkit-print-color-adjust:exact}.next-chapter{break-inside:avoid}}
+footer{background:#e7f3f4;padding:3.2em 0;font:calc(var(--fs)*.82)/1.62 var(--sans)}
+footer>div{margin:auto;max-width:min(var(--measure),89%)}
+footer h2{font-size:1.6em;margin:0 0 .9em}
+ol{padding-left:1.3em}
+li{margin-bottom:.75em;padding-left:.28em}
+li::marker{color:var(--sea);font-weight:650}
+.up{display:inline-block;margin-top:1em;font-weight:650}
+@media(max-width:900px){:root{--h:60px}.cover{left:5%;top:8%}.era{font-size:1.6vw}.brand{max-width:320px}.bar{padding:0 4vw}.controls{gap:16px}}
+@media(max-width:680px){
+:root{--h:55px}.brand{gap:8px;font-size:17px}.brand svg{width:31px}.brand span:first-of-type,summary span{display:none}.brand .small{display:inline}.controls{gap:10px}summary{font-size:15px}summary svg{margin-right:6px}
+.hero{padding-top:53vw;background-image:linear-gradient(#d1ecff88,#c6e5fa),var(--sky);background-size:250% auto}.hero img{width:162%;max-width:none;margin-left:-62%}
+.hero:before{content:'';position:absolute;inset:0 0 auto;height:63vw;background:linear-gradient(transparent 65%,#c6e5fa 83%,transparent);pointer-events:none}
+.cover{left:5.5%;top:7vw}.era{font-size:3.4vw;gap:2.4vw}.era i{width:7vw}h1{font-size:10.8vw;line-height:1.04;margin-top:4vw}
+.lead{font-size:1.13em}article{line-height:1.58}article h2{font-size:1.64em;margin-top:1.65em}h2>span{font-size:.56em}h3{font-size:1.2em}
+figure,.slim{max-width:100%}.plate{padding:1em .32em}.pair .plate{flex-direction:column;gap:1em}.pair svg,.pair .original{width:min(98%,390px)}
+.original{font-size:clamp(14px,4.4cqw,17.5px)}
+figcaption{max-width:89%;font-size:.82em}.end h2{font-size:1.33em}aside{padding:1em}blockquote{font-size:1.06em}.formula{font-size:1.06em}
+}
+@media print{header,.skip,.up{display:none}.hero{break-after:avoid}article{font-size:12pt}figure,blockquote,aside{break-inside:avoid}h2,h3{break-after:avoid}body{print-color-adjust:exact}footer{font-size:10pt}}
+
+.hero h1{font-size:4.64vw}
+.cover{top:9%}
+nav a.back{border-top:1px solid #c0d7d9;color:var(--sea)}
+figure.lesson{max-width:min(43em,94%);font:inherit}
+.lesson .board{background:#eaf5f8;padding:14px;display:flex;align-items:center;justify-content:center;gap:12px}
+.lesson .board.dark{background:#102d4c;color:white}
+.lesson img,.lesson svg{width:100%;height:auto;display:block;min-width:0}
+.lesson .board>*{min-width:0;flex:1}
+.lesson .board.single{max-width:min(32em,100%);margin:auto;padding:8px 12px}
+.lesson .dark.trails{padding:0;gap:0}
+.lesson svg{overflow:visible;font-family:var(--sans)}
+.lesson .range{display:flex;gap:.8em;justify-content:center;align-items:center;padding:.5em 1em .65em;background:#eaf5f8;color:var(--ink);font-size:.85em;font-weight:600;line-height:1.3;max-width:min(37.647em,100%);margin:auto}
+.range input{height:42px;accent-color:#007472;cursor:ew-resize;flex:1;min-width:64px;margin:0;width:100%}
+.range output{font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
+.lesson .map-scan img{max-width:100%;border:1px solid #c3b293}
+.map-scan{cursor:zoom-in;display:block}
+.catalog{width:min(32em,94%);margin:1.4em auto 1.8em;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left}
+.catalog th,.catalog td{padding:.55em .9em;border-bottom:1px solid #c3d8e0}
+.catalog thead{background:#eaf5f8}
+.catalog tbody th{font-weight:600}
+.catalog caption{text-align:left;color:#4b6476;font-size:.83em;padding-bottom:.65em}
+.catalog tr:last-child td,.catalog tr:last-child th{border-bottom-color:#89b7b7}
+.catalog a{font-weight:600}
+.catalog strong{font-weight:650}
+#plate-map{background:#f1e9d9}
+.prevlink{display:block;font-size:.93em;margin-top:1.5em}
+dialog{border:none;padding:0;width:min(96vw,1600px);max-width:96vw;max-height:95dvh;color:white;background:#0a243b;overscroll-behavior:contain}
+dialog::backdrop{background:#081e30da}
+dialog form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#0a243b;color:white;padding:.2em 1em}
+dialog button{font-size:26px;color:white}dialog button:hover{color:#ffcc63}
+dialog img{display:block;width:max(100%,1050px);height:auto}
+dialog .scroll{overflow:auto;max-height:calc(95dvh - 58px)}
+@media(max-width:680px){
+.hero h1{font-size:10.1vw}.hero .cover{top:7vw}.era{font-size:3.2vw}
+figure.lesson{max-width:100%}.lesson .board{flex-direction:column;gap:14px;padding:15px 2%}
+.lesson .board>*{width:100%;max-width:460px;flex:auto}
+.lesson .board.single{padding:8px 1%}
+.catalog{font-size:.92em;width:92%}.catalog th,.catalog td{padding:.55em .35em}
+.lesson .range{font-size:.83em;padding:.5em .8em;gap:.5em}
+#plate-map img{max-width:400px}
+}
+@media print{.range input,dialog{display:none}.lesson .board{break-inside:avoid}}
+@media(min-width:681px){
+ .hero[data-continuous="harbour"] .cover{top:5%}
+}
+@media(max-width:680px){
+ .hero[data-continuous]{
+  background-color:#c6e5fa;
+  background-image:linear-gradient(#c6e5fa18,#c6e5fa),var(--sky);
+  background-size:100% 53vw,400% auto;
+  background-position:left top;
+  background-repeat:no-repeat;
+ }
+ .hero[data-continuous]::before{
+  inset:calc(53vw - 1px) 0 auto;
+  height:15vw;
+  background:linear-gradient(#c6e5fa,rgba(198,229,250,0));
+ }
+}
+/* Chapter figures follow the typography and palette of the preceding chapters. */
+.hero h1{font-size:4.15vw}
+.cover{top:9%}
+@media(min-width:681px){
+ .hero[data-continuous="valley"] .cover{top:4%}
+ .hero[data-continuous="valley"] h1{font-size:3.95vw}
+}
+nav a.back+a.back{border:0}
+nav{max-height:calc(100dvh - var(--h) - 22px);overflow:auto}
+.spread,.worksheet,.adjust{background:#eaf5f8;color:var(--ink);line-height:1.3;font-size:clamp(16px,1.25vw,20px)}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em;padding:1em 4%;align-items:start;text-align:center}
+.spread.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em;padding-inline:2%}
+.cell{min-width:0}
+.cell>b{display:block;font-size:1.06em;margin-bottom:.6em;font-weight:650}
+.cell>strong{display:block;color:var(--sea);font-weight:650;margin-top:.4em;font-variant-numeric:tabular-nums}
+.cell>small{display:block;margin-top:.25em;font-size:.83em;color:#45657d}
+.lesson svg{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible}
+.lesson .instrument{align-items:center}
+.historical-photo{display:block;width:auto;max-width:100%;max-height:330px;margin:auto}
+.lesson .map-scan{position:relative;border-radius:0;cursor:zoom-in;height:auto;width:100%;padding:0;background:transparent}
+.map-scan span{position:absolute;right:.5em;bottom:.5em;background:#0a243be6;color:white;font-size:15px;padding:.4em .7em}
+.map-scan:hover span{background:#006a6d}
+.map-scan:focus-visible{outline:3px solid #007775;outline-offset:3px}
+.archive-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:1.4em;align-items:center;background:#eaf5f8;padding:1em 4%}
+.archive-pair img{display:block;width:100%;height:auto}
+.archive-pair .map-scan span{position:static;display:block;text-align:center;padding:.4em .7em}
+.archive-labels{font-size:.9em;border-left:2px solid #007775;padding-left:1em;color:var(--ink)}
+.archive-labels strong{color:var(--sea)}
+.archive-labels p{margin:.85em 0;line-height:1.5}
+.lesson.archival{max-width:min(28em,94%)}
+.original-rod{background:#eaf5f8;padding:.8em 4% 0}
+.original-rod .map-scan{display:block;width:min(90%,600px);margin:auto}
+.original-rod img{width:100%;height:auto;display:block}
+dialog#zoom img{width:max(100%,var(--width,800px))}
+.lesson .notebook{align-self:center}
+.notebook table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91em;text-align:right;background:#fff}
+.notebook th,.notebook td{padding:.48em .45em;border-bottom:1px solid #c9dfe4}
+.notebook th{font-weight:650;color:#385e74}
+.notebook th:first-child,.notebook td:first-child{text-align:left}
+.notebook tfoot{background:#d9eee9;font-weight:650;color:#006a6d}
+.result-line{display:flex;justify-content:space-between;gap:.5em;margin-top:.55em;padding:.25em .4em;text-align:left}
+.result-line b{white-space:nowrap}
+.error{color:#a34b15!important}
+.good{color:#006a6d;font-weight:650}
+.worksheet{padding:.9em 4%}
+.angle-comparison{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+.angle-comparison>div{min-width:0;display:flex;flex-direction:column;gap:.35em}
+.angle-comparison>div>b{font-size:1.3em}
+.angle-comparison>div>strong{font-size:.96em;color:#006a6d}
+.angle-comparison small{font-size:.8em;color:#47667b}
+.angle-result{display:flex;justify-content:space-between;align-items:baseline;gap:.4em;border-top:1px solid #ccdee3;padding:.3em 0;line-height:1.3;font-size:.84em}
+.angle-result b{font-size:1.08em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.angle-comparison .excess-label{color:#006a6d;font-weight:650;margin-right:.45em}
+.angle-comparison .error{font-weight:650}
+.sum-track{display:flex;width:100%;height:17px;background:#d5e8ed;border-left:2px solid #102e50}
+.sum-track .uncertainty{width:8.33%;background:#d37f4e;display:block}
+.sum-track .excess{width:83.33%;background:#007775;display:block}
+.key-line{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.3em;padding:.6em .65em;background:#eaf5f8;font-size:.87em;line-height:1.35}
+.key{display:flex;align-items:center;gap:.45em}
+.key i{display:inline-block;flex:none;width:1.15em;height:.65em}
+.key i.excess{background:#007775}
+.key i.uncertainty{background:#d37f4e}
+.key i.parallel-guide{height:0;border-top:1.5px dashed #007775}
+.adjust{display:flex;align-items:center;justify-content:center;gap:.8em;padding:.5em 5% .65em;font-weight:600;border-top:1px solid #cadfe3}
+.adjust input{height:40px;width:100%;min-width:45px;flex:1;accent-color:var(--sea);cursor:ew-resize;margin:0}
+.adjust output{min-width:3em;text-align:right;white-space:nowrap;color:#006a6d;font-variant-numeric:tabular-nums}
+.adjust input:focus-visible{outline:2px solid #007775;outline-offset:3px}
+.draggable-plot{cursor:ew-resize;touch-action:pan-y}
+.draggable-plot:hover svg circle[fill="#b2570b"]{stroke:#102e50;stroke-width:1.5}
+.network-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;border-top:1px solid #b5d3d9;padding:.6em 0 0}
+.network-results>div{display:flex;flex-direction:column;gap:.2em;text-align:center}
+.network-results span{font-size:.81em;color:#47667b}
+.network-results b{font-weight:650;font-variant-numeric:tabular-nums}
+.data-note{font-size:.81em;color:#45657d;margin:.75em 0 0;text-align:left}
+.task-line{font-size:.86em;color:#385e74}
+.math{width:min(var(--measure),89%);margin:1.6em auto 1.9em;background:#e8f4ef;color:#124647}
+.math summary{gap:1em;padding:1em 1.1em;font-size:1em;line-height:1.3;color:#005e5b;justify-content:space-between}
+.math summary::after{content:'＋';flex-shrink:0;font-size:1.17em}
+.math[open] summary::after{content:'−'}
+.math>div{padding:.1em 1.1em .7em;font-size:.97em}
+.math p{margin:0 auto .9em;max-width:100%;width:auto;overflow-wrap:anywhere}
+.equation{font-size:1.08em;font-weight:550;line-height:1.55;text-align:center;color:#124666;font-variant-numeric:tabular-nums}
+.step-choice{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;padding:.7em 0 0;border-top:1px solid #bdd8df}
+.step-choice button{width:auto;height:auto;min-height:40px;white-space:nowrap;padding:.45em .9em;font:600 .88em/1.3 var(--sans);color:#175169;background:#f8fcfc;border:1px solid #a9c9d1;border-radius:4px;cursor:pointer}
+.step-choice button:hover{background:#d4e9e8}
+.step-choice button[aria-pressed=true]{color:white;background:#006a6d;border-color:#006a6d}
+.step-choice button:focus-visible{outline:2px solid #b2570b;outline-offset:3px}
+.staff-views{padding:0;gap:.6em}
+.staff-views .cell>b{font-size:.95em;margin-bottom:.15em}
+.staff-views svg{max-height:160px}
+.comparison-control{display:flex;gap:.65em 1.1em;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.88em;margin:.8em 0 0}
+.comparison-control label{display:flex;align-items:center;gap:.5em;cursor:pointer}
+.comparison-control input{accent-color:#006a6d;width:18px;height:18px}
+.comparison-control b{color:#a34b15;margin-left:.3em}
+.route-numbers{padding:0;gap:.8em}
+.route-numbers .result-line{font-variant-numeric:tabular-nums}
+.route-numbers .cell{align-self:start}
+.ukraine-arc{padding:0 4% 1em;background:#eaf5f8;text-align:center}
+.ukraine-arc b{font-size:.9em}
+.ukraine-arc svg{width:min(100%,410px);margin:auto}
+.lesson .cell img{display:block;max-width:100%;height:auto;margin:auto}
+.worksheet .key-line{padding-bottom:0}
+.signal-pulse{animation:signal 3.3s linear infinite;transform-box:view-box}
+@keyframes signal{0%{transform:translateX(0);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translateX(289px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.signal-pulse{animation:none}}
+#fig1 .historical-photo{max-height:315px}
+#fig1,#fig2,#fig3,#fig5,#fig9,#fig10,#fig12,#fig14{max-width:min(37em,94%)}
+#fig4,#fig6,#fig7,#fig8,#fig11,#fig13,#fig12a{max-width:min(40em,94%)}
+@media(max-width:680px){
+ .hero h1{font-size:8.3vw}
+ .cover{top:6%}
+ #fig1,#fig2,#fig3,#fig4,#fig5,#fig6,#fig7,#fig8,#fig9,#fig10,#fig11,#fig12,#fig12a,#fig13,#fig14{max-width:100%}
+ .spread,.worksheet,.adjust{font-size:16px}
+ .spread{padding:1em 3%;gap:.8em}
+ .spread.two{grid-template-columns:1fr}
+ .spread.two .cell{width:min(100%,390px);justify-self:center}
+ .spread.three{grid-template-columns:1fr}
+ .spread.three .cell{width:min(100%,320px);justify-self:center}
+ .spread.three .cell svg{max-height:190px}
+ .notebook table{font-size:16px}
+ .network-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .angle-comparison{grid-template-columns:1fr;gap:1em}
+ .adjust{font-size:15px;padding:.35em 3%;gap:.55em}
+ .adjust>output{min-width:2.5em}
+ .worksheet svg text{font-weight:600}
+ #network svg text,#rods svg text,#geodesic-comparison svg text{font-size:22px}
+ .key-line{font-size:14px}
+ .archive-pair{grid-template-columns:1fr}
+ .archive-pair .map-scan{width:min(100%,270px);justify-self:center}
+ .archive-labels{font-size:.86em}
+ .original-rod .map-scan{width:100%}
+ .math summary,.math>div{padding-inline:.84em}
+ .equation{font-size:1em}
+ .step-choice button{font-size:14px;padding:.5em .65em}
+ .staff-views{grid-template-columns:1fr 1fr!important;gap:.5em}
+ .staff-views .cell>b{font-size:14px}
+ .staff-views .cell svg{max-height:110px}
+ .comparison-control{font-size:14px;justify-content:center}
+}
+@media print{.adjust input{display:none}.spread,.worksheet,.adjust,.math{print-color-adjust:exact;-webkit-print-color-adjust:exact}.math{break-inside:avoid}}
+
+</style>
+<style>.with-art{max-width:min(var(--measure),89%);margin:0 auto 1.1em;display:flow-root}
+.with-art>p,.with-art>aside{margin:0;max-width:none}
+.with-art.in-note{margin:1.45em auto;max-width:min(var(--measure),89%)}
+.faces{float:right;display:flex;align-items:start;gap:.85em;margin:.15em 0 .38em 1.5em}
+.likeness{width:6.35em;text-align:center;line-height:1.16}
+.duo .likeness{width:5.75em}
+.panorama .likeness{width:13em}
+.in-note .likeness{width:4.95em}
+.likeness button{display:block;width:100%;height:auto;min-height:0;border-radius:0;cursor:zoom-in;color:var(--ink);font:inherit;text-align:center}
+.likeness img{display:block;margin:0 auto .38em;max-width:100%;width:auto;height:6.9em;object-fit:contain;transition:box-shadow .15s}
+.in-note .likeness img{height:4.4em}
+.panorama .likeness img{height:auto}
+.likeness span,.likeness small{display:block;font:600 clamp(14px,.76em,20px)/1.15 var(--sans);text-wrap:balance}
+.likeness small{font-size:clamp(13px,.68em,17px);font-weight:400;color:#456379;margin-top:.15em}
+.likeness button:is(:hover,:focus-visible) img{box-shadow:0 0 0 2px var(--sea)}
+#portrait-view{width:fit-content;height:fit-content;max-width:94vw;max-height:94dvh;overflow:auto;padding:0;border:0;background:var(--page);color:var(--ink);margin:auto}
+#portrait-view form{display:flex;align-items:center;justify-content:space-between;gap:1em;background:#0a243b;color:white;padding:.25rem .6rem .25rem 1rem;font:600 19px/1.2 var(--sans)}
+#portrait-view form strong{color:white}
+#portrait-view button{font-size:28px;flex-shrink:0;color:white}
+#portrait-view button:hover{color:#ffcc63}
+#portrait-view img{display:block;margin:0 auto;width:auto;max-width:min(91vw,960px);max-height:65dvh;object-fit:contain}
+#portrait-view .portrait-credit{font:400 16px/1.43 var(--sans);padding:.8rem 1.1rem;width:min(94vw,24rem);min-width:100%;max-width:100%;overflow-wrap:anywhere}
+#portrait-view .portrait-credit a{color:#006a6e}
+#portrait-view::backdrop{background:#09213fbc}
+@media(max-width:760px){
+.faces{margin-left:.8em}
+.likeness{width:min(27vw,6em)}
+.with-art .likeness img{height:min(31vw,6.5em)}
+.in-note .likeness img{height:23vw}
+.with-art.duo .faces,.with-art.panorama .faces{float:none;justify-content:center;gap:1.55em;margin:.9em auto}
+.with-art.duo .likeness{width:33vw;max-width:7em}
+.panorama .likeness{width:min(88vw,20em)}
+.with-art.panorama img{height:auto}
+}
+@media print{.with-art{break-inside:avoid}}
+</style><style>.reading-period{display:flex;flex:1;align-items:center;justify-content:center;gap:15px;white-space:nowrap;color:var(--sea);font:650 clamp(17px,1.4vw,21px)/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.reading-period::before,.reading-period::after{content:"";width:36px;height:12px;background:linear-gradient(currentColor,currentColor) right center/2px 100% no-repeat,repeating-linear-gradient(to left,transparent 0 8px,currentColor 8px 9px) right center/100% 50% no-repeat;opacity:.52}
+.reading-period::after{transform:scaleX(-1)}
+:root{--dock:calc(44px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--dock)}
+body{padding-bottom:var(--dock)}
+.reading-track{position:fixed;bottom:0;left:0;right:0;height:var(--dock);background:var(--page);box-shadow:0 -1px #16345218}
+.reading-track::before,.reading-track .progress{position:absolute;left:0;top:20px;height:4px;width:100%}
+.reading-track::before{content:"";background:#c3d9d8}
+.progress{background:#007d7d}
+header nav{z-index:2;max-height:calc(100dvh - var(--h) - var(--dock) - 4px)}
+.milestone{position:absolute;top:0;left:var(--at);width:44px;height:44px;transform:translateX(-50%);cursor:pointer;display:none;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.milestone[style]{display:block}
+.event-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;box-sizing:border-box;padding:4px;border-radius:50%;border:1.5px solid #48738a;background:var(--page);box-shadow:0 0 0 2px var(--page);color:var(--ink);--detail:#b85a06;--light:#ec940e;pointer-events:none}
+.event-symbol .accent{stroke:var(--detail)}
+.event-symbol .light{fill:var(--light);stroke:none}
+.event-symbol .survey-points{fill:var(--light);stroke-width:1.35}
+.milestone.passed .event-symbol{background:#006864;border-color:#006864;color:white;--light:#ffd577;--detail:#ffcf65}
+.milestone.current .event-symbol,.milestone.inspect .event-symbol{background:#ffcb64;border-color:#9b5405;color:#0b2f4b;--light:#873f00;--detail:#873f00}
+.milestone:focus-visible{outline:none}
+.milestone:focus-visible .event-symbol{outline:2px solid var(--ink);outline-offset:3px}
+.event-tip{position:absolute;left:var(--tip);bottom:48px;width:min(265px,calc(100vw - 24px));font:550 16px/1.25 var(--sans);text-wrap:balance;padding:12px 16px 14px;box-shadow:0 6px 20px #0b365b2b;border-radius:6px;background:#103454;color:white;display:none;pointer-events:none}
+.event-tip b{display:block;color:#ffcd68;font-weight:650;margin-bottom:3px}
+.milestone.inspect{z-index:1}
+.milestone.inspect .event-tip{display:block}
+article [data-milestone]:target{background:transparent}
+article [data-milestone]:focus-visible{outline-offset:2px}
+@media print{body{padding-bottom:0}}
+@media(max-width:960px){
+.brand span:first-of-type{display:none}.brand .small{display:inline}
+.reading-period{font-size:17px}
+.event-symbol{width:30px;height:30px;padding:3px}
+}
+@media(max-width:600px){
+.reading-period{gap:7px;font-size:16px}
+.reading-period::before,.reading-period::after{width:18px}
+}
+@media(max-width:510px){
+.reading-period::before,.reading-period::after{display:none}
+}
+@media(max-width:430px){
+.bar{padding:0 10px}.controls{gap:0}
+header summary{font-size:0;justify-content:center;width:42px}
+header summary svg{margin:0;width:22px}
+}
+@media(max-width:370px){
+.bar .brand .small{display:none}
+.bar .brand{padding:0 4px}
+}
+@media(forced-colors:active){
+.milestone .event-symbol{forced-color-adjust:none;border-color:CanvasText;background:Canvas;color:CanvasText;--light:currentColor;--detail:currentColor}
+.milestone.passed .event-symbol{background:CanvasText;color:Canvas;--light:currentColor;--detail:currentColor}
+.milestone:is(.current,.inspect) .event-symbol{background:Highlight;color:HighlightText;outline:2px solid CanvasText;--light:currentColor;--detail:currentColor}
+}
+</style><style>
+figure[data-figure-note] {
+ position:relative;
+ padding-top:29px;
+ overflow:visible;
+}
+.figure-note {
+ position:absolute;
+ top:0;
+ right:0;
+ z-index:6;
+ display:block;
+ font:400 16px/1.45 var(--sans);
+}
+.figure-note button {
+ width:34px;
+ height:29px;
+ min-height:29px;
+ display:grid;
+ place-items:center;
+ border-radius:5px 5px 0 0;
+ border:0;
+ background:#eaf5f8;
+ color:#365b6d;
+ padding:0;
+ cursor:pointer;
+}
+.figure-note button span {
+ border:1.5px solid currentColor;
+ border-radius:50%;
+ width:19px;
+ height:19px;
+ display:grid;
+ place-items:center;
+ font:650 14px/1 var(--sans);
+}
+.figure-note button:hover,.figure-note button[aria-expanded=true] {
+ color:#006a6d;
+ background:#dbeeea;
+}
+.figure-note button:focus-visible {
+ outline:2px solid #006a6d;
+ outline-offset:2px;
+}
+.figure-note-body {
+ position:absolute;
+ top:100%;
+ right:0;
+ width:min(22rem,calc(100vw - 22px));
+ padding:.75rem .95rem;
+ background:#fcfdf9;
+ color:#234354;
+ border:1px solid #bdcfd2;
+ border-radius:5px 0 5px 5px;
+ box-shadow:0 5px 20px #102e5026;
+ text-align:left;
+ font-weight:400;
+}
+.figure-note-body strong {
+ display:block;
+ color:#006a6d;
+ font-weight:650;
+ font-size:.86em;
+ margin-bottom:.25em;
+}
+.figure-note-body[hidden]{display:none}
+aside.method-note {
+ max-width:min(var(--measure),89%);
+ padding:.68em .95em;
+ margin:1.05em auto 1.3em;
+ border-left:3px solid #8cb8b5;
+ background:#edf5f2;
+ font:.86em/1.5 var(--sans);
+ color:#365565;
+}
+aside.method-note strong {
+ color:#006a6d;
+ font-weight:650;
+ margin-right:.4em;
+}
+@media(max-width:680px){
+ .figure-note{right:7px}
+ .figure-note-body{width:min(22rem,calc(100vw - 28px));font-size:15px}
+}
+@media print{
+ figure[data-figure-note]{padding-top:0}
+ .figure-note{position:static;display:block}
+ .figure-note button{display:none}
+ .figure-note-body,.figure-note-body[hidden]{
+  position:static;
+  width:auto;
+  display:block;
+  border:0;
+  box-shadow:none;
+  padding:.2em 0;
+  font-size:10pt;
+ }
+}
+</style><!--
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body id="top">
+<a href="#story" class="skip">До тексту</a>
+<header>
+<div class="bar">
+<a class="brand" href="../index.html" aria-label="До змісту посібника">
+<svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="rotate(23 20 20)"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8.7" ry="16"/><path d="M20 1V39 M4 20H36M7 11Q20 17 33 11M7 29Q20 23 33 29"/></g><circle cx="30" cy="9" r="4.3" fill="#f8b937" stroke="#fcfdf9"/></svg>
+<span>Як людство навчилося вимірювати Землю</span><span class="small">Розділ 8</span></a>
+<div class="reading-period" role="group" aria-label="Історичний період"><span class="period-label">1830-ті рр.</span></div>
+<div class="controls">
+<details id="menu">
+<summary aria-label="Зміст розділу"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h11"/></svg>Зміст<span>&nbsp;розділу</span></summary>
+<nav aria-label="Зміст восьмого розділу">
+<a href="#top"><b>8</b>Чому різні карти однієї території не збігаються</a>
+<a href="#p8.1"><b>8.1</b>1830–1841 роки. Чому з’явилися різні еліпсоїди</a>
+<a href="#p8.2"><b>8.2</b>Вихідний пункт мережі та передавання висоти від берега</a>
+<a href="#p8.3"><b>8.3</b>Від 1859 року. Мала фігура як міра спотворення</a>
+<a href="#p8.4"><b>8.4</b>1873 рік. Геоїд і фізичний зміст висоти</a>
+<a href="#p8.5"><b>8.5</b>1881–1884 роки. Спільний початок відліку довготи</a>
+<a href="#p8.6"><b>8.6</b>Суміщення двох планів. Підсумок XIX століття</a>
+<a href="#notes"><b>§</b>Джерела та ілюстрації</a>
+<a class="back" href="../rozdil-7/index.html">← Розділ 7. Як підвищити точність вимірювання Землі</a>
+<a class="back" href="../rozdil-6/index.html">← Розділ 6. Як перенести поверхню Землі на площину</a>
+<a class="back" href="../rozdil-5/index.html">← Розділ 5. Від кулі до еліпсоїда</a>
+<a class="back" href="../rozdil-4/index.html">← Розділ 4. Тріангуляція та прямокутні координати</a>
+<a class="back" href="../rozdil-3/index.html">← Розділ 3. Мореплавство і карта Меркатора</a>
+<a class="back" href="../rozdil-2/index.html">← Розділ 2. Два числа для точки на земній кулі</a>
+<a class="back" href="../rozdil-1/index.html">← Розділ 1. Перші плани й вимірювання Землі</a>
+<a class="back" href="../index.html#chapters">Усі розділи посібника</a></nav></details>
+<button type="button" id="size" aria-label="Збільшити текст" aria-pressed="false" title="Збільшити текст">Аа</button>
+</div>
+</div>
+<div class="reading-track"><div class="progress" aria-hidden="true"></div><a class="milestone" href="#v8.2" aria-label="1849 · Формула Стокса"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M12 5v10M4 21Q8 16 12 19T20 17" /><circle class="accent" cx="12" cy="16" r="2.2"/><path d="M3 13V8m-2 3 2 2 2-2m14 2V8m-2 3 2 2 2-2" stroke-width="1.3"/></svg><span class="event-tip" aria-hidden="true"><b>1849</b>Формула Стокса</span></a><a class="milestone" href="#v8.5" aria-label="1884 · Спільний нуль довгот у Гринвічі"><svg class="event-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse class="accent" cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M12 2v20M4.3 6.2Q12 10 19.7 6.2M4.3 17.8Q12 14 19.7 17.8" stroke-width="1.3"/></svg><span class="event-tip" aria-hidden="true"><b>1884</b>Спільний нуль довгот у Гринвічі</span></a></div>
+</header>
+
+<main>
+<div data-continuous="valley" class="hero"><img src="../assets/ea15aa95418394ea2b61.webp" width="2060" height="763" alt="Геодезисти дев'ятнадцятого століття порівнюють два плани долини з церквою та мостом.">
+<div class="cover"><div class="era">Розділ 8 <i></i> 1830–1895</div><h1>Чому різні карти<br>однієї території<br>не збігаються</h1></div></div>
+<article id="story" data-period="1830-ті рр.">
+<p class="lead">Інженер готує проєкт каналу через долину. Для західної її частини він має старий кадастровий план, для східної — результати нової зйомки. Обидва плани охоплюють село біля річки. Інженер приводить аркуші до одного масштабу й суміщає на них церковну вежу. Але позначки мосту опиняються в різних місцях.</p>
+<figure id="fig1" class="lesson" data-figure-note><div class="worksheet"><div id="valley-compare"></div><div class="key-line"><span class="key"><i class="excess"></i> Старий план</span><span class="key"><i class="uncertainty"></i> Нова зйомка</span></div></div><figcaption><b>Рис. 8.1</b> Дві зйомки того самого села. Церковна вежа збігається, положення мосту різниться.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.1" aria-expanded="false" aria-controls="figure-note-8-1"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-1" hidden><strong>Примітка</strong>Умовна місцевість. Розбіжність між планами збільшена для наочності.</div></div></figure>
+<p>Причина може критися у способі вимірювання, у проєкції карти або у вихідних координатах, від яких землеміри починали розрахунок. Для будівництва каналу потрібно також узгодити висоти. <span class="topic-transition">Спочатку з’ясуємо, чому навіть геометрична модель Землі в різних геодезичних мережах могла бути різною.</span></p>
+<section aria-labelledby="p8.1">
+<h2 id="p8.1"><span>8.1</span>1830–1841 роки. Чому з’явилися різні еліпсоїди</h2>
+<p>У першій половині XIX століття геодезисти мали результати вимірювань багатьох дуг меридіана. За ними визначали параметри <a href="../rozdil-5/index.html#p5.2">еліпсоїда обертання</a>. Однак досліджені дуги охоплювали лише окремі ділянки Землі. Місцеві відхилення виска від нормалі, похибки вимірювань і вибір самих дуг впливали на результат.</p>
+<div class="with-art" data-period="1830 р."><div class="faces"><div class="likeness" data-person="Everest"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Джордж Еверест"><img src="../assets/ded3fa7a7fb0276bbbaa.jpg" alt="Джордж Еверест"><span>Джордж Еверест</span></button><div hidden>Історичний портрет. Суспільне надбання. <a href="https://commons.wikimedia.org/wiki/File:GeorgeEverest.jpeg">Вікісховище ↗</a></div></div></div><p>У 1830 році Джордж Еверест запропонував параметри еліпсоїда, які використовували в геодезичних роботах на території Індії. Його модель стала однією з основ подальших регіональних систем координат.<sup><a id="r1" href="#s1">1</a></sup></p></div>
+<p data-period="1841 р.">У 1841 році Фрідріх Вільгельм Бессель обчислив параметри іншого еліпсоїда, поєднавши виміряні дуги з різних частин світу. Порівняймо екваторіальні півосі a та стиснення цих двох моделей.</p>
+<figure id="fig2" class="lesson" data-figure-note><div class="spread two"><div class="cell"><b>Еліпсоїд обертання</b><div id="ellipsoid"></div></div><div class="cell notebook"><table><thead><tr><th>Еліпсоїд</th><th>a, м</th><th>1/f</th></tr></thead><tbody><tr><td>Евереста</td><td>6 377 276</td><td>300,80</td></tr><tr><td>Бесселя</td><td>6 377 397</td><td>299,15</td></tr></tbody></table><p class="data-note">1/f — обернене стиснення. Що менше це число, то пласкіша модель.</p><div class="result-line">Різниця півосей a <b>121 м</b></div></div></div><figcaption><b>Рис. 8.2</b> Розміри двох еліпсоїдів, отриманих за різними наборами вимірювань.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.2" aria-expanded="false" aria-controls="figure-note-8-2"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-2" hidden><strong>Примітка</strong>Стиснення на схемі еліпсоїда значно перебільшене. Числа в таблиці відповідають історичним моделям.</div></div></figure>
+<p>Різниця екваторіальних півосей у 121 м здається незначною на тлі радіуса Землі. Але від параметрів еліпсоїда залежить і розрахована довжина градуса, і перерахунок кутових координат у відстані. Тому результати зйомки потрібно було пов’язувати з відомою моделлю.</p>
+<p><span class="topic-transition">Навіть вибравши однаковий еліпсоїд, дві бригади могли по-різному розмістити на ньому свої мережі. Як встановити, якому місцю на еліпсоїді відповідає конкретна церковна вежа і в якому напрямку від неї лежить міст?</span></p>
+</section>
+<section aria-labelledby="p8.2">
+<h2 id="p8.2"><span>8.2</span>Вихідний пункт мережі та передавання висоти від берега</h2>
+<h3>Прив’язуємо мережу до Землі</h3>
+<p>Після <a href="../rozdil-7/index.html#p7.1">урівнювання</a> тріангуляційної мережі землеміри мають узгоджені кути та сторони трикутників. Однак за самими цими вимірами можна побудувати безліч однаково правильних мереж у різних місцях Землі.</p>
+<p>Землеміри закріплювали вихідний пункт знаком. За спостереженнями далеких зір відносно місцевої вертикалі вони визначали його <a href="../rozdil-2/index.html#p2.1">астрономічну широту</a>, а за <a href="../rozdil-2/index.html#p2.2">різницею місцевих часів</a> — довготу. Від напрямку на астрономічну північ визначали азимут на сусідній пункт. Зорі давали орієнтири, спільні для віддалених обсерваторій і геодезичних мереж.</p>
+<p>Як ми бачили в <a href="../rozdil-5/index.html#p5.3">розділі 5</a>, напрямок виска може відрізнятися від нормалі до еліпсоїда. Вихідні геодезичні координати й азимут часто приймали за астрономічними величинами, припускаючи збіг вертикалі та нормалі у вихідному пункті або вводячи поправки, якщо їх вдавалося визначити. Так задавали положення й орієнтацію мережі відносно обраного еліпсоїда.</p>
+<figure id="fig3" class="lesson" data-figure-note><div class="worksheet"><div id="anchor-network"></div><div class="step-choice" id="anchor-steps"><button type="button" data-stage="0" aria-pressed="true">Мережа</button><button type="button" data-stage="1" aria-pressed="false">Координати P</button><button type="button" data-stage="2" aria-pressed="false">Азимут P–Q</button></div></div><figcaption><b>Рис. 8.3</b> Координати вихідного пункту й початковий азимут задають положення тієї самої мережі на еліпсоїді.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.3" aria-expanded="false" aria-controls="figure-note-8-3"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-3" hidden><strong>Примітка</strong>Локальна геометрична схема прив’язки. Взаємне положення пунктів мережі не змінюється. У реальній мережі координати обчислюють на еліпсоїді.</div></div></figure>
+<p>Від вихідного пункту за відомими сторонами й кутами <a href="../rozdil-7/index.html#p7.4">обчислювали координати решти пунктів</a>. Початок прямокутної сітки плану при цьому міг лежати зовсім в іншому місці.</p>
+<p>Вибраний еліпсоїд разом із прийнятим способом його прив’язки до Землі становить основу того, що надалі називатимемо <strong>геодезичним датумом</strong>. До цього поняття повернемося, коли зіставлятимемо координати різних мереж.<sup><a id="r2" href="#s2">2</a></sup> <span class="topic-transition">Оскільки напрямок виска залежить від тяжіння, виникає можливість досліджувати форму фізичної рівневої поверхні за вимірами самого тяжіння.</span></p>
+<h3>Від вимірювання тяжіння до форми Землі</h3>
+<div class="with-art" id="v8.2" data-milestone="8.2" tabindex="-1" data-period="1849 р."><div class="faces"><div class="likeness" data-person="Stokes"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Джордж Габріель Стокс"><img src="../assets/e4afba3d0dc797121f81.jpg" alt="Джордж Габріель Стокс"><span>Джордж Габріель Стокс</span></button><div hidden>Репродукція з Memoir and Scientific Correspondence. Суспільне надбання. <a href="https://commons.wikimedia.org/wiki/File:George_Gabriel_Stokes.jpg">Вікісховище ↗</a></div></div></div><p>У 1849 році Джордж Габріель Стокс показав, як за відмінностями між спостереженим і розрахованим тяжінням можна обчислювати висоту рівневої поверхні відносно еліпсоїда. У <a href="../rozdil-4/index.html#p4.6">розділі 4</a> ми вже бачили, як прискорення тяжіння визначали за ходом маятників. Для такого розрахунку Стокса були потрібні виміри, розподілені по великій території Землі, і відповідні поправки.<sup><a id="r3" href="#s3">3</a></sup></p></div>
+<figure id="fig4" class="lesson" data-figure-note><div class="worksheet"><div id="gravity-profile"></div></div><figcaption><b>Рис. 8.4</b> Спостереження тяжіння в багатьох пунктах допомагають визначити положення рівневої поверхні відносно еліпсоїда.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.4" aria-expanded="false" aria-controls="figure-note-8-4"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-4" hidden><strong>Примітка</strong>Профілі й відхилення умовні та збільшені для наочності. Обчислення методом Стокса охоплюють розподіл аномалій тяжіння на поверхні Землі.</div></div></figure>
+<p>Паралельно з такими дослідженнями продовжували вимірювати великі дуги для уточнення розмірів еліпсоїда.</p>
+<h3>Завершення дуги Струве</h3>
+<div class="with-art" data-period="1855 р."><div class="faces"><div class="likeness" data-person="Tenner"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Карл Теннер"><img src="../assets/c33498bdec5c41308a01.jpg" alt="Карл Теннер"><span>Карл Теннер</span></button><div hidden>Історичний портрет, репродукція публікації C. Tenner. <a href="https://viik.planet.ee/C_TENNER.pdf#page=2">Джерело ↗</a></div></div></div><p>До 1855 року мережі Фрідріха Георга Вільгельма Струве, Карла Теннера та скандинавських геодезистів утворили ланцюг від північної Норвегії до Чорного моря. Він охопив близько 2 820 км, 258 основних трикутників і десять безпосередньо виміряних базисів. Частина дуги проходить територією сучасної України.<sup><a id="r4" href="#s4">4</a></sup></p></div>
+<figure id="fig5" class="lesson" data-figure-note><div class="spread two"><div class="cell"><b>Повна дуга</b><button class="map-scan" aria-haspopup="dialog"><img src="../assets/2e5dd35a15d02e3c1a9a.jpg" alt="Оглядова карта повної дуги Струве від Північного Льодовитого океану до Чорного моря."><span>Збільшити ↗</span></button></div><div class="cell"><b>Виміряні базиси за широтою</b><div id="arc-bases"></div></div></div><div class="ukraine-arc"><b>Збережені пункти ЮНЕСКО в Україні</b><div id="arc-ukraine"></div></div><figcaption><b>Рис. 8.5</b> Дуга Струве на оглядовій карті IGN, десять виміряних базисів та чотири пункти на території України.<sup><a id="r5" href="#s5">5</a></sup></figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.5" aria-expanded="false" aria-controls="figure-note-8-5"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-5" hidden><strong>Примітка</strong>Широти округлено до хвилин; схема праворуч показує географічну широту базисів, без реконструкції форми трикутників.</div></div></figure>
+<p>Чотири пункти на території України входять до списку світової спадщини ЮНЕСКО — Катеринівка, Фельштин, Баранівка та Стара Некрасівка. Три перші розташовані на Хмельниччині, останній — біля Дунаю на Одещині.</p>
+<p>За довжинами ділянок дуги та різницями астрономічних широт їхніх кінців можна було оцінювати довжину одного градуса меридіана на різних широтах. Що ближче до полюса, то довший градус на сплюсненому еліпсоїді. Наприклад, за сучасним розрахунком на еліпсоїді Бесселя на широті 45° один градус меридіана має довжину близько 111,1 км, на широті 70° — 111,5 км. Виміряні в різних частинах дуги базиси забезпечували <a href="../rozdil-7/index.html#p7.2">перевірку масштабу</a> цієї протяжної мережі.</p>
+<p><span class="topic-transition">Для прокладання каналу в нашій долині недостатньо знати горизонтальне положення об’єктів. Треба ще визначити, де вода зможе текти самопливом, тобто порівняти висоти віддалених точок відносно спільного рівня.</span></p>
+<h3>Передаємо рівень у глиб материка</h3>
+<p>На березі моря спостерігали за коливаннями води протягом тривалого часу. За цими спостереженнями встановлювали місцевий нуль висот і визначали висоту закріпленого на березі знака — <strong>репера</strong>. Від нього можна було послідовно передати висоти далеко вглиб суші.</p>
+<p data-period="1856 р.">У 1856 році, наприклад, Берегова служба США виконувала роботи з точного нівелювання вздовж річки Гудзон.<sup><a id="r6" href="#s6">6</a></sup> Для цього використовували нівелір з оптичною трубою, яка задає горизонтальний напрямок візування, та дві вертикальні рейки з поділками.</p>
+<p>Поставимо задню рейку на репер із відомою висотою 12,000 м, передню — на наступний пункт. Нівелір розміщують між ними. Коли трубу наводять на кожну рейку, горизонтальна нитка в полі зору показує відстань від основи рейки до лінії візування.</p>
+<figure id="fig6" class="lesson" data-figure-note><div class="archive-pair level-archive"><button class="map-scan" aria-haspopup="dialog"><img src="../assets/652428f36e1fcf830d6b.jpg" alt="Історична гравюра нівеліра з оптичною трубою та циліндричним рівнем під нею."><span>Збільшити ↗</span></button><div class="archive-labels"><strong>Нівелір XIX ст.</strong><p>Під трубою встановлено циліндричний рівень. Гвинтами приладу встановлювали горизонтальне положення лінії візування.</p></div></div><div class="worksheet"><div id="level-profile"></div><div class="spread two staff-views"><div class="cell"><b>Відлік на задній рейці</b><div id="staff-back"></div><strong id="back-reading">1,420 м</strong></div><div class="cell"><b>Відлік на передній рейці</b><div id="staff-front"></div><strong id="front-reading">0,970 м</strong></div></div><div class="result-line good"><span>Перевищення B над A</span><b>+0,450 м</b></div></div><label class="adjust">Висота лінії візування <input id="level-height" type="range" min="1.15" max="1.85" step=".01" value="1.42"><output for="level-height">1,42 м</output></label><figcaption><b>Рис. 8.6</b> Нівелір з підручника Ч. Девіса 1870 року та схема геометричного нівелювання. Різниця двох відліків дорівнює перевищенню між основами рейок.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.6" aria-expanded="false" aria-controls="figure-note-8-6"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-6" hidden><strong>Примітка</strong>Навчальна схема в локальному плоскому наближенні. Рейки показано збільшеними. Прийнято горизонтальну лінію візування.</div></div></figure>
+<p>На задній рейці отримали 1,420 м, на передній — 0,970 м. На передній рейці відлік менший, оскільки її основа розташована вище. Перевищення становить 1,420 − 0,970 = +0,450 м. Отже, висота нового пункту дорівнює 12,000 + 0,450 = <strong>12,450 м</strong>.</p>
+<p>Далі нівелір переносять уперед, а рейку з пункту A встановлюють у пункті C. Тепер вихідним є пункт B. Так утворюється <strong>нівелірний хід</strong>, у якому висоти передають від пункту до пункту.</p>
+<figure id="fig7" class="lesson" data-figure-note><div class="worksheet"><div id="level-route"></div></div><figcaption><b>Рис. 8.7</b> Дві установки нівеліра передають висоту від A через B до C. Загальна зміна висоти дорівнює сумі перевищень.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.7" aria-expanded="false" aria-controls="figure-note-8-7"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-7" hidden><strong>Примітка</strong>Числові значення умовні. Поправки нівелювання через кривину та заломлення не враховано.</div></div></figure>
+<p>Інженер отримав висоти окремих точок. Для обчислення довжин каналу та площ землі, яку він займе, йому знову потрібна карта. <span class="topic-transition">Як визначити, у якому напрямку карта найбільше розтягує місцевість?</span></p>
+</section>
+<section aria-labelledby="p8.3">
+<h2 id="p8.3"><span>8.3</span>Від 1859 року. Мала фігура як міра спотворення</h2>
+<p data-period="1859 р.">Раніше ми порівнювали, <a href="../rozdil-6/index.html#p6.1">як проєкції змінюють розміри малих ділянок</a>. Квадрат давав змогу оцінювати масштаби вздовж двох конкретних напрямків. У загальному випадку найбільші спотворення можуть виникати в інших напрямках.</p>
+<p>У 1859 році французький математик Ніколя-Огюст Тіссо запропонував спосіб порівнювати спотворення в околицях будь-якої точки. Він розглядав дуже мале коло на поверхні Землі. На карті таке коло в гранично малому масштабі перетворюється на еліпс — <strong>індикатрису Тіссо</strong>.<sup><a id="r7" href="#s7">7</a></sup></p>
+<p>Довга й коротка півосі еліпса показують напрямки найбільшого й найменшого розтягу. Їхні відношення до початкового радіуса дають два місцеві коефіцієнти масштабу. Добуток цих коефіцієнтів показує, у скільки разів змінилася площа.</p>
+<figure id="fig8" class="lesson" data-figure-note><div class="spread two tissot"><div class="cell"><b>Меркатор. Рівнокутна</b><div id="tissot-merc"></div><strong id="merc-scale"></strong><small id="merc-area"></small></div><div class="cell"><b>Ламберт. Рівновелика циліндрична</b><div id="tissot-equal"></div><strong id="equal-scale"></strong><small id="equal-area"></small></div></div><label class="adjust">Широта ділянки <input id="tissot-lat" type="range" min="0" max="65" step="1" value="55"><output for="tissot-lat">55°</output></label><figcaption><b>Рис. 8.8</b> Індикатриси Тіссо у двох проєкціях. Коло на Землі має однаковий розмір на всіх широтах.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.8" aria-expanded="false" aria-controls="figure-note-8-8"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-8" hidden><strong>Примітка</strong>Сферична модель. Круглі фігури збільшено. Для циліндричної рівновеликої проєкції Ламберта прийнято одиничний масштаб на екваторі.</div></div></figure>
+<p>У Меркатора масштаб у будь-якому напрямку в точці однаковий, тому коло залишається колом, але збільшується до півночі. У рівновеликій циліндричній проєкції Ламберта розтяг уздовж паралелі компенсується стисненням уздовж меридіана. За формою індикатриси можна оцінювати геометричні спотворення, спричинені проєкцією.</p>
+<h3>Кадастрові карти Карпат</h3>
+<p data-period="1860-ті рр.">У володіннях Австрійської імперії кадастрову зйомку проводили в кількох регіональних системах. У Галичині початок координат пов’язували з Високим Замком у Львові, у частині австрійських земель — із собором Святого Стефана у Відні, в Угорщині — з обсерваторією на горі Геллерт у Буді. У XIX столітті для кадастру застосовували, зокрема, проєкцію Кассіні–Зольднера.<sup><a id="r8" href="#s8">8</a></sup></p>
+<figure id="fig9" class="lesson"><div class="archive-pair"><button class="map-scan" aria-haspopup="dialog"><img src="../assets/4a924cc8f93078b3ba55.jpg" alt="Архівний кадастровий план Берегова з написом Beregszász, номерами ділянок і забудови."><span>Збільшити ↗</span></button><div class="archive-labels"><strong>Берегове (Beregszász)</strong><p>Рамка та напис аркуша, пронумеровані ділянки й контури споруд допомагають зіставляти план із місцевістю та іншими кадастровими матеріалами.</p><p>Архівний план із Закарпаття.</p></div></div><figcaption><b>Рис. 8.9</b> Фрагмент кадастрового плану Берегова. Репродуковано з публікації В. Гарасті в журналі Catastrum, 2015.<sup><a id="r9" href="#s9">9</a></sup></figcaption></figure>
+<p>Для суміщення таких аркушів потрібно знати і правила проєкції, і геодезичну основу, і початок відліку координат. До цього аркуша повернемося, коли розглядатимемо старі кадастрові карти на сучасній картографічній основі.</p>
+<div class="with-art" data-period="1866 р."><div class="faces"><div class="likeness" data-person="Clarke"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Александр Росс Кларк"><img src="../assets/db9b365a1f70b408413b.jpg" alt="Александр Росс Кларк"><span>Александр Росс Кларк</span></button><div hidden>Історичний портрет. <a href="https://commons.wikimedia.org/wiki/File:Alexander_Ross_Clarke.jpg">Вікісховище ↗</a></div></div></div><p>У 1866 році Александр Росс Кларк опублікував нові параметри еліпсоїда за розширеним набором геодезичних вимірювань. У моделі, відомій як Clarke 1866, екваторіальна піввісь становить близько 6 378 206 м, обернене стиснення — 294,98.<sup><a id="r1b" href="#s1">1</a></sup></p></div>
+<p>Одночасно покращувалася точність визначення довготи. Замість перевезення годинників між віддаленими пунктами стало можливо передавати часовий сигнал дротом. У 1866 році такий спосіб застосували для визначення різниці довгот через Атлантику.<sup><a id="r10" href="#s10">10</a></sup></p>
+<figure id="fig10" class="lesson" data-figure-note><div class="worksheet"><div id="telegraph"></div></div><figcaption><b>Рис. 8.10</b> Порівняння двох місцевих сонячних часів в одну мить. Різниця 4 год 44 хв відповідає 71° довготи.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.10" aria-expanded="false" aria-controls="figure-note-8-10"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-10" hidden><strong>Примітка</strong>Часи в Гринвічі та Кембриджі (Массачусетс) умовні й округлені до хвилин за різницею довгот.</div></div></figure>
+<p>Спостереження Сонця й зір давали місцевий час у кожній обсерваторії. Телеграф передавав сигнал, за яким можна було порівняти відліки двох годинників, навіть якщо їх розділяв океан. Затримку сигналу уточнювали, зокрема, обміном сигналами у двох напрямках.</p>
+<p><span class="topic-transition">Повернімося до висот. Якщо дві бригади передадуть висоту того самого репера від одного берега різними маршрутами через долину й гори, суми їхніх виміряних перевищень можуть відрізнятися навіть за точних вимірів. Причина пов’язана з тяжінням.</span></p>
+</section>
+<section aria-labelledby="p8.4">
+<h2 id="p8.4"><span>8.4</span>1873 рік. Геоїд і фізичний зміст висоти</h2>
+<div class="with-art" data-period="1873 р."><div class="faces"><div class="likeness" data-person="Listing"><button type="button" aria-haspopup="dialog" aria-label="Збільшити. Йоганн Бенедикт Лістинг. Близько 1860 р."><img src="../assets/2c9fce6c27663c0f6c16.jpg" alt="Йоганн Бенедикт Лістинг. Близько 1860 р."><span>Йоганн Бенедикт Лістинг</span><small>Близько 1860 р.</small></button><div hidden>Історичний портрет. Суспільне надбання. <a href="https://commons.wikimedia.org/wiki/File:J-B-Listing.jpg">Вікісховище ↗</a></div></div></div><p>У 1873 році Йоганн Бенедикт Лістинг увів термін <strong>геоїд</strong> для фізичної рівневої поверхні Землі, пов’язаної із середнім рівнем спокійного океану та уявно продовженої під материками. Як ми вже бачили в <a href="../rozdil-7/index.html#p7.5">розділі 7</a>, напрямок місцевої вертикалі всюди перпендикулярний до такої поверхні.<sup><a id="r3b" href="#s3">3</a></sup></p></div>
+<h3>Висота й тяжіння вздовж нівелірного ходу</h3>
+<p>Уявімо дві бригади, які йдуть від репера A до репера B. Одна рухається низькою долиною, друга піднімається на гору й потім спускається. В обох випадках нівелір задає місцевий горизонт, а кожен відлік дає перевищення між сусідніми пунктами.</p>
+<p>Рівневі поверхні з однаковою різницею потенціалів розташовані ближче одна до одної там, де тяжіння сильніше. Тому підйом на один метр у різних місцях може відповідати різній зміні потенціалу. У гірському маршруті сума перевищень у метрах може розходитися із сумою вздовж долини.</p>
+<figure id="fig11" class="lesson" data-figure-note><div class="worksheet"><div id="gravity-routes"></div><div class="spread two route-numbers"><div class="cell notebook"><b>Долиною</b><div class="result-line"><span>+100,00 м × 9,81</span><b>981</b></div></div><div class="cell notebook"><b>Через гору</b><div class="result-line"><span>+500,00 м × 9,80</span><b>4 900</b></div><div class="result-line"><span>−399,49 м × 9,81</span><b>−3 919</b></div><div class="result-line good"><span>Сума</span><b>981</b></div></div></div></div><figcaption><b>Рис. 8.11</b> Два нівелірні ходи між A і B. Суми перевищень відрізняються, але зміна потенціалу однакова.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.11" aria-expanded="false" aria-controls="figure-note-8-11"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-11" hidden><strong>Примітка</strong>Рівневі поверхні умовні й перебільшені. Числа — навчальний приклад для порівняння впливу тяжіння, а не виміри реальної ділянки.</div></div></figure>
+<p>Для врахування тяжіння кожне мале перевищення множать на середнє прискорення тяжіння на відповідному кроці. Наприклад, для знайденого нами перевищення +0,450 м при g = 9,81 м/с² отримуємо близько +4,41 м²/с². Під час спуску внесок буде від’ємним. Усі внески додають.</p>
+<p>За сучасним записом зміна потенціалу від геоїда до точки зі знаком, обраним так, щоб значення зростало вгору, називається <strong>геопотенціальним числом</strong> C. Якщо відомо C початкового репера, до нього додають суму внесків нівелірного ходу. Для двох ходів з однаковими початковим і кінцевим пунктами результати мають узгоджуватися.</p>
+<h3>Від фізичного рівня до метрів</h3>
+<p>Для будівництва каналу потрібна висота в метрах. Поділивши геопотенціальне число на середнє прискорення тяжіння вздовж прямовисної лінії від геоїда до точки, отримаємо <strong>ортометричну висоту</strong>. Частина цієї лінії може проходити в товщі земної кори, тому для розрахунку потрібна модель тяжіння всередині неї.<sup><a id="r11" href="#s11">11</a></sup></p>
+<details class="math" id="m8.4"><summary>Математичне поглиблення. Геопотенціальне число й висота</summary><div><p>За геодезичною домовленістю потенціал W зменшується з підняттям. Якщо W₀ — потенціал геоїда, то C = W₀ − W. Ортометрична висота:</p><p class="equation">H = C / ḡ</p><p>де ḡ — середнє прискорення тяжіння вздовж прямовисної лінії від геоїда до точки. Відношення м²/с² до м/с² дає метри.</p></div></details>
+<p>Для зіставлення висот різних мереж потрібно знати, від яких рівнів вони відлічені. <span class="topic-transition">Подібна проблема вже існувала й у горизонтальних координатах. Для довготи кожна країна могла обрати власний початковий меридіан.</span></p>
+</section>
+<section aria-labelledby="p8.5">
+<h2 id="p8.5"><span>8.5</span>1881–1884 роки. Спільний початок відліку довготи</h2>
+<p data-period="1881 р.">До кінця XIX століття були докладно розроблені методи побудови проєкцій. У 1881 році Тіссо виклав свою теорію картографічних спотворень у великій праці про картографування. Але навіть при відомій проєкції записи довготи на картах різних країн потребували перерахунку.</p>
+<p>Пригадаймо <a href="../rozdil-2/index.html#p2.4">початковий меридіан Птолемея</a>. Для визначення довготи потрібна угода, від якого меридіана відлічувати кут. Наприклад, порт Брест лежить приблизно за 4°29′ на захід від Гринвіча. Париж розташований за 2°20′ на схід від Гринвіча. На карті з Паризьким початковим меридіаном довгота Бреста становитиме приблизно 6°49′ зах. д.</p>
+<figure id="fig12" class="lesson" data-figure-note><div class="worksheet"><div id="longitude-zero"></div></div><figcaption><b>Рис. 8.12</b> Дві довготи одного порту за різних початкових меридіанів.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.12" aria-expanded="false" aria-controls="figure-note-8-12"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-12" hidden><strong>Примітка</strong>Довготи округлено до кутових хвилин; показано різницю відліків на локальній схемі.</div></div></figure>
+<p id="v8.5" data-milestone="8.5" tabindex="-1" data-period="1884 р.">У 1884 році Міжнародна меридіанна конференція у Вашингтоні рекомендувала прийняти за спільний початковий меридіан меридіан Гринвіцької обсерваторії. На той час майже дві третини суден світу вже користувалися картами з цим відліком, що полегшувало його поширення.<sup><a id="r12" href="#s12">12</a></sup></p>
+<p>Зі спільним початком довготи стало простіше обмінюватися каталогами координат. <span class="topic-transition">Але чи достатньо інженеру привести два плани долини до однакового нуля довгот і проєкції, щоб на них збіглися і церква, і міст?</span></p>
+</section>
+<section aria-labelledby="p8.6">
+<h2 id="p8.6"><span>8.6</span>Суміщення двох планів. Підсумок XIX століття</h2>
+<h3>Спільна проєкція</h3>
+<p>Інженер спочатку перевіряє, чи означають позначки на обох планах ті самі фізичні пункти. Наприклад, для церкви це центр вежі A, для мосту — кут опори B. Окремий геодезичний знак C потрібно залишити для перевірки.</p>
+<p>Припустімо, обидві зйомки мають спільну геодезичну основу, але плани побудовані в різних проєкціях. За географічними координатами A і B можна обчислити їхні прямокутні координати в одній проєкції. Тоді результати збігатимуться, якщо вихідні координати правильні.</p>
+<p>У каталозі другої зйомки переписувач міг помилитися в довготі B. На широті 49° похибка у дві кутові секунди довготи відповідає приблизно 41 м уздовж паралелі. Після перерахунку в спільну проєкцію така похибка залишиться.</p>
+<figure id="fig13" class="lesson" data-figure-note><div class="spread two"><div class="cell"><b>До перерахунку</b><div id="projection-before"></div></div><div class="cell"><b>Після перерахунку</b><div id="projection-after"></div></div></div><div class="key-line"><span class="key"><i class="excess"></i> Перший план</span><span class="key"><i class="uncertainty"></i> Другий план</span></div><figcaption><b>Рис. 8.13</b> Перехід до спільної проєкції узгоджує сітки. Помилка координат опори мосту зберігається.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.13" aria-expanded="false" aria-controls="figure-note-8-13"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-13" hidden><strong>Примітка</strong>Локальне плоске наближення. Показано зміну сіток і точкову помилку. Розбіжність збільшено для наочності.</div></div></figure>
+<h3>Суміщення за спільними пунктами</h3>
+<p>Якщо інженер має лише два плани невеликої ділянки, він може спробувати сумістити їх за спільними точками. Для цього план можна пересунути, повернути й рівномірно змінити його масштаб. Такий спосіб називають <strong>перетворенням подібності</strong>.</p>
+<p>З чотирьох параметрів перетворення два задають зміщення по осях, третій — кут повороту, четвертий — множник масштабу. Дві різні точки A й B дозволяють визначити всі чотири параметри, якщо плани не віддзеркалені. Спочатку сумістимо A, повернемо план до напряму AB, а потім узгодимо довжини AB.</p>
+<figure id="fig14" class="lesson" data-figure-note><div class="worksheet"><div id="similarity"></div><div class="step-choice" id="similarity-steps"><button type="button" data-stage="0" aria-pressed="true">Початково</button><button type="button" data-stage="1" aria-pressed="false">Зсув</button><button type="button" data-stage="2" aria-pressed="false">Поворот</button><button type="button" data-stage="3" aria-pressed="false">Масштаб</button></div><div class="comparison-control"><label><input type="checkbox" id="catalog-error" checked> Помилка довготи B у каталозі</label><span>Розбіжність у C <b id="residual">—</b></span></div></div><figcaption><b>Рис. 8.14</b> Суміщення двох планів за A та B. Пункт C дає незалежну перевірку результату.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.14" aria-expanded="false" aria-controls="figure-note-8-14"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-14" hidden><strong>Примітка</strong>Плоска модель. Два різні спільні пункти задають перетворення без віддзеркалення; зміщення опори B дорівнює 41 м. Вектор залишку відображено в масштабі локальної схеми.</div></div></figure>
+<p>У нашому прикладі після суміщення A і B точка C зміщена. <strong>Залишковий вектор</strong> спрямований від обчисленого положення точки до відомого. Він показує розбіжність, яка залишилася після перетворення. За однією такою розбіжністю ще не можна встановити, у якому пункті помилилися.</p>
+<p>Інженер звіряє каталог другої зйомки з первинним журналом і знаходить правильний запис довготи B. Після виправлення повторює перетворення. Якщо за результатом перевірки в C довелося змінити прийняту модель, для остаточного контролю потрібні додаткові незалежні пункти. До аналізу залишкових векторів ще повернемося.</p>
+<h3>Від напрямків у полі до фотографій</h3>
+<p data-period="Кінець XIX ст.">Наприкінці XIX століття для картографування гірських районів Канади почали використовувати фотографії з відомих точок зйомки. На знімках з двох гірських вершин можна було впізнати ті самі віддалені вершини й визначити напрями на них за положенням деталі на фотопластинці та орієнтацією камери. Далі положення деталі визначали перетином цих напрямків за принципом <a href="../rozdil-4/index.html#p4.1">тріангуляції</a>.<sup><a id="r13" href="#s13">13</a></sup></p>
+<figure id="fig15" class="lesson" data-figure-note><div class="spread two instrument"><div class="cell"><b>Фототопографічна камера</b><button class="map-scan" aria-haspopup="dialog"><img class="historical-photo" src="../assets/511406cc69aa64872296.jpg" alt="Історична гравюра фототопографічної камери з видання Едуарда Девіля 1895 року."><span>Збільшити ↗</span></button></div><div class="cell"><b>Та сама вершина з двох станцій</b><div id="photo-triangulation"></div></div></div><figcaption><b>Рис. 8.15</b> Камера з видання Едуарда Девіля 1895 року і схема визначення положення вершини за парою знімків.</figcaption><div class="figure-note"><button type="button" aria-label="Примітка до рис. 8.15" aria-expanded="false" aria-controls="figure-note-8-15"><span aria-hidden="true">і</span></button><div class="figure-note-body" id="figure-note-8-15" hidden><strong>Примітка</strong>Праворуч спрощена схема напрямків на одну вершину. Для просторового визначення положення використовують також вертикальні кути й параметри камери.</div></div></figure>
+<p>Так частину спостережень стало можливо переносити з польового журналу на фотографію. Для побудови карти й надалі були потрібні відомі положення та орієнтація станцій. У наступному столітті цей підхід застосують до фотографій, зроблених з літака.</p>
+</section>
+<div class="end"><div class="next-chapter"><p>Місцеві плани можна узгоджувати попарно. Але для суцільного картографування держави потрібні спільна геодезична основа й узгоджені правила побудови прямокутних координат на великих територіях. Як поділити Землю на смуги, щоб зберігати прийнятний масштаб і не переплутувати координати сусідніх ділянок?</p><p class="next">У розділі 9</p><h2>Координатні зони, СК-42 та UTM</h2></div><a class="prevlink" href="../rozdil-7/index.html">← Розділ 7. Як підвищити точність вимірювання Землі</a></div>
+</article></main>
+<footer id="notes"><div><h2>Джерела та ілюстрації</h2><ol><li id="s1">Параметри історичних еліпсоїдів: <a href="https://www.ngs.noaa.gov/PUBS_LIB/basgeo.pdf#page=15">NOAA National Geodetic Survey, Basic Geodesy</a>. Значення округлено. <a href="#r1">До тексту</a></li>
+<li id="s2">Про прив’язку геодезичної мережі й датум: <a href="https://www.ngs.noaa.gov/PUBS_LIB/Geodesy4Layman/TR80003C.HTM">NOAA, Geodesy for the Layman</a>. <a href="#r2">До тексту</a></li>
+<li id="s3">Історія визначення форми рівневої поверхні за вимірюванням тяжіння, Стокс і Лістинг: <a href="https://geodesy.noaa.gov/GEOID/geoid_def.html">NOAA, What is the geoid?</a>. <a href="#r3">До тексту</a></li>
+<li id="s4"><a href="https://whc.unesco.org/en/list/1187">UNESCO. Struve Geodetic Arc</a>, історія, протяжність, кількість трикутників і <a href="https://whc.unesco.org/en/list/1187/maps/">перелік пунктів</a>. <a href="#r4">До тексту</a></li>
+<li id="s5">Широти базисів за <a href="https://land.gov.ua/wp-content/uploads/2020/02/Struve_Nom_FORM_2005.pdf#page=137">номінаційною документацією ЮНЕСКО</a>. Оглядова карта з видання IGN <a href="https://www.ign.es/resources/acercaDe/libDigPub/La_Medida_de_la_Tierra.pdf#page=200">La Medida de la Tierra entre 1816 y 1855</a> (2015), фрагмент. <a href="#r5">До тексту</a></li>
+<li id="s6">Нівелювання вздовж Гудзону: <a href="https://www.ngs.noaa.gov/web/about_ngs/history/NGSvertical.shtml">NOAA, History of the National Geodetic Survey vertical control surveys</a>. Гравюра нівеліра: Charles Davies, <a href="https://archive.org/details/elementsofsurvey02davi/page/n450/mode/2up">Elements of Surveying and Levelling</a>, 1870, табл. 4, рис. 2, суспільне надбання. <a href="#r6">До тексту</a></li>
+<li id="s7">Індикатриса Тіссо та спотворення картографічних проєкцій: <a href="https://pubs.usgs.gov/pp/1395/report.pdf">John P. Snyder, Map Projections — A Working Manual</a>, USGS Professional Paper 1395, 1987. <a href="#r7">До тексту</a></li>
+<li id="s8">Історичні системи координат кадастрових карт: <a href="https://zgt.com.ua/wp-content/uploads/2019/10/6.pdf">публікація про геодезичну основу кадастрового картографування Австрійської імперії</a>. <a href="#r8">До тексту</a></li>
+<li id="s9">В. Гарасті, <a href="https://www.catastrum.hu/docs/2_2015_2_Catastrum_50_60.pdf#page=10">Kárpátalja kataszteri térképeinek digitalizálása és közzététele</a>, Catastrum, 2015/2, с. 59. Фрагмент репродукції архівного плану; дата саме цього аркуша в підписі не наведена. <a href="#r9">До тексту</a></li>
+<li id="s10">Історія трансатлантичного визначення довготи 1866 року: <a href="https://www.ngs.noaa.gov/commemorative/mark-calais-observatory.shtml">NOAA, Calais Observatory</a>. <a href="#r10">До тексту</a></li>
+<li id="s11">Фізичні висоти та геопотенціальні числа: <a href="https://geodesy.science/icct/structure/current/jsg-t-47/">International Association of Geodesy, JSG T.47</a>. <a href="#r11">До тексту</a></li>
+<li id="s12"><a href="https://www.rmg.co.uk/stories/time/what-prime-meridian-why-it-greenwich">Royal Museums Greenwich, What is the prime meridian?</a> та <a href="https://www.rmg.co.uk/collections/library/rmgl-25961">матеріали Міжнародної меридіанної конференції</a>. <a href="#r12">До тексту</a></li>
+<li id="s13">Е. Девіль, <a href="https://archive.org/details/photographicsurv00devi/page/n164/mode/2up">Photographic surveying</a>, 1895, ілюстрація камери. <a href="https://library.mcmaster.ca/rocky-mountain-photo-topographic-survey-maps-1887">McMaster University, Rocky Mountain Photo-topographic Survey Maps 1887</a>. <a href="#r13">До тексту</a></li></ol><p>Вступна історія й навчальні числові приклади умовні. Панораму створено за допомогою ШІ. Геометричні схеми та інтерактивні ілюстрації виконано для посібника.</p><a class="up" href="#top">↑ На початок розділу</a></div></footer>
+<dialog id="zoom" aria-labelledby="scan-title"><form method="dialog"><span id="scan-title"></span><button aria-label="Закрити">×</button></form><div class="scroll"><img alt=""></div></dialog>
+
+<script>
+{
+const get=id=>document.getElementById(id)
+const ink='#102e50',sea='#007775',blue='#176da4',gold='#b2570b',pale='#d0e8ed',grid='#86b6c1',warm='#fff1ce',muted='#47667b'
+const rad=Math.PI/180
+const {sin,cos,sqrt,atan2,hypot,abs}=Math
+const fmt=(n,d=1)=>Number(n.toFixed(d)).toLocaleString('uk-UA',{maximumFractionDigits:d})
+const signed=(n,d=1)=>n>0?'+'+fmt(n,d):n<0?'−'+fmt(-n,d):'0'
+const text=(x,y,s,size=17,color=ink,anchor='middle',weight=550)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const line=(a,b,color=ink,width=2,dash='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''} stroke-linecap="round"/>`
+const dot=(p,r=4,color=ink)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${color}"/>`
+const circle=(p,r,fill='none',stroke=ink,sw=1.5)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+const rect=(x,y,w,h,fill,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" rx="2"/>`
+const path=(points,stroke=ink,sw=2,fill='none',closed=false,dash='')=>`<path d="M${points.map(p=>p.map(v=>v.toFixed(3)).join(',')).join('L')}${closed?'Z':''}" stroke="${stroke}" stroke-width="${sw}" fill="${fill}" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="'+dash+'"':''}/>`
+const at=(c,r,a)=>[c[0]+r*cos(a*rad),c[1]+r*sin(a*rad)]
+const range=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i))
+const arc=(c,r,a,b,color=gold,sw=2)=>path(range(32,t=>at(c,r,a+(b-a)*t)),color,sw)
+function arrow(a,b,color=ink,sw=2){
+ const angle=atan2(b[1]-a[1],b[0]-a[0])/rad
+ return line(a,b,color,sw)+path([at(b,8,angle+150),b,at(b,8,angle-150)],color,sw)
+}
+function svg(w,h,name,contents){
+ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}" xmlns="http://www.w3.org/2000/svg">${contents}</svg>`
+}
+function draw(id,w,h,description,contents){get(id).innerHTML=svg(w,h,description,contents)}
+function labels(points,names,offsets){
+ return points.map((p,i)=>dot(p)+text(p[0]+offsets[i][0],p[1]+offsets[i][1],names[i],18)).join('')
+}
+const ellipse=(p,rx,ry,fill,stroke=ink,sw=1.5)=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'
+const church=(p,c)=>rect(p[0]-13,p[1]-9,26,25,'#fdfbf2',c,2)+rect(p[0]-5,p[1]-18,10,11,'#fdfbf2',c,2)+dot(p,4,c)
+const bridge=(p,c)=>rect(p[0]-21,p[1]-7,42,14,'#fdfbf2',c,2)+dot(p,4,c)
+draw('valley-compare',650,260,'Позначки церкви A збігаються; мости B зміщено',
+ rect(0,0,650,260,'#eef2e6')+path([[330,-5],[301,37],[307,66],[359,100],[362,129],[327,167],[342,220],[410,260]],'#8ac6d5',26)+
+ path([[30,206],[96,144],[155,127],[226,112],[329,121],[440,122],[590,47]],sea,2.8,'none',false,'6 3')+
+ path([[30,206],[96,144],[155,127],[222,131],[363,151],[447,153],[600,80]],gold,2.8,'none',false,'5 4')+
+ church([155,127],sea)+circle([155,127],9,'none',gold,2)+bridge([329,121],sea)+bridge([363,151],gold)+
+ arrow([363,151],[329,121],gold,1.7)+text(155,91,'Церква A',17)+text(332,80,'Міст B',17,sea)+text(398,183,'Міст B',17,gold)+
+ path([[65,83],[94,44],[140,72],[134,103]],'#9fc1a0',1.6,'#dce6d3',true)+
+ path([[476,211],[507,182],[583,193],[582,232]],'#9fc1a0',1.6,'#dce6d3',true)+
+ range(5,(_,i)=>rect(190+i*25,165+i%2*15,13,10,'#e4d3a9','#a99268',.8)).join(''))
+draw('ellipsoid',330,238,'Еліпсоїд обертання, екваторіальна піввісь a, полярна b',
+ ellipse([165,112],111,91,'#d1e9ee',blue,2)+ellipse([165,112],111,25,'none',grid,1)+ellipse([165,112],48,91,'none',grid,1)+
+ line([165,112],[276,112],gold,3)+line([165,112],[165,21],sea,3)+dot([165,112],4)+text(224,103,'a',20,gold)+text(154,64,'b',20,sea)+text(165,227,'Екваторіальна й полярна півосі',16,muted))
+
+function mapGrid(x,y,w,h,color=grid,spacing=36){
+ return rect(x,y,w,h,'#e2eff2',color,1)+range(Math.floor(w/spacing),(_,i)=>line([x+i*spacing,y],[x+i*spacing,y+h],color,.7)).join('')+range(Math.floor(h/spacing),(_,i)=>line([x,y+i*spacing],[x+w,y+i*spacing],color,.7)).join('')
+}
+function bindSteps(id,render){
+ const buttons=[...get(id).querySelectorAll('button')]
+ function select(stage){
+  for(const button of buttons)button.setAttribute('aria-pressed',String(Number(button.dataset.stage)===stage))
+  render(stage)
+ }
+ for(const button of buttons)button.addEventListener('click',()=>select(Number(button.dataset.stage)))
+ select(0)
+}
+function transform(p,t,scale=1){
+ const a=t*rad
+ return [(p[0]*cos(a)-p[1]*sin(a))*scale,(p[0]*sin(a)+p[1]*cos(a))*scale]
+}
+const networkPoints=[[0,0],[89,-33],[36,-79],[130,-103],[-9,-118],[74,-144]]
+const edges=[[0,1],[0,2],[1,2],[1,3],[2,3],[2,4],[2,5],[3,5],[4,5]]
+function renderAnchor(stage){
+ const p0=stage===0?[126,248]:[331,227],angle=stage===2?-31:18
+ const points=networkPoints.map(p=>transform(p,angle).map((v,i)=>v+p0[i]))
+ const target=[331,227],q=transform(networkPoints[1],-31).map((v,i)=>v+target[i])
+ let s=mapGrid(45,21,560,254,grid,42)+circle(target,8,'none',sea,2)+text(342,253,'49° пн. ш., 26° сх. д.',15,sea,'start')+
+ arrow(target,[331,114],sea,1.9)+text(331,105,'Пн',16,sea)+line(target,q,sea,2,'4 4')+text(q[0]+24,q[1]+13,'Азимут P–Q',14,sea,'start')+arc(target,32,-90,atan2(q[1]-target[1],q[0]-target[0])/rad,gold,2)
+ s+=edges.map(([a,b])=>line(points[a],points[b],blue,2.1)).join('')+
+ points.map((p,i)=>dot(p,i<2?5:3.3,blue)).join('')+text(points[0][0]-13,points[0][1]+6,'P',19,blue)+text(points[1][0]+10,points[1][1]-7,'Q',19,blue)
+ if(stage===0)s+=arrow(p0,target,gold,2)
+ if(stage===1)s+=arc(p0,42,-62,-2,gold,3)
+ draw('anchor-network',650,294,'Мережа: '+['довільне положення','пункт P прив’язаний','пункт P та азимут задано'][stage],s)
+}
+bindSteps('anchor-steps',renderAnchor)
+let prof=path(range(100,t=>[50+550*t,164-8*sin(t*360*rad)-6*cos(t*720*rad)]),sea,3)+line([50,164],[600,164],blue,1.8,'5 4')+text(602,184,'Еліпсоїд',16,blue,'end')+text(600,143,'Рівнева поверхня',16,sea,'end')
+const gravityValues=[-.4,.8,1.05,.5,-.75,-.3,.5]
+for(let i=0;i<gravityValues.length;i++){
+ const x=78+79*i,g=gravityValues[i]
+ prof+=line([x,32],[x,115],grid,.7,'3 4')+arrow([x,65],[x,65+g*31],g>0?gold:blue,2.8)+dot([x,65],3)+text(x,111,g>0?'Δg > 0':'Δg < 0',13,g>0?gold:blue)
+}
+draw('gravity-profile',650,218,'Зразки різниць прискорення тяжіння',text(325,21,'Виміряне тяжіння − розраховане тяжіння',19)+prof+text(325,207,'Розрахована форма рівневої поверхні',16,muted))
+const bases=[['Алтен',69+55/60,'1850'],['Евер-Торнео',66+22/60,'1851'],['Улеоборг',65,'1845'],['Еліме',60+50/60,'1844'],['Сімуна',59+2/60,'1827'],['Понеделі',55+58/60,'1820'],['Оссовниця',52+14/60,'1827'],['Старокостянтинів',49+42/60,'1838'],['Романківці',48.5,'1848'],['Ташбунар',45+35/60,'1849–52']]
+const latToY=lat=>24+(70.5-lat)*15.8
+let baseMap=line([63,latToY(70.5)],[63,latToY(45.25)],blue,3)
+for(let lat=45;lat<=70;lat+=5){let y=latToY(lat);baseMap+=line([51,y],[63,y],grid,1.3)+text(46,y+5,lat+'°',14,muted,'end')}
+for(const [name,lat,year] of bases){
+ const y=latToY(lat)
+ baseMap+=dot([63,y],5,sea)+line([70,y],[88,y],sea,1)+text(93,y+4,name,13.5,ink,'start')+text(310,y+4,year,13.5,muted,'end')
+}
+draw('arc-bases',328,450,'Десять базисів дуги Струве за широтою та роком виміру',baseMap)
+const ukrainianPoints=[
+ ['Катеринівка',49+33/60+57/3600,26+45/60+22/3600,31],
+ ['Фельштин',49+19/60+48/3600,26+40/60+55/3600,65],
+ ['Баранівка',49+8/60+55/3600,26+59/60+30/3600,99],
+ ['Стара Некрасівка',45+19/60+57.346/3600,28+55/60+40.371/3600,218]
+]
+const ukX=lon=>65+(lon-26.5)*54,ukY=lat=>22+(49.7-lat)*43
+let ukMap=rect(40,12,230,216,'#e0edf0',grid)
+for(let i=27;i<=29;i++)ukMap+=line([ukX(i),12],[ukX(i),228],grid,.8)+text(ukX(i),247,i+'° сх. д.',12,muted)
+for(let i=45;i<=49;i++)ukMap+=line([40,ukY(i)],[270,ukY(i)],grid,.8)+text(35,ukY(i)+4,i+'°',12,muted,'end')
+for(const [name,lat,lon,ly] of ukrainianPoints){
+ const p=[ukX(lon),ukY(lat)]
+ ukMap+=dot(p,4.5,sea)+line(p,[278,ly],sea,.8)+text(285,ly+4,name,13,ink,'start')
+}
+draw('arc-ukraine',420,255,'Чотири збережені пункти дуги Струве на території України',ukMap)
+
+function staff(x,base,top){
+ let s=rect(x-9,top,18,base-top,'#fffdf5',ink,1.3)
+ for(let i=0;i<=Math.floor((base-top)/5);i++){
+  const y=base-i*5
+  s+=line([x-8,y],[x+(i%2===0?8:0),y],i%4<2?gold:ink,i%2===0?2:.8)
+ }
+ return s
+}
+function telescope(x,y,height=74){
+ return line([x,y+4],[x-30,y+height],ink,3)+line([x,y+4],[x+30,y+height],ink,3)+line([x,y+4],[x,y+height],ink,3)+rect(x-31,y-8,62,16,blue,ink,1)+rect(x-10,y+9,20,8,gold,ink,1)
+}
+const fixed=(n,d=3)=>n.toFixed(d).replace('.',',')
+function renderStaff(id,value){
+ const mid=70,pxPerMeter=340
+ let s='<defs><clipPath id="view-'+id+'"><circle cx="130" cy="70" r="60"/></clipPath></defs><circle cx="130" cy="70" r="60" fill="#fdfdf8" stroke="'+ink+'" stroke-width="1.5"/><g clip-path="url(#view-'+id+')">'
+ s+=rect(110,0,40,140,'#fffdf6','#a2b5bc',.7)
+ for(let i=Math.round((value-.24)*100);i<=Math.round((value+.24)*100);i++){
+  const y=mid-(i/100-value)*pxPerMeter
+  s+=line([112,y],[i%10===0?148:i%5===0?139:130,y],i%10<5?gold:ink,i%5===0?2.5:.9)
+  if(i%10===0)s+=text(102,y+5,fixed(i/100,1),13,ink,'end')
+ }
+ s+='</g>'+line([70,70],[190,70],ink,1.4)+line([130,11],[130,129],ink,.65)+dot([130,70],2,sea)
+ draw(id,260,140,'Горизонтальна нитка, відлік '+fixed(value)+' м',s)
+}
+function renderLevel(){
+ const a=Number(get('level-height').value),b=a-.45,y=250-a*100
+ const ground=path([[35,250],[130,250],[205,242],[304,216],[483,205],[610,205],[610,279],[35,279]],sea,1.5,'#cce0cf',true)
+ draw('level-profile',650,290,'Нівелір між задньою та передньою рейками',ground+
+ staff(118,250,18)+staff(532,205,18)+telescope(325,y,214-y)+line([118,y],[532,y],gold,2.3,'7 4')+
+ circle([118,y],4,warm,gold,1.5)+circle([532,y],4,warm,gold,1.5)+text(93,y-10,fixed(a),18,gold,'end')+text(555,y-10,fixed(b),18,gold,'start')+
+ text(118,271,'A · 12,000 м',17)+text(532,225,'B · 12,450 м',17)+text(326,y-15,'Лінія візування',17,ink))
+ renderStaff('staff-back',a);renderStaff('staff-front',b)
+ get('back-reading').textContent=fixed(a)+' м';get('front-reading').textContent=fixed(b)+' м'
+ get('level-height').nextElementSibling.textContent=fixed(a,2)+' м'
+}
+get('level-height').addEventListener('input',renderLevel);renderLevel()
+draw('level-route',650,210,'Дві установки нівеліра передають висоту від A через B до C',
+ path([[22,161],[82,158],[170,149],[300,113],[365,116],[440,136],[568,146],[630,149],[630,200],[22,200]],sea,1.8,'#cce0cf',true)+
+ staff(82,158,48)+staff(300,113,6)+staff(568,146,18)+telescope(187,50,93)+telescope(435,33,100)+line([82,50],[300,50],gold,2,'6 3')+line([300,33],[568,33],blue,2,'6 3')+
+ text(186,27,'+0,450 м',17,gold)+text(435,16,'−0,330 м',17,blue)+text(82,184,'A · 12,000 м',16)+text(300,183,'B · 12,450 м',16)+text(568,184,'C · 12,120 м',16))
+
+const mercY=lat=>Math.log(Math.tan(Math.PI/4+lat*rad/2))
+function renderTissot(){
+ const lat=+get('tissot-lat').value,c=cos(lat*rad),k=1/c
+ for(const [id,project,kx,ky] of [['tissot-merc',mercY,k,k],['tissot-equal',p=>sin(p*rad),k,c]]){
+  const y=p=>226-118*project(p)
+  const top=y(70)
+  let s=rect(40,top,240,226-top,'#e0eef2',grid)
+  for(let x=40;x<=280;x+=48)s+=line([x,top],[x,226],grid,.9)
+  for(let p=0;p<=70;p+=10){
+   s+=line([40,y(p)],[280,y(p)],grid,1)
+   if(p%30===0)s+=text(34,y(p)+5,p+'°',13,muted,'end')
+  }
+  s+=line([40,226],[280,226],blue,2)+circle([160,226],13,'none',muted,1)+ellipse([160,y(lat)],13*kx,13*ky,'#a8d8ce',sea,2.4)+line([160-13*kx,y(lat)],[160+13*kx,y(lat)],sea,1.2)+line([160,y(lat)-13*ky],[160,y(lat)+13*ky],gold,1.2)+dot([160,y(lat)],2.6,ink)
+  draw(id,320,258,'Індикатриса на широті '+lat+' градусів',s)
+ }
+ get('merc-scale').textContent='Півосі × '+fmt(k,2)+' і × '+fmt(k,2);get('merc-area').textContent='Площа × '+fmt(k*k,2)
+ get('equal-scale').textContent='Півосі × '+fmt(k,2)+' і × '+fmt(c,2);get('equal-area').textContent='Площа × 1'
+ get('tissot-lat').nextElementSibling.textContent=lat+'°'
+}
+get('tissot-lat').addEventListener('input',renderTissot);renderTissot()
+function clockFace(p,h,m){
+ let s=circle(p,54,'#fcfdf8',blue,2)
+ for(let i=0;i<12;i++)s+=line(at(p,49,i*30),at(p,43,i*30),ink,1.5)
+ return s+line(p,at(p,39,m*6-90),blue,2)+line(p,at(p,29,(h+m/60)*30-90),gold,4)+dot(p,4,ink)
+}
+draw('telegraph',650,222,'Телеграф з’єднує Гринвіч та Кембридж через Атлантику',text(126,24,'Кембридж, США',19)+text(523,24,'Гринвіч',19)+clockFace([126,91],7,16)+clockFace([523,91],12,0)+
+ line([180,91],[469,91],sea,2.5)+'<circle class="signal-pulse" cx="180" cy="91" r="6" fill="#b2570b"/>'+text(325,120,'Часовий сигнал',16,sea)+text(126,167,'07:16',22)+text(523,167,'12:00',22)+text(325,204,'4 год 44 хв = 71°',22,gold))
+let gravRoutes=rect(25,12,600,225,'#dfedf0')
+for(let i=0;i<7;i++){
+ const y=28+i*27
+ gravRoutes+=path(range(80,t=>[46+558*t,y-7*sin(t*360*rad)-i*2.4*sin(t*180*rad)]),grid,1.1)
+}
+const A=[76,201],B=[573,146],mountain=[324,29]
+gravRoutes+=path([A,[170,189],[304,170],[420,156],B],sea,3)+path([A,[158,142],[232,81],mountain,[416,59],[477,106],B],gold,3)+
+ dot(A,5,ink)+dot(B,5,ink)+text(74,223,'A',17)+text(581,140,'B',17)+text(185,173,'Долиною',16,sea)+text(325,22,'Через гору',16,gold)+text(417,227,'Рівневі поверхні',16,muted)
+draw('gravity-routes',650,249,'Два маршрути між A і B, один через гору',gravRoutes)
+const lonX=lon=>80+(lon+7)*51
+let zero=rect(42,18,565,168,'#dcebf1')+range(9,(_,i)=>line([lonX(i-6),18],[lonX(i-6),186],grid,1)).join('')
+const brest=lonX(-4-29/60),greenwich=lonX(0),paris=lonX(2+20/60)
+zero+=line([greenwich,18],[greenwich,186],blue,2.4)+line([paris,18],[paris,186],gold,2.4)+dot([brest,105],5,sea)+text(brest,92,'Брест',17,sea)+
+ text(greenwich,36,'Гринвіч',17,blue)+text(paris,36,'Париж',17,gold)+arrow([greenwich,65],[brest,65],blue,2)+arrow([paris,149],[brest,149],gold,2)+text((greenwich+brest)/2,57,'4°29′',18,blue)+text((paris+brest)/2,140,'6°49′',18,gold)
+draw('longitude-zero',650,204,'Довгота Бреста від Гринвіча й Парижа',zero)
+function simpleProjection(after){
+ let s=mapGrid(48,23,233,205,grid,35)
+ if(!after){
+  for(let x=58;x<245;x+=35)s+=path([[x,28],[x+10,75],[x+20,135],[x+35,225]],gold,1,'none',false,'4 3')
+  for(let y=40;y<220;y+=35)s+=line([48,y],[281,y-22],gold,.9,'4 3')
+ }
+ const a=[103,163],b=[230,70],a2=after?a:[122,148],b2=after?[245,70]:[270,42]
+ return s+line(a,b,sea,2.4)+line(a2,b2,gold,2.4,'7 4')+dot(a,5,sea)+dot(b,5,sea)+circle(a2,6,'none',gold,2)+circle(b2,6,'none',gold,2)+text(100,185,'A',18,sea)+text(221,61,'B',18,sea)+text(b2[0]-3,b2[1]+24,'B′',18,gold)
+}
+draw('projection-before',330,249,'Два плани з різними сітками',simpleProjection(false))
+draw('projection-after',330,249,'Сітки збіглися, точки B і B′ залишилися різними',simpleProjection(true))
+const truePts=[[0,0],[600,100],[170,410],[540,380]]
+let similarityStage=0
+function renderSimilarity(stage){
+ similarityStage=stage
+ const catalog=truePts.map((p,i)=>[p[0]+(i===1&&get('catalog-error').checked?41:0),p[1]])
+ const raw=catalog.map(p=>transform(p,12,1.10).map((v,i)=>v+[100,-65][i]))
+ const vec=raw[1].map((v,i)=>v-raw[0][i]),target=truePts[1]
+ const theta=(atan2(target[1],target[0])-atan2(vec[1],vec[0]))/rad,scale=hypot(...target)/hypot(...vec)
+ const points=raw.map(p=>stage===0?p:transform(p.map((v,i)=>v-raw[0][i]),stage>=2?theta:0,stage>=3?scale:1))
+ const toSvg=p=>[94+p[0]*.58,300-p[1]*.58],a=truePts.map(toSvg),b=points.map(toSvg)
+ let s=mapGrid(32,21,582,325,grid,58)+text(606,367,'Одна клітинка · 100 м',15,muted,'end')
+ const skeleton=pts=>[pts[0],pts[2],pts[3],pts[1],pts[0]]
+ s+=path(skeleton(a),sea,2.4)+path(skeleton(b),gold,2.4,'none',false,'6 4')
+ for(let i=0;i<3;i++){
+  s+=dot(a[i],5,sea)+circle(b[i],6,'none',gold,2)+text(a[i][0]-10,a[i][1]-11,['A','B','C'][i],18,sea)
+  if(hypot(a[i][0]-b[i][0],a[i][1]-b[i][1])>8)s+=text(b[i][0]+12,b[i][1]+12,['A′','B′','C′'][i],16,gold)
+ }
+ const error=hypot(points[2][0]-truePts[2][0],points[2][1]-truePts[2][1])
+ if(error>.5)s+=arrow(b[2],a[2],ink,2.2)
+ s+=text(344,15,'Старий план',15,sea)+text(474,15,'Нова зйомка',15,gold)
+ draw('similarity',650,379,'План після етапу '+stage+', розбіжність пункту C '+fmt(error,1)+' м',s)
+ get('residual').textContent=fmt(error,1)+' м'
+}
+bindSteps('similarity-steps',renderSimilarity)
+get('catalog-error').addEventListener('change',()=>renderSimilarity(similarityStage))
+const peak=[166,190],pa=[50,305],pb=[277,305]
+function mountainPanel(x,mirror){
+ const hills=mirror?[[x+5,109],[x+25,78],[x+58,93],[x+83,48],[x+109,83],[x+140,100]]:[[x+5,109],[x+33,90],[x+62,48],[x+90,86],[x+109,76],[x+140,100]]
+ return rect(x,18,145,105,'#dae6e5',grid,1)+path([...hills,[x+140,122],[x+5,122]],muted,1.7,'#a9c7bc',true)+circle(mirror?[x+83,48]:[x+62,48],5,warm,gold,1.6)
+}
+draw('photo-triangulation',330,335,'Два знімки спільної вершини з фотостанцій A та B, перетин напрямків',mountainPanel(12,false)+mountainPanel(173,true)+
+ text(84,142,'Знімок A',15)+text(245,142,'Знімок B',15)+text(166,169,'Положення вершини',16)+line(pa,pb,grid,1.5,'4 4')+arrow(pa,peak,blue,2.5)+arrow(pb,peak,sea,2.5)+dot(peak,6,gold)+dot(pa,5,blue)+dot(pb,5,sea)+text(50,326,'Станція A',15,blue)+text(277,326,'Станція B',15,sea))
+
+const zoom=get('zoom'),img=zoom.querySelector('img'),box=zoom.querySelector('.scroll')
+for(const b of document.querySelectorAll('.map-scan'))b.onclick=e=>{
+ const src=b.querySelector('img'),rect=src.getBoundingClientRect()
+ get('scan-title').textContent=img.alt=src.alt
+ img.style.setProperty('--width',src.naturalWidth+'px')
+ img.style.transform=src.style.transform;img.src=src.src
+ zoom.showModal()
+ const x=e.detail?(e.clientX-rect.left)/rect.width:.5,y=e.detail?(e.clientY-rect.top)/rect.height:.5
+ img.decode().then(()=>{
+ if(!zoom.open)return
+ box.scrollLeft=img.width*x-box.clientWidth/2;box.scrollTop=img.height*y-box.clientHeight/2
+ }).catch(()=>{})
+}
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+
+}
+const cover=document.querySelector('.hero')
+cover.style.setProperty('--sky','url("'+cover.querySelector('img').src+'")')
+
+const menu=document.getElementById('menu'), size=document.getElementById('size'), bar=document.querySelector('.progress');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('nav a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+const track=(()=>{
+ const label=document.querySelector('.period-label')
+ const periods=[...document.querySelectorAll('[data-period]')]
+ const marks=[...document.querySelectorAll('.milestone')]
+ const header=document.querySelector('header')
+ const rail=document.querySelector('.reading-track')
+ let stops=[],range=1,frame,inspected,timer
+ const read=()=>{
+  const y=Math.max(0,scrollY)
+  const fraction=Math.min(1,y/range)
+  bar.style.transform='scaleX('+fraction+')'
+  let index=0
+  while(index+1<stops.length&&stops[index+1]<=y)index++
+  const date=periods[index].dataset.period
+  if(label.textContent!==date)label.textContent=date
+  for(const link of marks){
+   const at=link.periodIndex
+   link.classList.toggle('passed',index>=at)
+   link.classList.toggle('current',index>=at&&y<stops[at]+Math.min(innerHeight*.55,450))
+  }
+ }
+ const measure=()=>{
+  frame=0
+  const h=header.getBoundingClientRect().height
+  // Use the same reading position for date changes, icons and progress.
+  const line=h+Math.max(76,Math.min((innerHeight-h)*.27,132))
+  range=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+  stops=periods.map(p=>Math.max(0,p.getBoundingClientRect().top+scrollY-line))
+  const w=rail.clientWidth,tipWidth=Math.min(265,w-24)
+  for(const link of marks){
+   link.periodIndex=periods.indexOf(document.getElementById(link.hash.slice(1)))
+   const x=Math.max(23,Math.min(w-23,w*stops[link.periodIndex]/range))
+   const tipLeft=Math.max(12,Math.min(w-12-tipWidth,x-tipWidth/2))
+   link.style.setProperty('--at',x+'px')
+   link.style.setProperty('--tip',22+tipLeft-x+'px')
+  }
+  read()
+ }
+ const layout=()=>{if(!frame)frame=requestAnimationFrame(measure)}
+ function closeTip(){
+  clearTimeout(timer)
+  timer=null
+  inspected?.classList.remove('inspect')
+  inspected=null
+ }
+ function showTip(link){
+  closeTip()
+  inspected=link
+  link.classList.add('inspect')
+ }
+ for(const link of marks){
+  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTip(link)})
+  link.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closeTip()})
+  link.addEventListener('focus',()=>showTip(link))
+  link.addEventListener('blur',()=>{if(inspected===link&&!timer)closeTip()})
+  link.addEventListener('click',e=>{
+   menu.open=false
+   if(e.detail&&matchMedia('(hover: none)').matches){
+    showTip(link)
+    timer=setTimeout(closeTip,2200)
+   }else closeTip()
+  })
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()})
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.milestone'))closeTip()})
+ addEventListener('scroll',read,{passive:true})
+ addEventListener('resize',layout)
+ addEventListener('pageshow',layout)
+ addEventListener('hashchange',layout)
+ const observer=new ResizeObserver(layout)
+ for(const node of [document.body,header,rail,document.querySelector('main'),...periods])observer.observe(node)
+ document.fonts.ready.then(layout)
+ measure()
+ return layout
+})()
+
+size.onclick=()=>{
+ const near=[...document.querySelectorAll('article>p, section>p, .with-art, aside.history-note, figure, h2,h3')].find(el=>el.getBoundingClientRect().bottom>80);
+ const y=near?.getBoundingClientRect().top;
+ const large=document.body.classList.toggle('large');
+ size.setAttribute('aria-pressed',large);
+ size.title=large?'Звичайний розмір тексту':'Збільшити текст';
+ if(near&&scrollY>document.querySelector('.hero').offsetHeight)scrollBy(0,near.getBoundingClientRect().top-y);
+ track()
+};
+</script>
+<dialog id="portrait-view" aria-labelledby="portrait-name"><form method="dialog"><strong id="portrait-name"></strong><button aria-label="Закрити">×</button></form><img alt=""><div class="portrait-credit"></div></dialog><script>(()=>{
+ const dialog=document.getElementById('portrait-view'),photo=dialog.querySelector('img')
+ for(const button of document.querySelectorAll('.likeness button')){
+  button.addEventListener('click',()=>{
+   const orig=button.querySelector('img')
+   document.getElementById('portrait-name').textContent=orig.alt
+   photo.alt=orig.alt
+   photo.src=orig.src
+   dialog.querySelector('.portrait-credit').innerHTML=button.nextElementSibling.innerHTML
+   dialog.showModal()
+  })
+ }
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return
+  const b=dialog.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+ })
+})()
+</script><script>
+{
+ const widgets=[...document.querySelectorAll('.figure-note')]
+ for(const widget of widgets){
+   const button=widget.querySelector('button')
+   const body=widget.querySelector('.figure-note-body')
+   let pinned=false
+   function setOpen(open){
+     body.hidden=!open
+     button.setAttribute('aria-expanded',String(open))
+   }
+   widget.addEventListener('pointerenter',e=>{
+     if(e.pointerType==='mouse')setOpen(true)
+   })
+   widget.addEventListener('pointerleave',e=>{
+     if(e.pointerType==='mouse'&&!pinned&&!button.matches(':focus-visible'))setOpen(false)
+   })
+   button.addEventListener('focus',()=>{
+     if(button.matches(':focus-visible'))setOpen(true)
+   })
+   button.addEventListener('blur',()=>{
+     if(!pinned&&!widget.matches(':hover'))setOpen(false)
+   })
+   button.addEventListener('click',()=>{
+     pinned=!pinned
+     setOpen(pinned)
+   })
+   document.addEventListener('pointerdown',e=>{
+     if(!widget.contains(e.target)){
+       pinned=false
+       setOpen(false)
+     }
+   })
+   document.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&!body.hidden){
+       pinned=false
+       setOpen(false)
+     }
+   })
+ }
+}
+</script></body>
+</html>
